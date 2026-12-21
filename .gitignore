@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist-preview/
+.netlify/
+.env
+.DS_Store
+test-output/
