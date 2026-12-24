@@ -1,28 +1,29 @@
-# QA report: build of 2026-12-21
+# QA report: medical repositioning, 2026-12-24
 
-Run before handoff. Results are from `npm test` and `tests/browser-check.cjs` against the local build.
+Results are from `npm test`, `tests/browser-check.cjs` and an axe-core scan against the local build.
 
 | Check | Result |
 |---|---|
-| Unit tests for the form endpoint (validation, spam, rate limit, 503 when unconfigured, provider success and failure, cross-origin, no-JS redirect) | 17 / 17 pass |
-| Layout at 375, 768 and 1440 px: no horizontal scroll on any of 9 pages | Pass |
-| Internal links and in-page anchors resolve | Pass |
-| Phone (`tel:`) and email (`mailto:`) links on every page | Pass |
-| One `<h1>`, unique title and description, and canonical per indexable page; result pages and 404 are `noindex` | Pass |
-| Organization JSON-LD (only owner-supplied facts) on every page | Pass |
-| Keyboard: skip link is the first tab stop, logical order, visible focus on every stop | Pass |
-| Mobile menu opens with Enter and closes with Escape, with `aria-expanded` kept in sync | Pass |
-| Form: task preselected from URL, only relevant fields shown, validation messages, focus moves to the first error | Pass |
-| Form: honest fallback when delivery isn't configured (says "not sent", offers a pre-filled email and the phone) | Pass |
-| Form: success message only after the server confirms delivery | Pass (endpoint mocked) |
-| Without JavaScript: navigation visible, all fields shown, posts to the function and redirects to a result page | Pass |
-| Reduced motion: no animations exist, and scroll smoothing is off under `prefers-reduced-motion` | Pass |
-| Contrast (WCAG AA): all text pairs measure 5.3:1 to 17:1. Orange on white is used only for decorative bars and underlines | Pass |
-| No third-party requests, cookies or trackers; strict CSP in `netlify.toml` | Pass |
+| Unit tests: form endpoint, patient-data guard, claims gate, page copy, redirects | 31 / 31 pass |
+| Layout at 375, 768 and 1440 px on all 20 pages: no sideways scroll, no broken images, no script errors | Pass |
+| No third-party requests on any page | Pass |
+| Internal links (20 pages) and in-page anchors (28) resolve | Pass |
+| One `<h1>`, a description and a canonical address per indexable page; result pages and 404 are `noindex` | Pass |
+| Unique titles (65 characters or fewer) and descriptions (70 to 165) | Pass |
+| Accessibility: axe-core WCAG 2.2 AA and best-practice rules, 18 pages at 390 and 1440 px | 0 violations |
+| Keyboard: skip link first, visible focus on every stop, mobile menu opens with Enter and closes with Escape | Pass |
+| Form: category preselected from the link, only the relevant fields shown, errors listed, focus moves to the first error | Pass |
+| Form: a message with a patient name and date of birth is refused in the browser and on the server, and never forwarded | Pass |
+| Form: honest fallback when sending isn't available, and entries kept after a failed send | Pass |
+| Form: success only after the server confirms (email provider simulated) | Pass |
+| Form: works without JavaScript | Pass |
+| Home page layout shift while loading | 0 |
+| Copy scan: no "FDA approved", partner, dealer, guarantee or superlative claims, and no industrial or warehouse content | Pass |
 
-## Not testable here (do on the live site; see LAUNCH-CHECKLIST.md)
+## Not tested here (see LAUNCH-CHECKLIST.md)
 
-- Real email delivery through Resend, and whether messages land in spam
-- Netlify's platform rate-limit rule (plan-dependent)
-- DNS, HTTPS certificate, `www` → apex redirect
-- Space Grotesk rendering. The font installs from npm during the Netlify build. The local screenshots show the Arial fallback for headings because this build environment had no network access.
+- Real email delivery, and whether messages land in spam
+- The external links to manufacturers and official registries. They were listed, not opened, because this build environment blocks those sites.
+- Netlify's own rate limit, security headers and redirects, which only run on Netlify
+- The custom domain and its certificate
+- Screen readers and physical phones
