@@ -71,7 +71,7 @@ export const types = {
   },
   partial: {
     path: '/prosthetics/partial-hand-and-fingers/', nav: 'Partial hand and fingers', hub: 'upper', models: 'partial', category: 'upper-limb', img: 'finger',
-    alt: 'Illustration of two mechanical finger devices with steel frames and rubber tips, fitted on a plain display hand',
+    alt: 'Illustration of two mechanical finger devices with steel frames and white fingertips, fitted on a plain display hand',
     short: 'Mechanical and powered devices for finger and thumb loss.',
     title: 'Prosthetic Fingers & Partial-Hand Devices | Rovkin Robotics',
     description: 'Prosthetic fingers and partial-hand devices compared by where the finger was lost, which joint moves the device, and whether it needs a battery.',
