@@ -137,9 +137,18 @@ const toolbar = (text) => /\/\/deploy-preview-\d+--/.test(BASE) && /app\.netlify
     if (!(await st())[0].paused || !/Play/.test(await p.textContent('.hero-toggle'))) fail('Pause button does not work');
     await p.click('.hero-toggle');
     if ((await st())[0].paused) fail('Play button does not work');
+    // A browser or phone may stop the video by itself. It has to start again.
+    await p.evaluate(() => document.querySelector('.hero-stage video').pause()); await p.waitForTimeout(700);
+    if ((await st())[0].paused) fail('Animation does not restart after the browser stops it');
+    // Quick scrolling away and back
+    await p.evaluate(async () => { for (let i = 0; i < 6; i++) { scrollTo(0, i % 2 ? 0 : 4000); await new Promise((r) => setTimeout(r, 30)); } scrollTo(0, 0); }); await p.waitForTimeout(700);
+    if ((await st())[0].paused) fail('Animation stays stopped after scrolling away and back');
+    // The end of the loop leads straight into its start
+    await p.evaluate(() => { const v = document.querySelector('.hero-stage video'); v.currentTime = v.duration - 0.4; }); await p.waitForTimeout(1500);
+    const end = (await st())[0]; if (end.paused || end.t > 3) fail(`Animation does not loop: ${JSON.stringify(end)}`);
     const q = await open({ reducedMotion: 'reduce' }); await q.goto(BASE + '/');
     if ((await q.locator('video').count()) || !(await q.isVisible('.hero-still'))) fail('Reduced motion still loads the animation');
-    console.log('Animation: starts muted, loops, pauses, and is replaced by a still picture for reduced motion');
+    console.log('Animation: starts muted, loops, pauses, restarts after interruptions, and is replaced by a still picture for reduced motion');
   };
 
   // 4. Form. The endpoint is mocked so no email is ever sent.

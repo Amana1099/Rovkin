@@ -81,7 +81,7 @@
       v.muted = true; v.defaultMuted = true; v.playsInline = true; v.preload = 'auto';
       v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
       v.width = 960; v.height = 960;
-      [['webm', 'video/webm'], ['mp4', 'video/mp4']].forEach(function (t) {
+      [['mp4', 'video/mp4'], ['webm', 'video/webm']].forEach(function (t) {
         var s = document.createElement('source');
         s.src = '/assets/video/hand-' + name + '.' + t[0]; s.type = t[1];
         v.appendChild(s);
@@ -89,32 +89,48 @@
       return v;
     };
     var startHero = function () {
-      var intro = clip('intro'), loop = clip('loop'), active = intro, paused = false;
+      var intro = clip('intro'), loop = clip('loop'), active = intro, paused = false, seen = true;
       loop.loop = true;
       stage.appendChild(loop); stage.appendChild(intro);
-      var play = function () { return active.play().catch(function () { return null; }); };
+      // The movement only rests when someone pauses it, or when nobody can see it.
+      var keepGoing = function () {
+        if (paused || !seen || document.hidden) return;
+        if (active.ended && active === loop) active.currentTime = 0;
+        if (active.paused && !(active === intro && active.ended)) {
+          active.play().then(function () {
+            stage.classList.add('playing');
+            toggleBtn.hidden = false;
+          }).catch(function () { return null; });
+        }
+      };
       var label = function () { toggleBtn.textContent = paused ? 'Play animation' : 'Pause animation'; };
       intro.addEventListener('ended', function () {
         active = loop;
         loop.addEventListener('playing', function () { intro.remove(); }, { once: true });
-        if (!paused) play();
+        keepGoing();
       });
+      // Phones and browsers can stop a video on their own, for example after switching apps.
+      [intro, loop].forEach(function (v) {
+        v.addEventListener('pause', function () { if (v === active) setTimeout(keepGoing, 250); });
+      });
+      loop.addEventListener('ended', keepGoing);
+      document.addEventListener('visibilitychange', keepGoing);
+      window.addEventListener('pageshow', keepGoing);
+      // If autoplay is refused, the still picture stays until the first touch or click.
+      window.addEventListener('pointerup', keepGoing);
       toggleBtn.addEventListener('click', function () {
         paused = !paused;
-        if (paused) active.pause(); else play();
+        if (paused) active.pause(); else keepGoing();
         label();
       });
       // Don't spend battery on a movement nobody can see.
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (e) {
-          if (paused) return;
-          if (e[0].isIntersecting) play(); else active.pause();
+          seen = e[e.length - 1].isIntersecting;
+          if (seen) keepGoing(); else active.pause();
         }).observe(stage);
       }
-      intro.play().then(function () {
-        stage.classList.add('playing');
-        toggleBtn.hidden = false;
-      }).catch(function () { intro.remove(); loop.remove(); });
+      keepGoing();
     };
     if (!calm.matches && !saver) startHero();
   }
