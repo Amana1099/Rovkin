@@ -79,3 +79,10 @@ test('old addresses redirect to pages that exist', async () => {
     assert.ok(m, `${old} has no 301`); assert.ok(paths.has(m[1].split('#')[0]), m[1]);
   }
 });
+test('pages follow the security policy: no inline styles, scripts or event handlers', () => {
+  for (const p of pages) {
+    const h = p.render();
+    assert.ok(!/<style|<[^>]+\sstyle=|<[^>]+\son[a-z]+=/i.test(h), p.out);
+    for (const m of h.matchAll(/<script\b([^>]*)>/g)) assert.ok(/ src="\/assets\//.test(m[1]) || /application\/ld\+json/.test(m[1]), `${p.out}: ${m[0]}`);
+  }
+});

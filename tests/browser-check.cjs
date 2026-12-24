@@ -14,6 +14,8 @@ mkdirSync(out, { recursive: true });
 const problems = [];
 const fail = (m) => problems.push(m);
 const api = '**/api/inquiry';
+// Netlify adds its own review toolbar to deploy previews, and the site's security policy blocks it. That isn't a site fault.
+const toolbar = (text) => /\/\/deploy-preview-\d+--/.test(BASE) && /app\.netlify\.com|Applying inline style/.test(text);
 
 (async () => {
   const browser = await chromium.launch();
@@ -23,7 +25,7 @@ const api = '**/api/inquiry';
   const layout = async (w) => {
     const p = await open({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce' });
     p.on('pageerror', (e) => fail(`JS error @${w} on ${p.url()}: ${e.message}`));
-    p.on('console', (m) => { if (m.type() === 'error' && !/404/.test(m.text())) fail(`Console error @${w} on ${p.url()}: ${m.text()}`); });
+    p.on('console', (m) => { if (m.type() === 'error' && !/404/.test(m.text()) && !toolbar(m.text())) fail(`Console error @${w} on ${p.url()}: ${m.text()}`); });
     p.on('request', (r) => { if (!r.url().startsWith(BASE) && !r.url().startsWith('data:')) fail(`Third-party request on ${p.url()}: ${r.url()}`); });
     for (const path of pages) {
       await p.goto(BASE + path, { waitUntil: 'load' });
@@ -64,7 +66,7 @@ const api = '**/api/inquiry';
       if (m.index && m.c !== `https://rovkinrobotics.com${path}`) fail(`${path} canonical is ${m.c}`);
       if (!m.ld.includes('Organization')) fail(`${path} has no Organization data`);
     }
-    for (const path of seen) { const r = await p.request.get(BASE + path); if (r.status() !== 200) fail(`Broken link ${path}: ${r.status()}`); }
+    for (const path of seen) { const code = await p.evaluate((u) => fetch(u).then((r) => r.status), path); if (code !== 200) fail(`Broken link ${path}: ${code}`); }
     for (const [a, from] of anchors) { const [path, id] = a.split('#'); await p.goto(BASE + path); if (!(await p.$(`[id="${id}"]`))) fail(`Missing anchor ${a} linked from ${from}`); }
     console.log(`Links: ${seen.size} internal pages and ${anchors.size} anchors resolve; ${external.size} external links listed`);
   };
