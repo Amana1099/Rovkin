@@ -8,7 +8,10 @@ import { fileURLToPath } from 'node:url';
 import { pages } from '../src/pages.mjs';
 import { site } from '../src/site.mjs';
 import { credentials, checkCredentials } from '../src/content/credentials.mjs';
-import { guide, checkGuide } from '../src/content/guide.mjs';
+import { partners, checkPartners } from '../src/content/guide.mjs';
+import { models, checkModels } from '../src/content/models.mjs';
+import { documents, docPath } from '../src/content/documents.mjs';
+import { llmsTxt } from '../src/llms.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const preview = process.argv.includes('--preview');
@@ -16,7 +19,8 @@ const out = join(root, preview ? 'dist-preview' : 'dist');
 const today = new Date().toISOString().slice(0, 10);
 
 // ---- Claims gate: never build a public page with an unverified, incomplete or expired claim.
-const problems = [...checkCredentials(credentials, today), ...checkGuide(guide)];
+const problems = [...checkCredentials(credentials, today), ...checkPartners(partners), ...checkModels(models)];
+for (const d of documents) await access(join(root, 'src', docPath(d.slug))).catch(() => problems.push(`documents: ${d.slug} has no PDF. Run npm run documents`));
 if (problems.length) {
   console.error(`Build stopped by the claims gate:\n- ${problems.join('\n- ')}`);
   process.exit(1);
@@ -96,10 +100,13 @@ await writeFile(
   join(out, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((p) => `  <url><loc>${site.origin}${p.path}</loc><lastmod>${today}</lastmod><priority>${p.priority}</priority></url>`).join('\n')}
+${urls.map((p) => `  <url><loc>${site.origin}${p.path}</loc><lastmod>${site.updated}</lastmod><priority>${p.priority}</priority></url>`).join('\n')}
 </urlset>
 `
 );
-await writeFile(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${site.origin}/sitemap.xml\n`);
+// Search engines and AI assistants are welcome. The named agents are listed so nobody has to guess.
+const agents = ['*', 'Googlebot', 'Bingbot', 'Google-Extended', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'Claude-SearchBot', 'Claude-User', 'ClaudeBot', 'PerplexityBot', 'Applebot-Extended'];
+await writeFile(join(out, 'robots.txt'), `${agents.map((a) => `User-agent: ${a}`).join('\n')}\nAllow: /\nDisallow: /api/\n\nSitemap: ${site.origin}/sitemap.xml\n`);
+await writeFile(join(out, 'llms.txt'), llmsTxt());
 
 console.log(`Built ${pages.length} pages → ${relative(root, out)}/`);

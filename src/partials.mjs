@@ -1,19 +1,17 @@
 import { site, tel, mailto } from './site.mjs';
 import { categoryOptions } from './content/categories.mjs';
 import { recordTypes, lookups, credentials } from './content/credentials.mjs';
+import { kinds } from './content/guide.mjs';
+import { models, checkedOn } from './content/models.mjs';
+import { nav } from './nav.mjs';
 
 export const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-const nav = [
-  ['/prosthetics/', 'Prosthetics'],
-  ['/medical-robotics/', 'Medical robotics'],
-  ['/services/', 'Services'],
-  ['/compliance/', 'Compliance'],
-  ['/manufacturers/', 'Manufacturers'],
-  ['/about/', 'About'],
-];
+export const longDate = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
 
+// ---------- Structured data. Everything here must also be visible on the page.
 export const orgJsonLd = () => ({
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -33,6 +31,7 @@ export const orgJsonLd = () => ({
     postalCode: site.address.postal,
     addressCountry: site.address.country,
   },
+  knowsAbout: ['Limb prosthetics', 'Bionic hands', 'Microprocessor knees', 'Patient transfer equipment', 'Hospital delivery robots', 'Rehabilitation robotics', 'Medical humanoid robots'],
   areaServed: [
     { '@type': 'AdministrativeArea', name: 'South Florida' },
     { '@type': 'Country', name: 'United States' },
@@ -75,12 +74,102 @@ export const serviceJsonLd = ({ path, h1, description, nav: name }) => ({
   audience: { '@type': 'BusinessAudience', name: 'Healthcare facilities and licensed clinics' },
 });
 
-export function layout({ path, title, description, body, jsonLd = [], section = path }) {
+const siteJsonLd = () => ({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${site.origin}/#website`,
+  name: site.name,
+  url: `${site.origin}/`,
+  publisher: { '@id': `${site.origin}/#organization` },
+});
+
+const pageJsonLd = ({ path, title, description, updated, image }) => ({
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${site.origin}${path}#page`,
+  url: `${site.origin}${path}`,
+  name: title,
+  description,
+  dateModified: updated,
+  primaryImageOfPage: image,
+  isPartOf: { '@id': `${site.origin}/#website` },
+  publisher: { '@id': `${site.origin}/#organization` },
+  inLanguage: 'en-US',
+});
+
+export const faqJsonLd = (items) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } })),
+});
+
+export const articleJsonLd = ({ path, h1, description, updated, image }) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: h1,
+  description,
+  image,
+  datePublished: updated,
+  dateModified: updated,
+  author: { '@id': `${site.origin}/#organization` },
+  publisher: { '@id': `${site.origin}/#organization` },
+  mainEntityOfPage: `${site.origin}${path}`,
+});
+
+export const modelsJsonLd = (path, key, name) => ({
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name,
+  numberOfItems: models[key].items.length,
+  itemListElement: models[key].items.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: `${m.maker} ${m.name}`, url: `${site.origin}${path}#${m.id}` })),
+});
+
+const imageUrl = (name) => `${site.origin}/assets/img/${name ? `${name}-${(SHAPES[name] || [1360])[0]}.jpg` : 'og-image.jpg'}`;
+export { imageUrl };
+
+// ---------- Header with mega menu
+const chevron = '<svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true" focusable="false"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function header(path, section) {
+  const current = (href) => (href === path ? ' aria-current="page"' : href === section ? ' aria-current="true"' : '');
+  const panel = (n) => `<div class="mega" id="menu-${n.id}">
+        <div class="wrap mega-row">
+          ${n.groups
+            .map(
+              (g) => `<div class="mega-group"><p class="mega-h"><a href="${g.href}">${esc(g.title)}</a></p><ul>${g.items
+                .map(([href, label, short]) => `<li><a href="${href}"${href === path ? ' aria-current="page"' : ''}><strong>${esc(label)}</strong>${short ? `<span>${esc(short)}</span>` : ''}</a></li>`)
+                .join('')}</ul></div>`
+            )
+            .join('\n          ')}
+          <a class="mega-feature" href="${n.feature.href}">${pic(n.feature.img, '', { sizes: '320px' })}<span><small>${esc(n.feature.kicker)}</small>${esc(n.feature.label)}</span></a>
+        </div>
+      </div>`;
+  return `<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/"><img src="/assets/img/logo-ink.svg" width="470" height="100" alt="Rovkin Robotics home"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul class="nav-top">${nav
+        .map((n) =>
+          n.groups
+            ? `
+      <li class="has-mega"><a href="${n.href}"${current(n.href)}>${esc(n.label)}</a><button class="mega-btn" type="button" aria-expanded="false" aria-controls="menu-${n.id}" hidden><span class="visually-hidden">${esc(n.label)} menu</span>${chevron}</button>
+      ${panel(n)}</li>`
+            : `<li><a href="${n.href}"${current(n.href)}>${esc(n.label)}</a></li>`
+        )
+        .join('')}
+      <li class="nav-cta"><a href="/contact/"${current('/contact/')}>Contact</a></li></ul>
+    </nav>
+  </div>
+</header>`;
+}
+
+export function layout({ path, title, description, body, jsonLd = [], section = path, img = '', updated = site.updated, type = 'website' }) {
   const canonical = `${site.origin}${path}`;
-  const ld = [orgJsonLd(), ...jsonLd]
+  const image = imageUrl(img);
+  const ld = [orgJsonLd(), siteJsonLd(), pageJsonLd({ path, title, description, updated, image }), ...jsonLd]
     .map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`)
     .join('\n');
-  const current = (href) => (href === path ? ' aria-current="page"' : href === section ? ' aria-current="true"' : '');
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -89,13 +178,13 @@ export function layout({ path, title, description, body, jsonLd = [], section = 
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${type}">
 <meta property="og:site_name" content="${site.name}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${site.origin}/assets/img/og-image.jpg">
-<meta property="og:image:alt" content="Rovkin Robotics, with an illustration of a bionic hand">
+<meta property="og:image" content="${image}">
+<meta property="og:image:alt" content="${img ? `Original illustration for ${esc(title.split(' | ')[0])}` : 'Rovkin Robotics, with an illustration of a bionic hand'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -109,15 +198,7 @@ ${ld}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap header-row">
-    <a class="brand" href="/"><img src="/assets/img/logo-ink.svg" width="470" height="100" alt="Rovkin Robotics home"></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
-    <nav id="site-nav" class="site-nav" aria-label="Main">
-      <ul>${nav.map(([href, label]) => `<li><a href="${href}"${current(href)}>${esc(label)}</a></li>`).join('')}<li class="nav-cta"><a href="/contact/"${current('/contact/')}>Contact</a></li></ul>
-    </nav>
-  </div>
-</header>
+${header(path, section)}
 <main id="main" tabindex="-1">
 ${body}
 </main>
@@ -138,22 +219,25 @@ function footer() {
     <div>
       <h2 class="footer-h">Solutions</h2>
       ${list([
-        ['/prosthetics/upper-limb/', 'Upper-limb prosthetics'],
-        ['/prosthetics/lower-limb/', 'Lower-limb prosthetics'],
-        ['/assistive-robotic-arms/', 'Assistive robotic arms'],
-        ['/patient-transfer/', 'Patient transfer'],
-        ['/hospital-logistics/', 'Hospital logistics'],
+        ['/prosthetics/', 'Limb prosthetics'],
+        ['/prosthetics/upper-limb/', 'Arms and hands'],
+        ['/prosthetics/lower-limb/', 'Legs and feet'],
+        ['/transport/', 'Transport'],
         ['/rehabilitation-robotics/', 'Rehabilitation robotics'],
+        ['/assistive-robotic-arms/', 'Assistive robotic arms'],
         ['/medical-humanoids/', 'Medical humanoids'],
+        ['/medical-robotics/', 'All medical robotics'],
       ])}
     </div>
     <div>
       <h2 class="footer-h">Company</h2>
       ${list([
         ['/services/', 'Services'],
-        ['/compliance/', 'Credentials & compliance'],
         ['/manufacturers/', 'For manufacturers'],
-        ['/technology-guide/', 'Technology guide'],
+        ['/compliance/', 'Credentials & compliance'],
+        ['/guides/', 'Buying guides'],
+        ['/faq/', 'Questions and answers'],
+        ['/downloads/', 'Downloads'],
         ['/about/', 'About'],
         ['/contact/', 'Contact'],
         ['/privacy/', 'Privacy notice'],
@@ -192,16 +276,17 @@ export function pic(name, alt, { sizes = '100vw', cls = '', eager = false } = {}
 
 const crumbNav = (crumbs) =>
   crumbs.length > 1
-    ? `<nav class="crumbs" aria-label="Breadcrumb"><ol>${crumbs.slice(0, -1).map(([h, l]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ol></nav>`
+    ? `<nav class="crumbs" aria-label="Breadcrumb"><ol>${crumbs.map(([h, l], i) => (i < crumbs.length - 1 ? `<li><a href="${h}">${esc(l)}</a></li>` : `<li aria-current="page">${esc(l)}</li>`)).join('')}</ol></nav>`
     : '';
 
-export function pageHero({ h1, lead, actions = '', img = '', alt = '', portrait = false, crumbs = [] }) {
+export function pageHero({ h1, lead, actions = '', img = '', alt = '', portrait = false, crumbs = [], byline = '' }) {
   return `<section class="page-hero${img ? ' has-img' : ''}${portrait ? ' is-portrait' : ''}">
   <div class="wrap page-hero-row">
     <div class="page-hero-copy">
       ${crumbNav(crumbs)}
       <h1>${h1}</h1>
       <p class="lead">${lead}</p>
+      ${byline ? `<p class="byline">${byline}</p>` : ''}
       ${actions ? `<div class="actions">${actions}</div>` : ''}
     </div>
     ${img ? `<figure class="page-hero-fig">${pic(img, alt, { sizes: '(max-width: 900px) 100vw, 50vw', eager: true })}<figcaption>Original illustration, not a specific product</figcaption></figure>` : ''}
@@ -220,15 +305,57 @@ export function table({ caption, cols, rows, cls = '' }) {
 </table>`;
 }
 
+// ---------- Product models
+const askUrl = (category, m) => inquiryUrl({ path: 'facility', category, model: `${m.maker.split(/ \(|, | with /)[0]} ${m.name}` });
+
+/** Comparison table plus one short entry per model. */
+export function modelSections({ key, category, name }) {
+  const { cols, items } = models[key];
+  const blank = '<span class="na">Ask the maker</span>';
+  const shown = cols.map((c, i) => (items.some((m) => m.cells[i]) ? i : -1)).filter((i) => i >= 0);
+  return `<section class="section models" id="models" aria-labelledby="models-h">
+  <div class="wrap">
+    <h2 id="models-h">${items.length} models compared</h2>
+    <p class="section-lead">Figures come from each maker’s own pages, last checked ${longDate(checkedOn)}. Confirm them with the maker before you order.</p>
+    ${table({
+      caption: `${name}: published figures by model`,
+      cols: ['Model', ...shown.map((i) => cols[i])],
+      rows: items.map((m) => [`<a href="#${m.id}">${esc(m.name)}</a><span class="by">${esc(m.maker)}</span>`, ...shown.map((i) => (m.cells[i] ? esc(m.cells[i]) : blank))]),
+      cls: 'compare',
+    })}
+    <ul class="model-list">${items
+      .map(
+        (m) => `
+      <li id="${m.id}">${m.photo ? `<figure><img src="${m.photo.src}" alt="${esc(m.photo.alt)}" loading="lazy"><figcaption>Photo: ${esc(m.photo.credit)}, used with permission</figcaption></figure>` : ''}
+        <h3>${esc(m.name)}</h3><p class="by">${esc(m.maker)} <span class="kind">${kinds[m.kind]}</span></p>
+        <p>${m.text}</p>
+        <p class="model-links"><a href="${m.url}" rel="noopener">Maker’s page<span class="visually-hidden"> for ${esc(m.name)}</span></a><a href="${askUrl(category, m)}">Ask about it<span class="visually-hidden">: ${esc(m.name)}</span></a></p></li>`
+      )
+      .join('')}
+    </ul>
+    <p class="fine">Models are listed for reference. A listing isn’t a partnership, and it doesn’t mean Rovkin can supply every model to every facility. Product names belong to their owners.</p>
+  </div>
+</section>`;
+}
+
+/** Direct answer to the question the page is about. */
+export const definition = ([q, a]) => `<section class="section define" aria-labelledby="what-is">
+  <div class="wrap split">
+    <h2 id="what-is">${q}</h2>
+    <p class="answer-lead">${a}</p>
+  </div>
+</section>`;
+
 export const checks = (items) =>
   `<dl class="checks${items.length === 4 ? ' four' : ''}">${items.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>`;
 
-export function faq(id, title, items) {
+export function faq(id, title, items, foot = '') {
   return `<section class="section faq" aria-labelledby="${id}">
   <div class="wrap split">
     <h2 id="${id}">${title}</h2>
     <div>
     ${items.map(([q, a]) => `<details><summary>${q}</summary><div class="answer"><p>${a}</p></div></details>`).join('\n    ')}
+    ${foot ? `<p class="next">${foot}</p>` : ''}
     </div>
   </div>
 </section>`;

@@ -3,11 +3,7 @@
 const { chromium } = require('playwright');
 const { mkdirSync } = require('node:fs');
 const BASE = process.env.BASE || 'http://localhost:8888';
-const pages = [
-  '/', '/prosthetics/', '/prosthetics/upper-limb/', '/prosthetics/lower-limb/', '/medical-robotics/', '/assistive-robotic-arms/', '/patient-transfer/',
-  '/hospital-logistics/', '/rehabilitation-robotics/', '/medical-humanoids/', '/services/', '/compliance/', '/manufacturers/', '/technology-guide/',
-  '/about/', '/contact/', '/privacy/', '/contact/sent/', '/contact/not-sent/', '/404.html',
-];
+let pages = [], origin = ''; // read from the sitemap, plus the three pages that are not in it
 const widths = [375, 768, 1440];
 const out = 'test-output';
 mkdirSync(out, { recursive: true });
@@ -19,6 +15,14 @@ const toolbar = (text) => /\/\/deploy-preview-\d+--/.test(BASE) && /app\.netlify
 
 (async () => {
   const browser = await chromium.launch();
+  {
+    const p = await browser.newPage(); await p.goto(BASE + '/');
+    const locs = await p.evaluate(() => fetch('/sitemap.xml').then((r) => r.text()).then((x) => [...x.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1])));
+    origin = new URL(locs[0]).origin;
+    pages = [...locs.map((u) => new URL(u).pathname), '/contact/sent/', '/contact/not-sent/', '/404.html'];
+    for (const f of ['/robots.txt', '/llms.txt']) if ((await p.evaluate((u) => fetch(u).then((r) => r.status), f)) !== 200) fail(`Missing ${f}`);
+    await p.close();
+  }
   const open = async (opts = {}) => (await browser.newContext({ viewport: { width: 1440, height: 900 }, ...opts })).newPage();
 
   // 1. Layout at each width: no sideways scroll, no script errors, no broken or stretched images, no third-party requests
@@ -63,7 +67,7 @@ const toolbar = (text) => /\/\/deploy-preview-\d+--/.test(BASE) && /app\.netlify
       }));
       if (m.h1 !== 1) fail(`${path} has ${m.h1} h1`);
       if (!m.d) fail(`${path} has no description`);
-      if (m.index && m.c !== `https://rovkinrobotics.com${path}`) fail(`${path} canonical is ${m.c}`);
+      if (m.index && m.c !== origin + path) fail(`${path} canonical is ${m.c}`);
       if (!m.ld.includes('Organization')) fail(`${path} has no Organization data`);
     }
     for (const path of seen) { const code = await p.evaluate((u) => fetch(u).then((r) => r.status), path); if (code !== 200) fail(`Broken link ${path}: ${code}`); }
@@ -93,6 +97,51 @@ const toolbar = (text) => /\/\/deploy-preview-\d+--/.test(BASE) && /app\.netlify
     console.log('Keyboard: skip link first, 20 tab stops with visible focus, mobile menu opens and closes');
   };
 
+  // 3b. Mega menu: hover, arrow button, Escape, one open at a time, phone accordion
+  const mega = async () => {
+    const p = await open(); await p.goto(BASE + '/');
+    const panel = (n) => p.isVisible(`.has-mega >> nth=${n} >> .mega`);
+    const count = await p.locator('.has-mega').count();
+    for (let n = 0; n < count; n++) {
+      const b = p.locator('.mega-btn').nth(n);
+      await b.focus(); await p.keyboard.press('Enter');
+      if (!(await panel(n)) || (await b.getAttribute('aria-expanded')) !== 'true') fail(`Menu ${n} does not open by keyboard`);
+      if (n && (await panel(n - 1))) fail(`Menu ${n - 1} stays open behind menu ${n}`);
+      const box = await p.locator('.has-mega').nth(n).locator('.mega').boundingBox();
+      if (box.x < 0 || box.x + box.width > 1440 || box.y + box.height > 900) fail(`Menu ${n} runs off a 1440x900 screen`);
+    }
+    await p.keyboard.press('Tab');
+    if (!(await panel(count - 1))) fail('Menu closes when the focus moves into it');
+    await p.keyboard.press('Escape');
+    if ((await panel(count - 1)) || !(await p.evaluate(() => document.activeElement.classList.contains('mega-btn')))) fail('Escape does not close the menu and return focus');
+    await p.hover('.has-mega >> nth=0'); await p.waitForTimeout(350);
+    if (!(await panel(0))) fail('Menu does not open on hover');
+    await p.mouse.move(700, 880); await p.waitForTimeout(450);
+    if (await panel(0)) fail('Menu does not close when the mouse leaves');
+    const m = await open({ viewport: { width: 375, height: 800 }, hasTouch: true, isMobile: true }); await m.goto(BASE + '/');
+    await m.tap('.menu-btn'); await m.tap('.mega-btn >> nth=0');
+    if (!(await m.isVisible('.mega a[href="/prosthetics/bionic-hands/"]'))) fail('Phone menu section does not open');
+    await m.tap('.mega a[href="/prosthetics/bionic-hands/"]'); await m.waitForURL('**/prosthetics/bionic-hands/');
+    console.log(`Menus: ${count} panels open by mouse, keyboard and touch, and close with Escape`);
+  };
+
+  // 3c. Home animation: plays muted, can be paused, and gives way to a still picture for reduced motion
+  const motion = async () => {
+    const p = await open(); await p.goto(BASE + '/');
+    await p.waitForSelector('.hero-stage.playing', { timeout: 15000 }).catch(() => fail('Home animation did not start'));
+    await p.waitForTimeout(3600);
+    const st = () => p.evaluate(() => [...document.querySelectorAll('.hero-stage video')].map((v) => ({ paused: v.paused, muted: v.muted, t: v.currentTime, src: v.currentSrc })));
+    const a = await st();
+    if (a.length !== 1 || a[0].paused || !a[0].muted || !/hand-loop/.test(a[0].src)) fail(`Home animation did not move on to its loop: ${JSON.stringify(a)}`);
+    await p.click('.hero-toggle');
+    if (!(await st())[0].paused || !/Play/.test(await p.textContent('.hero-toggle'))) fail('Pause button does not work');
+    await p.click('.hero-toggle');
+    if ((await st())[0].paused) fail('Play button does not work');
+    const q = await open({ reducedMotion: 'reduce' }); await q.goto(BASE + '/');
+    if ((await q.locator('video').count()) || !(await q.isVisible('.hero-still'))) fail('Reduced motion still loads the animation');
+    console.log('Animation: starts muted, loops, pauses, and is replaced by a still picture for reduced motion');
+  };
+
   // 4. Form. The endpoint is mocked so no email is ever sent.
   const fill = async (f, extra = {}) => { for (const [k, v] of Object.entries({ name: 'Pat Lee', organization: 'Example Clinic', email: 'pat@example.com', location: 'Jupiter, FL', ...extra })) await f.fill(`#f-${k}`, v); };
   const status = async (f) => (await f.textContent('.form-status')).trim();
@@ -101,6 +150,7 @@ const toolbar = (text) => /\/\/deploy-preview-\d+--/.test(BASE) && /app\.netlify
     const f = await open();
     await f.route(api, (r) => r.fulfill({ json: { configured: false } }));
     await f.goto(`${BASE}/contact/?path=facility&category=lower-limb#inquiry`, { waitUntil: 'networkidle' });
+    if ((await f.inputValue('#f-message')) !== '') fail('Message is prefilled without a model');
     if ((await f.inputValue('#f-category')) !== 'lower-limb') fail('Category not preselected from the link');
     if (!(await f.isVisible('#f-facility')) || (await f.isVisible('#f-website'))) fail('Facility form shows the wrong fields');
     if (!(await f.isVisible('[data-config-note]'))) fail('No notice when online sending is unavailable');
@@ -130,15 +180,20 @@ const toolbar = (text) => /\/\/deploy-preview-\d+--/.test(BASE) && /app\.netlify
       if (label === 'ok') await s.locator('.form-status').screenshot({ path: `${out}/form-success.png` });
       else if ((await s.inputValue('#f-name')) !== 'Pat Lee') fail('Form was cleared after a failed send');
     }
+    const g = await open(); await g.goto(`${BASE}/prosthetics/bionic-hands/`); await g.locator('.model-links a[href^="/contact/"]').first().click();
+    if (!/ask about the \S+/.test(await g.inputValue('#f-message'))) fail('“Ask about it” does not carry the model name to the form');
     // No JavaScript
     const n = await open({ javaScriptEnabled: false, viewport: { width: 375, height: 800 } }); await n.goto(BASE + '/contact/');
     if (!(await n.isVisible('#site-nav a[href="/contact/"]')) || !(await n.isVisible('#f-facility')) || !(await n.isVisible('#f-website'))) fail('Navigation or form fields hidden without JavaScript');
     console.log('Form: preselect, validation, patient-data stop, fallback, success, failed send and no-JavaScript checked');
   };
 
-  await Promise.all([...widths.map(layout), links(), keyboard(), form()]);
+  // ONLY=mega,form runs just those parts
+  const parts = { ...Object.fromEntries(widths.map((w) => [`layout${w}`, () => layout(w)])), links, keyboard, mega, motion, form };
+  const chosen = (process.env.ONLY || Object.keys(parts).join()).split(',');
+  await Promise.all(chosen.map((name) => parts[name]().catch((e) => fail(`${name} stopped: ${e.message.split('\n')[0]}`))));
   await browser.close();
-  console.log(`Layout: ${pages.length} pages at ${widths.join(', ')} px`);
+  console.log(`Ran: ${chosen.join(', ')} on ${pages.length} pages`);
   console.log(problems.length ? `\nPROBLEMS:\n- ${[...new Set(problems)].join('\n- ')}` : '\nNo problems found.');
   process.exitCode = problems.length ? 1 : 0;
 })();

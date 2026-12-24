@@ -11,7 +11,7 @@ Technical steps only. This repository is public, so business approvals, credenti
 ## 2. Domain and HTTPS
 
 - [ ] Netlify → **Domain management**: add `rovkinrobotics.com` and `www.rovkinrobotics.com`.
-- [ ] Make **rovkinrobotics.com** the primary domain. `netlify.toml` sends `www` to it, and every canonical URL uses it.
+- [ ] Make **rovkinrobotics.com** the primary domain. `netlify.toml` sends `www` to it. Then trigger a new deploy: canonical addresses, the sitemap and `llms.txt` follow the primary domain automatically.
 - [ ] At the registrar, switch to Netlify DNS or add the records Netlify shows. Keep the existing **MX**, SPF and TXT records, because they carry email.
 - [ ] When the certificate is issued, check that `http://`, `https://www.` and `https://` all end at `https://rovkinrobotics.com/`.
 
@@ -36,10 +36,25 @@ Use an outside email address, not sam@.
 
 ## 5. Search engines
 
-- [ ] Google Search Console: verify the domain and submit `https://rovkinrobotics.com/sitemap.xml`.
-- [ ] Test the home page in Google's Rich Results Test.
+The site itself is ready to be read. These steps get it found. None of them can promise a ranking or a mention by an AI assistant.
+
+Do these once the domain works, in this order:
+
+- [ ] **Google Search Console:** verify the domain and submit `https://rovkinrobotics.com/sitemap.xml`. Request indexing for the home page, `/prosthetics/`, the product type pages and the guides.
+- [ ] **Bing Webmaster Tools:** import the site from Search Console and submit the same sitemap. Bing's index also feeds other assistants, so don't skip it.
+- [ ] **Rich Results Test:** run the home page, one product type page and one guide.
+- [ ] **Google Business Profile:** create or claim it. Name, address and phone must match the website exactly.
+- [ ] **LinkedIn company page:** same name, address, phone and one-sentence description as the website. Link to the site.
+- [ ] **Links from others:** ask manufacturers with a signed agreement to list Rovkin on their dealer or partner page. Join the local chamber of commerce and relevant trade directories. Links and mentions on other sites matter more than anything left to do on this one.
+- [ ] **Add those profile addresses** to `sameAs` in `orgJsonLd` (`src/partials.mjs`) so search engines connect them.
+
+Every month:
+
+- [ ] In Search Console, look at the questions people searched for. If one isn't answered on the site, add it to `src/content/faqs.mjs` or write a guide.
+- [ ] Ask ChatGPT, Claude, Gemini and Perplexity the same five buyer questions and note whether Rovkin or its pages are cited.
 
 ## 6. Keep it accurate
 
-- [ ] Every three months: re-check the technology guide and update the "checked in" date on that page.
+- [ ] Every three months: re-check the models in `src/content/models.mjs` against the makers' pages, then update `checkedOn` there. The date shows on every product page.
+- [ ] Every six months: re-check each guide's sources and update its `updated` date. Medicare policy and FDA pages change.
 - [ ] Before a published credential expires: check the official record again and update `src/content/credentials.mjs`. An expired entry stops the build.

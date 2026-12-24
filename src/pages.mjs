@@ -1,19 +1,56 @@
 import { site, tel, mailto } from './site.mjs';
 import {
-  layout, pageHero, btn, more, pic, table, checks, faq, contactBand, inquiryUrl, inquiryForm, esc,
-  recordsTable, rolesTable, publishedCredentials, breadcrumbJsonLd, serviceJsonLd,
+  layout, pageHero, btn, more, pic, table, checks, faq, contactBand, inquiryUrl, inquiryForm, esc, longDate, imageUrl,
+  recordsTable, rolesTable, publishedCredentials, modelSections, definition,
+  breadcrumbJsonLd, serviceJsonLd, faqJsonLd, articleJsonLd, modelsJsonLd,
 } from './partials.mjs';
 import { prosthetics, categories, byKey } from './content/categories.mjs';
-import { guide, kinds } from './content/guide.mjs';
+import { types } from './content/types.mjs';
+import { models, checkedOn } from './content/models.mjs';
+import { kinds, partners } from './content/guide.mjs';
+import { services } from './content/services.mjs';
+import { guides, guideBySlug, guidePath } from './content/guides.mjs';
+import { faqs } from './content/faqs.mjs';
+import { documents, docBySlug, docPath } from './content/documents.mjs';
+
+const slugId = (t) => t.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const modelCount = Object.values(models).reduce((n, g) => n + g.items.length, 0);
 
 const consult = (category) => inquiryUrl(category ? { path: 'facility', category } : { path: 'facility' });
 const partner = inquiryUrl({ path: 'manufacturer' });
 
-// ---------------------------------------------------------------- HOME
-const tile = (c, cls = '') => `<a class="tile ${cls}" href="${c.path}">
-        ${pic(c.img, c.alt, { sizes: cls.includes('wide') ? '(max-width: 760px) 100vw, 60vw' : '(max-width: 760px) 100vw, 34vw' })}
-        <div class="tile-body"><h3>${c.nav}</h3><p>${c.short}</p><p class="op">${c.operator}</p></div>
+// ---------------------------------------------------------------- SHARED BLOCKS
+/** Image tile for any page object that has path, nav, short and img. */
+const tile = (c, { cls = '', note = c.operator || '' } = {}) => `<a class="tile ${cls}" href="${c.path}">
+        ${pic(c.img, '', { sizes: cls.includes('wide') ? '(max-width: 760px) 100vw, 60vw' : '(max-width: 760px) 100vw, 34vw' })}
+        <div class="tile-body"><h3>${c.nav}</h3><p>${c.short}</p>${note ? `<p class="op">${note}</p>` : ''}</div>
       </a>`;
+const typeTile = (k) => tile(types[k], { note: `${models[types[k].models].items.length} models compared` });
+const typeTiles = (keys, title, lead = '') => `
+<section class="section" aria-labelledby="browse">
+  <div class="wrap">
+    <h2 id="browse">${title}</h2>
+    ${lead ? `<p class="section-lead">${lead}</p>` : ''}
+    <div class="tiles${keys.length === 3 ? '' : ' pairs'}">
+      ${keys.map(typeTile).join('\n      ')}
+    </div>
+  </div>
+</section>`;
+const guideTile = (g) => tile({ path: guidePath(g.slug), nav: g.nav, short: g.description, img: g.img }, { note: 'Read the guide', cls: 'slim' });
+
+const docRow = (d) => `<li><div><h3><a href="${docPath(d.slug)}">${d.title}</a></h3><p>${d.short}</p><p class="op">${d.for}</p></div><a class="btn btn-secondary" href="${docPath(d.slug)}">Open PDF<span class="visually-hidden">: ${d.title}</span></a></li>`;
+const docBlock = (slug) => (slug ? `<section class="section" aria-labelledby="doc-h"><div class="wrap"><h2 id="doc-h">Take this with you</h2><ul class="docs">${docRow(docBySlug[slug])}</ul></div></section>` : '');
+
+const pros = ['/prosthetics/', 'Prosthetics'];
+const hubs = {
+  upper: { crumbs: [pros, [prosthetics.upper.path, 'Arms and hands']], section: '/prosthetics/' },
+  lower: { crumbs: [pros, [prosthetics.lower.path, 'Legs and feet']], section: '/prosthetics/' },
+  rehab: { crumbs: [['/rehabilitation-robotics/', 'Rehabilitation']], section: '/rehabilitation-robotics/' },
+  transport: { crumbs: [['/transport/', 'Transport']], section: '/transport/' },
+};
+
+// ---------------------------------------------------------------- HOME
+const chips = (keys) => `<ul class="chips">${keys.map((k) => `<li><a href="${types[k].path}">${types[k].nav}</a></li>`).join('')}</ul>`;
 
 const home = () =>
   layout({
@@ -22,16 +59,21 @@ const home = () =>
     description:
       'Rovkin Robotics sources advanced limb prosthetics and medical robotics for clinics, hospitals and rehabilitation centers. Based in West Palm Beach, Florida.',
     body: `
-<section class="hero" aria-labelledby="hero-h">
-  <div class="hero-media">${pic('hero', 'Illustration of a white and graphite bionic hand reaching upward, with an orange ring at the wrist', { eager: true })}<p class="hero-note">Original illustration</p></div>
-  <div class="wrap hero-copy">
+<section class="hero on-dark" aria-labelledby="hero-h">
+  <div class="wrap hero-grid">
     <h1 id="hero-h">Medical Robotics &amp; Advanced Limb Prosthetics</h1>
-    <p class="lead">Connecting healthcare professionals with emerging robotics, assistive devices and prosthetic technology.</p>
-    <div class="actions">
-      ${btn(consult(), 'Request a Facility Consultation')}
-      ${btn('/prosthetics/', 'Explore Prosthetic Solutions', 'secondary')}
+    <div class="hero-stage" data-hero>
+      <img class="hero-still" src="/assets/video/hand-still.webp" width="960" height="960" alt="A white and graphite bionic hand, raised with its fingers open">
     </div>
-    <p class="hero-third">Make medical devices? ${more(partner, 'Discuss a Distribution Partnership')}</p>
+    <div class="hero-side">
+      <p class="lead">Connecting healthcare professionals with emerging robotics, assistive devices and prosthetic technology.</p>
+      <div class="actions">
+        ${btn(consult(), 'Request a Facility Consultation')}
+        ${btn('/prosthetics/', 'Explore Prosthetic Solutions', 'secondary')}
+      </div>
+      <p class="hero-third">Make medical devices? ${more(partner, 'Discuss a Distribution Partnership')}</p>
+    </div>
+    <p class="hero-note"><button class="hero-toggle" type="button" hidden>Pause animation</button> <span>Original animation, not a specific product</span></p>
   </div>
 </section>
 
@@ -39,20 +81,19 @@ const home = () =>
   <div class="wrap flagship-grid">
     <div class="flagship-copy">
       <h2 id="pros-h">Prosthetics come first here</h2>
-      <p class="section-lead">Bionic hands, powered elbows, microprocessor knees and carbon feet come from different makers, each with its own account rules, training and lead times. We give licensed clinics one place to compare them and one contact for the order.</p>
+      <p class="section-lead">Hands, elbows, knees and feet come from different makers, each with its own account rules, training and lead times. We give licensed clinics one place to compare them and one contact for the order.</p>
       <div class="limb">
-        <h3><a href="/prosthetics/upper-limb/">Upper limb</a></h3>
-        <p>Multi-articulating hands, electric hooks, elbows, wrists, partial-hand and finger devices, electrodes and control systems.</p>
+        <h3><a href="/prosthetics/upper-limb/">Arms and hands</a></h3>
+        ${chips(prosthetics.upper.types)}
       </div>
       <div class="limb">
-        <h3><a href="/prosthetics/lower-limb/">Lower limb</a></h3>
-        <p>Microprocessor, powered and mechanical knees, ankles, feet, integrated systems, liners, suspension and adapters.</p>
+        <h3><a href="/prosthetics/lower-limb/">Legs and feet</a></h3>
+        ${chips(prosthetics.lower.types)}
       </div>
       <p class="fine">For licensed prosthetic and orthotic clinics. Patients are assessed and fitted by their own clinician.</p>
-      ${more('/prosthetics/', 'How prosthetics sourcing works')}
     </div>
-    <a class="flagship-leg" href="/prosthetics/lower-limb/">${pic('leg', prosthetics.lower.alt, { sizes: '(max-width: 900px) 50vw, 26vw' })}<span>Lower limb</span></a>
-    <a class="flagship-hand" href="/prosthetics/upper-limb/">${pic('hand', prosthetics.upper.alt, { sizes: '(max-width: 900px) 50vw, 30vw' })}<span>Upper limb</span></a>
+    <a class="flagship-leg" href="/prosthetics/lower-limb/">${pic('leg', prosthetics.lower.alt, { sizes: '(max-width: 900px) 50vw, 26vw' })}<span>Legs and feet</span></a>
+    <a class="flagship-hand" href="/prosthetics/upper-limb/">${pic('hand', prosthetics.upper.alt, { sizes: '(max-width: 900px) 50vw, 30vw' })}<span>Arms and hands</span></a>
   </div>
 </section>
 
@@ -63,7 +104,7 @@ const home = () =>
       <p class="section-lead">Each one says who runs it, because that changes training, risk review and staffing.</p>
     </div>
     <div class="tiles">
-      ${tile(byKey['patient-transfer'], 'wide')}
+      ${tile(byKey['patient-transfer'], { cls: 'wide' })}
       ${tile(byKey['assistive-arms'])}
       ${tile(byKey.logistics)}
       ${tile(byKey.rehabilitation)}
@@ -100,6 +141,20 @@ const home = () =>
   </div>
 </section>
 
+<section class="section tint" aria-labelledby="guides-h">
+  <div class="wrap">
+    <div class="head-row">
+      <h2 id="guides-h">Buying guides, with sources</h2>
+      <p class="section-lead">Direct answers to the questions procurement and clinic teams ask first. ${more('/guides/', 'See all guides')}</p>
+    </div>
+    <div class="tiles">
+      ${['microprocessor-vs-powered-vs-mechanical-knees', 'fda-registered-cleared-approved', 'hospital-robot-pilot-plan'].map((g) => guideTile(guideBySlug[g])).join('\n      ')}
+    </div>
+  </div>
+</section>
+
+${faq('faq', 'Questions we hear most', [...faqs[0].items.slice(0, 2), faqs[0].items[4], faqs[4].items[1]], more('/faq/', 'See all questions'))}
+
 <section class="section maker" aria-labelledby="mk-h">
   <div class="wrap split">
     <h2 id="mk-h">For manufacturers</h2>
@@ -115,33 +170,25 @@ ${contactBand()}`,
 
 // ---------------------------------------------------------------- PROSTHETICS
 const cols = ['Type', 'What it is', 'What to check'];
-const makersFor = (id) => {
-  const s = guide.find((g) => g.id === id);
-  if (!s) return '';
-  return `<section class="section tint" aria-labelledby="makers">
-  <div class="wrap split">
-    <h2 id="makers">Who makes it</h2>
-    <div>
-      <ul class="maker-list">${s.entries.map((e) => `<li><strong>${esc(e.maker)}</strong> ${esc(e.products)} <span class="kind">${kinds[e.kind]}</span></li>`).join('')}</ul>
-      <p class="fine">Listed for reference. It doesn’t mean Rovkin represents these companies or can supply every model. ${more(`/technology-guide/#${id}`, 'See the technology guide')}</p>
-    </div>
-  </div>
-</section>`;
-};
 
 function solution(c, { crumbs, section }) {
+  const g = c.guide && guideBySlug[c.guide];
   return layout({
     path: c.path,
     section,
+    img: c.img,
     title: c.title,
     description: c.description,
-    jsonLd: [breadcrumbJsonLd(crumbs), serviceJsonLd(c)],
+    updated: c.models ? checkedOn : site.updated,
+    jsonLd: [breadcrumbJsonLd(crumbs), serviceJsonLd(c), ...(c.models ? [modelsJsonLd(c.path, c.models, c.nav)] : []), faqJsonLd(c.faq)],
     body: `
-${pageHero({ h1: c.h1, lead: c.lead, img: c.img, alt: c.alt, portrait: c.portrait, crumbs, actions: `${btn(consult(c.key), 'Ask about this category')}${btn(tel, `Call ${site.phoneDisplay}`, 'secondary')}` })}
-
-<section class="section" aria-labelledby="types">
+${pageHero({ h1: c.h1, lead: c.lead, img: c.img, alt: c.alt, portrait: c.portrait, crumbs, actions: `${btn(consult(c.key), 'Ask about this category')}${c.models ? btn('#models', 'Compare models', 'secondary') : btn(tel, `Call ${site.phoneDisplay}`, 'secondary')}` })}
+${c.define ? definition(c.define) : ''}
+${c.types ? typeTiles(c.types, c.typesTitle, 'Each page lists the models, with the figures their makers publish.') : ''}
+${c.models ? modelSections({ key: c.models, category: c.key, name: c.nav }) : ''}
+<section class="section" aria-labelledby="${c.key === 'humanoids' ? 'fit' : 'types'}">
   <div class="wrap">
-    <h2 id="types">${c.rowsTitle}</h2>
+    <h2 id="${c.key === 'humanoids' ? 'fit' : 'types'}">${c.rowsTitle}</h2>
     ${table({ caption: c.rowsTitle, cols: c.key === 'humanoids' ? ['Scope', 'Examples', 'Our position'] : cols, rows: c.rows })}
   </div>
 </section>
@@ -160,14 +207,50 @@ ${
   <div class="wrap">
     <h2 id="checks">${c.checksTitle}</h2>
     ${checks(c.checks)}
+    ${g ? `<p class="next">Next: ${more(guidePath(g.slug), g.h1)}</p>` : ''}
   </div>
 </section>
-
-${makersFor(c.guideId)}
 
 ${faq('faq', 'Questions', c.faq)}
 
 ${contactBand({ href: consult(c.key) })}`,
+  });
+}
+
+// ---------------------------------------------------------------- PRODUCT TYPE PAGES
+function typePage(t) {
+  const { crumbs: parent, section } = hubs[t.hub];
+  const crumbs = [...parent, [t.path, t.nav]];
+  const g = t.guide && guideBySlug[t.guide];
+  const related = [...t.related.map((k) => tile(types[k], { cls: 'slim', note: '' })), ...(t.relatedPaths || []).map((p) => tile(categories.find((c) => c.path === p), { cls: 'slim', note: '' })), ...(g ? [guideTile(g)] : [])];
+  return layout({
+    path: t.path,
+    section,
+    img: t.img,
+    title: t.title,
+    description: t.description,
+    updated: checkedOn,
+    jsonLd: [breadcrumbJsonLd(crumbs), modelsJsonLd(t.path, t.models, t.nav), faqJsonLd(t.faq)],
+    body: `
+${pageHero({ h1: t.h1, lead: t.lead, img: t.img, alt: t.alt, crumbs, actions: `${btn('#models', 'Compare models')}${btn(consult(t.category), 'Ask for a quote', 'secondary')}` })}
+${definition(t.define)}
+${modelSections({ key: t.models, category: t.category, name: t.nav })}
+<section class="section tint" aria-labelledby="checks">
+  <div class="wrap">
+    <h2 id="checks">What to check before ordering</h2>
+    ${checks(t.checks)}
+  </div>
+</section>
+${faq('faq', 'Questions', t.faq)}
+<section class="section" aria-labelledby="related">
+  <div class="wrap">
+    <h2 id="related">Related pages</h2>
+    <div class="tiles${related.length === 4 ? ' four' : ''}">
+      ${related.join('\n      ')}
+    </div>
+  </div>
+</section>
+${contactBand({ title: 'Ask about a model', text: 'Name the models you’re weighing up, or describe the need in general terms. No patient details, please.', href: consult(t.category), label: 'Start an inquiry' })}`,
   });
 }
 
@@ -176,6 +259,7 @@ const prostheticsHub = () => {
   const { upper, lower } = prosthetics;
   return layout({
     path: '/prosthetics/',
+    img: 'hand',
     title: 'Advanced Limb Prosthetics for Clinics | Rovkin Robotics',
     description:
       'Upper- and lower-limb prosthetic systems for licensed O&P clinics: bionic hands, elbows, knees, ankles, feet and components, compared and sourced in one place.',
@@ -190,21 +274,18 @@ ${pageHero({
   actions: `${btn(consult('upper-limb'), 'Start a clinic inquiry')}${btn(tel, `Call ${site.phoneDisplay}`, 'secondary')}`,
 })}
 
-<section class="section" aria-label="Prosthetic categories">
-  <div class="wrap duo">
-    ${[upper, lower]
-      .map(
-        (c) => `<article class="duo-item">
-      <a href="${c.path}" class="duo-img" tabindex="-1" aria-hidden="true">${pic(c.img, '', { sizes: '(max-width: 760px) 100vw, 46vw' })}</a>
-      <h2>${c.h1}</h2>
-      <p>${c.lead}</p>
-      <ul class="tags">${c.rows.map((r) => `<li>${r[0]}</li>`).join('')}</ul>
-      ${more(c.path, `See ${c.nav.toLowerCase()}`)}
-    </article>`
-      )
-      .join('\n    ')}
+${[upper, lower]
+  .map(
+    (c, i) => `<section class="section" aria-labelledby="${c.key}">
+  <div class="wrap">
+    <div class="head-row"><h2 id="${c.key}">${i ? 'Legs and feet' : 'Arms and hands'}</h2><p class="section-lead">${c.lead} ${more(c.path, `${c.nav} overview`)}</p></div>
+    <div class="tiles${c.types.length === 4 ? ' four' : ''}">
+      ${c.types.map(typeTile).join('\n      ')}
+    </div>
   </div>
-</section>
+</section>`
+  )
+  .join('\n')}
 
 <section class="section tint" aria-labelledby="words">
   <div class="wrap">
@@ -241,6 +322,68 @@ ${contactBand({ title: 'Ask about a device', text: 'Send the models you’re wei
   });
 };
 
+// ---------------------------------------------------------------- TRANSPORT HUB
+const transport = () => {
+  const crumbs = [['/transport/', 'Transport']];
+  const items = [byKey['patient-transfer'], byKey.logistics];
+  const questions = [
+    ['What is the difference between patient transfer equipment and a hospital robot?', 'Patient transfer equipment moves a person from one surface to another, and trained staff run every move. A delivery robot carries supplies and drives itself. They have different safety rules, budgets and owners.'],
+    ['Which should a hospital start with?', 'Start with the problem you can already measure. Staff injuries and slow bed-to-stretcher moves point to transfer equipment. Nurses walking specimens and medication around the building point to delivery robots.'],
+    ['Can a robot push a patient in a bed or wheelchair?', 'We don’t source robots for that. Moving patients around a building stays with trained staff.'],
+  ];
+  return layout({
+    path: '/transport/',
+    img: 'delivery',
+    title: 'Hospital Transport: Patient Transfer & Robots | Rovkin Robotics',
+    description:
+      'Two kinds of hospital transport equipment: powered systems that move patients between surfaces, and self-driving robots that carry supplies. Compare both here.',
+    jsonLd: [breadcrumbJsonLd(crumbs), faqJsonLd(questions)],
+    body: `
+${pageHero({
+  h1: 'Transport for patients and supplies',
+  lead: 'Two different jobs that often land on the same purchasing desk. One moves people across a gap of a few inches. The other moves medication, specimens and linen across the building.',
+  img: 'cart',
+  alt: 'Illustration of a low white delivery robot carrying a shelf cart stacked with folded white and teal linen',
+  crumbs,
+  actions: `${btn(consult('patient-transfer'), 'Ask about patient transfer')}${btn(consult('logistics'), 'Ask about delivery robots', 'secondary')}`,
+})}
+<section class="section" aria-labelledby="browse">
+  <div class="wrap">
+    <h2 id="browse">Choose what you need to move</h2>
+    <div class="tiles pairs">
+      ${items.map((c) => tile(c, { note: `${models[c.models].items.length} models compared. ${c.operator}.` })).join('\n      ')}
+    </div>
+  </div>
+</section>
+<section class="section tint" aria-labelledby="diff">
+  <div class="wrap">
+    <h2 id="diff">How the two compare</h2>
+    ${table({
+      caption: 'Patient transfer equipment and delivery robots compared',
+      cols: ['Question', 'Patient transfer', 'Delivery robots'],
+      rows: [
+        ['What it moves', 'A lying patient, sideways between two surfaces', 'Medication, specimens, supplies, meals, linen'],
+        ['Who controls it', 'Trained care staff, for every move', 'Drives itself after staff assign a trip'],
+        ['Who usually buys it', 'Nursing, imaging, safe patient handling', 'Pharmacy, lab, materials management, operations'],
+        ['Longest step', 'Trial on your own beds and tables', 'Elevators, doors and network approval'],
+        ['First question to ask', 'Does it fit our surfaces and weight limits?', 'Can it use our elevators?'],
+      ],
+    })}
+  </div>
+</section>
+<section class="section" aria-labelledby="read">
+  <div class="wrap">
+    <h2 id="read">Plan it properly</h2>
+    <div class="tiles pairs">
+      ${['patient-transfer-equipment-evaluation', 'hospital-robot-pilot-plan'].map((g) => guideTile(guideBySlug[g])).join('\n      ')}
+    </div>
+  </div>
+</section>
+${faq('faq', 'Questions', questions)}
+${contactBand()}`,
+  });
+};
+
 // ---------------------------------------------------------------- MEDICAL ROBOTICS HUB
 const roboticsHub = () => {
   const crumbs = [['/medical-robotics/', 'Medical robotics']];
@@ -274,7 +417,7 @@ ${contactBand()}`,
 };
 
 // ---------------------------------------------------------------- SERVICES
-const services = () => {
+const servicesHub = () => {
   const crumbs = [['/services/', 'Services']];
   return layout({
     path: '/services/',
@@ -289,6 +432,14 @@ ${pageHero({
   crumbs,
   actions: `${btn(consult(), 'Request a facility consultation')}${btn(tel, `Call ${site.phoneDisplay}`, 'secondary')}`,
 })}
+<section class="section" aria-labelledby="browse">
+  <div class="wrap">
+    <h2 id="browse">Four services</h2>
+    <div class="tiles four">
+      ${services.map((x) => tile(x, { cls: 'slim' })).join('\n      ')}
+    </div>
+  </div>
+</section>
 <section class="section" aria-labelledby="what">
   <div class="wrap">
     <h2 id="what">What we do, and what it depends on</h2>
@@ -298,11 +449,11 @@ ${pageHero({
       cols: ['Service', 'What we do', 'Depends on'],
       rows: [
         ['Needs assessment', 'Go through the task, space, users, workflow and budget with you, and list what a product has to meet.', 'Time with the people who’ll use it'],
-        ['Sourcing and quotes', 'Compare options and request pricing, lead times, regulatory records and account terms.', 'Manufacturer account rules and your eligibility'],
-        ['Demonstrations', 'Ask the manufacturer for a demonstration or trial and prepare a scoring sheet for your team.', 'Demo units and location'],
-        ['Training', 'Schedule the manufacturer’s own training for clinicians, operators and biomedical staff.', 'The manufacturer’s program and trainers'],
-        ['Delivery and installation', 'Coordinate shipping, site preparation, installation and your acceptance checks.', 'Who the manufacturer authorizes to install'],
-        ['Maintenance and warranty', 'Track service intervals and handle warranty and repair requests with the manufacturer.', 'Warranty terms and authorized service providers'],
+        ['<a href="/services/sourcing-and-quotes/">Sourcing and quotes</a>', 'Compare options and request pricing, lead times, regulatory records and account terms.', 'Manufacturer account rules and your eligibility'],
+        ['<a href="/services/demonstrations-training/">Demonstrations</a>', 'Ask the manufacturer for a demonstration or trial and prepare a scoring sheet for your team.', 'Demo units and location'],
+        ['<a href="/services/demonstrations-training/">Training</a>', 'Schedule the manufacturer’s own training for clinicians, operators and biomedical staff.', 'The manufacturer’s program and trainers'],
+        ['<a href="/services/delivery-installation/">Delivery and installation</a>', 'Coordinate shipping, site preparation, installation and your acceptance checks.', 'Who the manufacturer authorizes to install'],
+        ['<a href="/services/maintenance-warranty/">Maintenance and warranty</a>', 'Track service intervals and handle warranty and repair requests with the manufacturer.', 'Warranty terms and authorized service providers'],
       ],
     })}
   </div>
@@ -327,6 +478,123 @@ ${contactBand()}`,
   });
 };
 
+const servicePage = (x) => {
+  const crumbs = [['/services/', 'Services'], [x.path, x.nav]];
+  const i = services.indexOf(x);
+  const next = services[(i + 1) % services.length];
+  return layout({
+    path: x.path,
+    section: '/services/',
+    img: x.img,
+    title: x.title,
+    description: x.description,
+    jsonLd: [breadcrumbJsonLd(crumbs), serviceJsonLd(x), faqJsonLd(x.faq)],
+    body: `
+${pageHero({ h1: x.h1, lead: x.lead, crumbs, actions: `${btn(consult(), 'Request a facility consultation')}${btn(tel, `Call ${site.phoneDisplay}`, 'secondary')}` })}
+<section class="section" aria-labelledby="does">
+  <div class="wrap duo">
+    <div><h2 id="does">What we do</h2><ul class="plain-list">${x.does.map((d) => `<li>${d}</li>`).join('')}</ul></div>
+    <div><h2>What we need from you</h2><ul class="plain-list">${x.needs.map((d) => `<li>${d}</li>`).join('')}</ul></div>
+  </div>
+</section>
+<section class="section tint" aria-labelledby="depends">
+  <div class="wrap split"><h2 id="depends">What it depends on</h2><p class="answer-lead">${x.depends}</p></div>
+</section>
+${faq('faq', 'Questions', x.faq, `Next service: ${more(next.path, next.nav)}`)}
+${docBlock(x.doc)}
+${contactBand()}`,
+  });
+};
+
+// ---------------------------------------------------------------- GUIDES
+const guidesHub = () => {
+  const crumbs = [['/guides/', 'Guides']];
+  return layout({
+    path: '/guides/',
+    img: 'knee',
+    title: 'Buying Guides: Prosthetics & Medical Robotics | Rovkin Robotics',
+    description:
+      'Plain-language guides for clinics and hospitals: prosthetic knees, myoelectric arms, K-levels, FDA terms, patient transfer equipment and robot pilots.',
+    jsonLd: [breadcrumbJsonLd(crumbs)],
+    body: `
+${pageHero({ h1: 'Buying guides', lead: 'Each guide answers one question in the first paragraph, then shows the detail and the official sources behind it.', crumbs })}
+<section class="section" aria-labelledby="all">
+  <div class="wrap"><h2 id="all">Pick a question</h2><div class="tiles">
+      ${guides.map(guideTile).join('\n      ')}
+  </div></div>
+</section>
+<section class="section tint" aria-labelledby="also"><div class="wrap split"><h2 id="also">Also useful</h2>
+  <ul class="plain-list"><li>${more('/downloads/', 'Worksheets and scorecards to print')}</li><li>${more('/faq/', 'Questions and answers')}</li><li>${more('/technology-guide/', 'Maker directory')}</li><li>${more('/compliance/', 'How to check a credential')}</li></ul></div></section>
+${contactBand()}`,
+  });
+};
+
+const guidePage = (g) => {
+  const path = guidePath(g.slug);
+  const crumbs = [['/guides/', 'Guides'], [path, g.nav]];
+  const linked = g.see.map((p) => [...Object.values(types), ...categories, ...services].find((x) => x.path === p)).filter(Boolean);
+  const toc = [...(g.table ? [['compare', 'Side by side']] : []), ...g.sections.map(([h]) => [slugId(h), h]), ['faq', 'Questions'], ['sources', 'Sources']];
+  return layout({
+    path,
+    section: '/guides/',
+    img: g.img,
+    title: g.title,
+    description: g.description,
+    updated: g.updated,
+    type: 'article',
+    jsonLd: [breadcrumbJsonLd(crumbs), articleJsonLd({ path, h1: g.h1, description: g.description, updated: g.updated, image: imageUrl(g.img) }), faqJsonLd(g.faq)],
+    body: `
+<article>
+${pageHero({ h1: g.h1, lead: g.answer, img: g.img, alt: g.alt, portrait: g.img === 'leg', crumbs, byline: `By ${site.name}. Facts checked <time datetime="${g.updated}">${longDate(g.updated)}</time>.` })}
+${g.table ? `<section class="section" aria-labelledby="compare"><div class="wrap"><h2 id="compare">Side by side</h2>${table({ ...g.table, cls: 'compare' })}</div></section>` : ''}
+<div class="section guide-body"><div class="wrap guide-cols">
+  <nav class="toc" aria-label="On this page"><p>On this page</p><ul>${toc.map(([id, l]) => `<li><a href="#${id}">${l}</a></li>`).join('')}</ul></nav>
+  <div class="prose">
+    ${g.sections.map(([h, b]) => `<section aria-labelledby="${slugId(h)}"><h2 id="${slugId(h)}">${h}</h2>${b}</section>`).join('\n    ')}
+    <p class="fine">General information for healthcare buyers. It isn’t medical, legal or billing advice. Your licensed clinicians, payers and advisors have the final word.</p>
+  </div>
+</div></div>
+${faq('faq', 'Questions', g.faq)}
+<section class="section tint" aria-labelledby="sources"><div class="wrap split"><h2 id="sources">Sources</h2><ul class="plain-list">${g.sources.map(([l, u]) => `<li><a href="${u}" rel="noopener">${esc(l)}</a></li>`).join('')}</ul></div></section>
+</article>
+${docBlock(g.doc)}
+${linked.length ? `<section class="section" aria-labelledby="related"><div class="wrap"><h2 id="related">Look at the products</h2><div class="tiles${linked.length === 2 ? ' pairs' : ''}">${linked.map((c) => tile(c, { cls: 'slim', note: '' })).join('')}</div></div></section>` : ''}
+${contactBand({ href: consult(g.category) })}`,
+  });
+};
+
+// ---------------------------------------------------------------- FAQ
+const faqPage = () => {
+  const crumbs = [['/faq/', 'Questions and answers']];
+  return layout({
+    path: '/faq/',
+    title: 'Medical Robotics & Prosthetics FAQ | Rovkin Robotics',
+    description:
+      'Short answers about bionic hands, microprocessor knees, hospital robots, humanoids, FDA terms, patient privacy and how Rovkin Robotics works with manufacturers.',
+    jsonLd: [breadcrumbJsonLd(crumbs), faqJsonLd(faqs.flatMap((g) => g.items))],
+    body: `
+${pageHero({ h1: 'Questions and answers', lead: 'Short answers for clinics, hospitals and manufacturers. If yours isn’t here, call or write and we’ll answer it.', crumbs })}
+${faqs.map((g) => faq(g.id, g.title, g.items)).join('\n')}
+${contactBand({ title: 'Didn’t find it?' })}`,
+  });
+};
+
+// ---------------------------------------------------------------- DOWNLOADS
+const downloads = () => {
+  const crumbs = [['/downloads/', 'Downloads']];
+  return layout({
+    path: '/downloads/',
+    title: 'Free Worksheets & Scorecards (PDF) | Rovkin Robotics',
+    description:
+      'Printable PDFs for medical equipment buyers: an evaluation scorecard, a prosthetic clinic sourcing worksheet, a robot pilot plan and a manufacturer overview.',
+    jsonLd: [breadcrumbJsonLd(crumbs)],
+    body: `
+${pageHero({ h1: 'Downloads', lead: 'Worksheets and plans to print or fill in with your team. No sign-up. Please keep patient details off all of them.', crumbs })}
+<section class="section" aria-labelledby="docs-h"><div class="wrap"><h2 id="docs-h">Four documents</h2><ul class="docs">${documents.map(docRow).join('')}</ul></div></section>
+${contactBand()}`,
+  });
+};
+
 // ---------------------------------------------------------------- COMPLIANCE
 const compliance = () => {
   const crumbs = [['/compliance/', 'Credentials & compliance']];
@@ -346,6 +614,7 @@ ${pageHero({
   <div class="wrap">
     <h2 id="kinds">Five records, kept separate</h2>
     ${recordsTable()}
+    <p class="next">Read next: ${more(guidePath('fda-registered-cleared-approved'), 'FDA registered, cleared or approved?')}</p>
   </div>
 </section>
 ${publishedCredentials()}
@@ -375,7 +644,7 @@ ${publishedCredentials()}
     <dl class="defs">
       <div><dt>“FDA registered”</dt><dd>Means an establishment is on FDA’s list. It isn’t an approval, so we never use it as a selling point.</dd></div>
       <div><dt>“FDA certified”</dt><dd>We don’t use this phrase. FDA doesn’t certify companies or issue registration certificates.</dd></div>
-      <div><dt>“Partner”</dt><dd>Used only for a manufacturer with a signed agreement. Everyone else in our <a href="/technology-guide/">technology guide</a> is listed for reference.</dd></div>
+      <div><dt>“Partner”</dt><dd>Used only for a manufacturer with a signed agreement. Everyone else in our <a href="/technology-guide/">maker directory</a> is listed for reference.</dd></div>
       <div><dt>“Robotic”</dt><dd>Used only when a product is. Mechanical devices are labeled mechanical.</dd></div>
     </dl>
   </div>
@@ -410,7 +679,7 @@ const manufacturers = () => {
     body: `
 ${pageHero({
   h1: 'Your devices, presented the way you’d present them',
-  lead: 'Rovkin is building a focused medical line, starting with limb prosthetics. We’re looking for manufacturers who want accurate, clinician-led representation in South Florida.',
+  lead: 'Rovkin is building a focused medical line, starting with limb prosthetics. We’re looking for manufacturers who want accurate, careful representation in South Florida.',
   crumbs,
   actions: `${btn(partner, 'Discuss a distribution partnership')}${btn(tel, `Call ${site.phoneDisplay}`, 'secondary')}`,
 })}
@@ -464,41 +733,83 @@ ${pageHero({
     </div>
   </div>
 </section>
+<section class="section tint" aria-labelledby="listing">
+  <div class="wrap split">
+    <h2 id="listing">Your products on this site</h2>
+    <div>
+      <p class="section-lead">We compare ${modelCount} models by product type, using figures each maker publishes. If yours is listed, or should be, you can improve the entry.</p>
+      <ul class="plain-list">
+        <li>Send corrected specifications and the page that shows them</li>
+        <li>Send approved product photos with written permission, and we’ll add them with your credit line</li>
+        <li>Ask us to add a model, or to take one down</li>
+      </ul>
+      ${more('/technology-guide/', 'See the maker directory')}
+    </div>
+  </div>
+</section>
+${docBlock('manufacturer-partnership-overview')}
 ${contactBand({ title: 'Start with a short call', text: 'Tell us what you make, who buys it today and what you want from the US market.', href: partner, label: 'Discuss a distribution partnership' })}`,
   });
 };
 
-// ---------------------------------------------------------------- TECHNOLOGY GUIDE
+// ---------------------------------------------------------------- MAKER DIRECTORY (built from models.mjs)
+const pageFor = (key) => [...Object.values(types), ...categories].find((x) => x.models === key);
+const homes = { Fourier: 'https://www.fftai.com/' }; // makers whose model page sits on a support site
+const directory = () => {
+  const makers = new Map();
+  for (const [key, g] of Object.entries(models))
+    for (const m of g.items) {
+      const name = m.maker.split(/ \(|, /)[0];
+      if (!makers.has(name)) makers.set(name, { url: '', products: [], kinds: new Set() });
+      const e = makers.get(name);
+      if (!e.url) e.url = homes[name] || `${new URL(m.url).origin}/`;
+      e.products.push(`<a href="${pageFor(key).path}#${m.id}">${esc(m.name)}</a>`);
+      e.kinds.add(pageFor(key).nav);
+    }
+  return [...makers.entries()].sort(([a], [b]) => a.localeCompare(b, 'en'));
+};
+
 const technologyGuide = () => {
-  const crumbs = [['/technology-guide/', 'Technology guide']];
+  const crumbs = [['/technology-guide/', 'Maker directory']];
+  const list = directory();
   return layout({
     path: '/technology-guide/',
-    title: 'Medical Robotics & Prosthetics Maker Guide | Rovkin Robotics',
+    title: 'Prosthetics & Medical Robotics Makers | Rovkin Robotics',
     description:
-      'A plain reference to who makes bionic hands, microprocessor knees, transfer equipment, hospital robots and rehabilitation robotics, with official links.',
+      'A plain directory of who makes bionic hands, microprocessor knees, transfer equipment, hospital robots and rehabilitation robotics, with official links.',
+    updated: checkedOn,
     jsonLd: [breadcrumbJsonLd(crumbs)],
     body: `
 ${pageHero({
-  h1: 'Technology guide',
-  lead: 'Who makes what in prosthetics and medical robotics, in plain terms, with links to each company’s own pages.',
+  h1: 'Maker directory',
+  lead: `Who makes what: ${list.length} manufacturers and the ${modelCount} models compared on this site, with links to each company.`,
   crumbs,
 })}
-<section class="guide-note" aria-label="About this guide"><div class="wrap"><p><strong>This is a reference, not a supplier list.</strong> Rovkin claims no affiliation with a company unless its entry is marked “Partner”. Entries were checked in December 2026. Confirm current models, availability and regulatory status before you buy.</p></div></section>
-${guide
-  .map(
-    (s) => `<section class="section guide-sec" aria-labelledby="${s.id}">
+<section class="guide-note" aria-label="About this directory"><div class="wrap"><p><strong>This is a reference, not a supplier list.</strong> Rovkin claims no affiliation with a company unless its entry is marked “Partner”. Entries were checked on ${longDate(checkedOn)}. Confirm current models, availability and regulatory status before you buy.</p></div></section>
+<section class="section guide-sec" aria-label="Manufacturers">
   <div class="wrap">
-    <div class="guide-head"><h2 id="${s.id}">${s.title}</h2>${more(s.link[0], s.link[1])}</div>
     ${table({
-      caption: s.title,
-      cols: ['Maker', 'Products', 'Type', 'What to know'],
-      rows: s.entries.map((e) => [`<a href="${e.url}" rel="noopener">${esc(e.maker)}</a>${e.partner ? ' <span class="kind">Partner</span>' : ''}`, esc(e.products), kinds[e.kind], e.note]),
+      caption: 'Manufacturers, their product types and models',
+      cols: ['Maker', 'Product types', 'Models on this site'],
+      rows: list.map(([name, e]) => [`<a href="${e.url}" rel="noopener">${esc(name)}</a>${partners.some((p) => p.maker === name) ? ' <span class="kind">Partner</span>' : ''}`, [...e.kinds].map(esc).join('<br>'), e.products.join(', ')]),
       cls: 'guide-table',
     })}
   </div>
-</section>`
-  )
-  .join('\n')}
+</section>
+<section class="section tint" aria-labelledby="labels">
+  <div class="wrap split">
+    <h2 id="labels">What the labels mean</h2>
+    <dl class="defs">
+      <div><dt>${kinds.myo}</dt><dd>Motors move the device, controlled by muscle signals.</dd></div>
+      <div><dt>${kinds.mpk}</dt><dd>Sensors and a processor adjust resistance. Most don’t drive movement.</dd></div>
+      <div><dt>${kinds.powered}</dt><dd>A motor adds movement.</dd></div>
+      <div><dt>${kinds.mech}</dt><dd>Moved by the body, springs or fluid. Nothing to charge.</dd></div>
+      <div><dt>${kinds.robotic}</dt><dd>Motors, sensors and software work together to do a task, with a person in charge.</dd></div>
+      <div><dt>${kinds.auto}</dt><dd>Finds its own way along corridors after staff assign a trip.</dd></div>
+      <div><dt>${kinds.pilot}</dt><dd>Early technology. Suitable for supervised trials only.</dd></div>
+    </dl>
+  </div>
+</section>
 ${contactBand({ title: 'Is something missing or out of date?', text: 'Makers and clinicians can send a correction. We’ll check it and update the page.', href: partner, label: 'Send a correction' })}`,
   });
 };
@@ -656,17 +967,27 @@ const notSent = () =>
     })
   );
 
-const pros = ['/prosthetics/', 'Prosthetics'];
-const robo = ['/medical-robotics/', 'Medical robotics'];
 const page = (path, render, priority) => ({ out: `${path.slice(1)}index.html`, path, render, priority });
+const solutionCrumbs = (c) => {
+  if (c.key === 'rehabilitation') return hubs.rehab;
+  if (c.hub) return { crumbs: [...hubs[c.hub].crumbs, [c.path, c.nav]], section: hubs[c.hub].section };
+  return { crumbs: [[c.path, c.nav]], section: c.path };
+};
 
 export const pages = [
   page('/', home, '1.0'),
   page('/prosthetics/', prostheticsHub, '0.9'),
-  ...Object.values(prosthetics).map((c) => page(c.path, () => solution(c, { crumbs: [pros, [c.path, c.nav]], section: '/prosthetics/' }), '0.9')),
+  ...['upper', 'lower'].map((k) => page(prosthetics[k].path, () => solution(prosthetics[k], hubs[k]), '0.9')),
+  ...Object.values(types).map((t) => page(t.path, () => typePage(t), '0.9')),
+  page('/transport/', transport, '0.8'),
   page('/medical-robotics/', roboticsHub, '0.8'),
-  ...categories.map((c) => page(c.path, () => solution(c, { crumbs: [robo, [c.path, c.nav]], section: '/medical-robotics/' }), '0.8')),
-  page('/services/', services, '0.8'),
+  ...categories.map((c) => page(c.path, () => solution(c, solutionCrumbs(c)), '0.8')),
+  page('/services/', servicesHub, '0.8'),
+  ...services.map((x) => page(x.path, () => servicePage(x), '0.7')),
+  page('/guides/', guidesHub, '0.8'),
+  ...guides.map((g) => page(guidePath(g.slug), () => guidePage(g), '0.8')),
+  page('/faq/', faqPage, '0.8'),
+  page('/downloads/', downloads, '0.6'),
   page('/compliance/', compliance, '0.8'),
   page('/manufacturers/', manufacturers, '0.8'),
   page('/technology-guide/', technologyGuide, '0.6'),

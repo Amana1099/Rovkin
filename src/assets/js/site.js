@@ -19,8 +19,104 @@
     btn.hidden = false;
     btn.addEventListener('click', function () { setMenu(btn.getAttribute('aria-expanded') !== 'true'); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setMenu(false); btn.focus(); }
+      if (e.key === 'Escape' && !e.defaultPrevented && btn.getAttribute('aria-expanded') === 'true') { setMenu(false); btn.focus(); }
     });
+  }
+
+  // ---- Mega menu: a panel under each main link. Opens by arrow button everywhere, and by mouse hover on wide screens.
+  var wide = window.matchMedia('(min-width: 1261px)');
+  var items = Array.prototype.map.call(document.querySelectorAll('.has-mega'), function (li) {
+    var toggle = li.querySelector('.mega-btn');
+    var timer, openedAt = 0;
+    var set = function (open) {
+      clearTimeout(timer);
+      if (open) { items.forEach(function (o) { if (o.li !== li) o.set(false); }); openedAt = Date.now(); }
+      li.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    toggle.hidden = false;
+    toggle.addEventListener('click', function () {
+      var open = li.classList.contains('open');
+      if (open && wide.matches && Date.now() - openedAt < 500) return; // hover opened it a moment ago: keep it
+      set(!open);
+    });
+    li.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'mouse' || !wide.matches) return;
+      clearTimeout(timer);
+      timer = setTimeout(function () { set(true); }, 110);
+    });
+    li.addEventListener('pointerleave', function (e) {
+      if (e.pointerType !== 'mouse' || !wide.matches) return;
+      clearTimeout(timer);
+      timer = setTimeout(function () { set(false); }, 220);
+    });
+    li.addEventListener('focusout', function (e) {
+      if (wide.matches && e.relatedTarget && !li.contains(e.relatedTarget)) set(false);
+    });
+    li.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !li.classList.contains('open')) return;
+      e.preventDefault();
+      set(false);
+      toggle.focus();
+    });
+    // A link to a section on the same page should not leave the menu open over it.
+    li.querySelector('.mega').addEventListener('click', function (e) {
+      if (e.target.closest('a')) { set(false); if (btn && !wide.matches) setMenu(false); }
+    });
+    return { li: li, set: set };
+  });
+  document.addEventListener('pointerdown', function (e) {
+    if (wide.matches) items.forEach(function (o) { if (!o.li.contains(e.target)) o.set(false); });
+  });
+
+  // ---- Home page animation: the hand rises once, then a short movement repeats until paused.
+  // The still picture stays for reduced motion, data saver, or when the browser refuses to autoplay.
+  var stage = document.querySelector('[data-hero]');
+  if (stage) {
+    var toggleBtn = document.querySelector('.hero-toggle');
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var saver = navigator.connection && navigator.connection.saveData;
+    var clip = function (name) {
+      var v = document.createElement('video');
+      v.muted = true; v.defaultMuted = true; v.playsInline = true; v.preload = 'auto';
+      v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
+      v.width = 960; v.height = 960;
+      [['webm', 'video/webm'], ['mp4', 'video/mp4']].forEach(function (t) {
+        var s = document.createElement('source');
+        s.src = '/assets/video/hand-' + name + '.' + t[0]; s.type = t[1];
+        v.appendChild(s);
+      });
+      return v;
+    };
+    var startHero = function () {
+      var intro = clip('intro'), loop = clip('loop'), active = intro, paused = false;
+      loop.loop = true;
+      stage.appendChild(loop); stage.appendChild(intro);
+      var play = function () { return active.play().catch(function () { return null; }); };
+      var label = function () { toggleBtn.textContent = paused ? 'Play animation' : 'Pause animation'; };
+      intro.addEventListener('ended', function () {
+        active = loop;
+        loop.addEventListener('playing', function () { intro.remove(); }, { once: true });
+        if (!paused) play();
+      });
+      toggleBtn.addEventListener('click', function () {
+        paused = !paused;
+        if (paused) active.pause(); else play();
+        label();
+      });
+      // Don't spend battery on a movement nobody can see.
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (e) {
+          if (paused) return;
+          if (e[0].isIntersecting) play(); else active.pause();
+        }).observe(stage);
+      }
+      intro.play().then(function () {
+        stage.classList.add('playing');
+        toggleBtn.hidden = false;
+      }).catch(function () { intro.remove(); loop.remove(); });
+    };
+    if (!calm.matches && !saver) startHero();
   }
 
   var y = document.querySelector('[data-year]');
@@ -53,6 +149,8 @@
     var p = q.get('path');
     if (p === 'facility' || p === 'manufacturer') form.querySelector('input[name="path"][value="' + p + '"]').checked = true;
     var c = q.get('category');
+    var model = (q.get('model') || '').replace(/[^\p{L}\p{N} .,+&()/’'-]/gu, '').slice(0, 90);
+    if (model && !form.elements.message.value) form.elements.message.value = 'We’d like to ask about the ' + model + '.\n';
     if (c && form.elements.category.querySelector('option[value="' + CSS.escape(c) + '"]')) form.elements.category.value = c;
   } catch (e) { /* ignore bad params */ }
 

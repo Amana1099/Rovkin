@@ -1,9 +1,13 @@
 // Guards the promises the site makes about credentials, partners and old links.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, access } from 'node:fs/promises';
 import { credentials, checkCredentials, recordTypes, lookups } from '../src/content/credentials.mjs';
-import { guide, checkGuide } from '../src/content/guide.mjs';
+import { kinds, partners, checkPartners } from '../src/content/guide.mjs';
+import { models, checkModels } from '../src/content/models.mjs';
+import { documents, docPath } from '../src/content/documents.mjs';
+import { guides } from '../src/content/guides.mjs';
+import { liveOrigin } from '../src/site.mjs';
 import { pages } from '../src/pages.mjs';
 
 const today = '2026-12-24';
@@ -13,9 +17,10 @@ const good = {
 };
 const problemsWith = (change) => checkCredentials([{ ...good, ...change }], today).join('\n');
 
-test('published credentials and guide entries pass the claims gate', () => {
+test('published credentials, partners and models pass the claims gate', () => {
   assert.deepEqual(checkCredentials(credentials), []);
-  assert.deepEqual(checkGuide(guide), []);
+  assert.deepEqual(checkPartners(partners), []);
+  assert.deepEqual(checkModels(models), []);
 });
 test('claims gate accepts a complete, current record', () => {
   assert.equal(problemsWith({}), '');
@@ -33,9 +38,48 @@ test('claims gate stops incomplete, expired or misworded records', () => {
   assert.match(problemsWith({ type: 'fda-product', product: 'X' }), /authorization type/);
 });
 test('claims gate stops a partner label without a signed agreement', () => {
-  const entry = { maker: 'A', products: 'B', note: 'C', kind: 'robotic', url: 'https://example.com' };
-  assert.equal(checkGuide([{ id: 's', entries: [entry] }]).length, 0);
-  assert.match(checkGuide([{ id: 's', entries: [{ ...entry, partner: { since: '2026-01-01' } }] }]).join(), /signed agreement/);
+  assert.equal(checkPartners([{ maker: 'A', since: '2027-01-15', agreementOnFile: true }]).length, 0);
+  assert.match(checkPartners([{ maker: 'A', since: '2027-01-15' }]).join(), /signed agreement/);
+});
+test('claims gate stops a model photo without permission, a wrong row and a superlative', () => {
+  const item = { id: 'x', name: 'X', maker: 'M', kind: 'myo', cells: ['1'], text: 'A hand.', url: 'https://example.com' };
+  const run = (change) => checkModels({ g: { cols: ['Size'], items: [{ ...item, ...change }] } }).join();
+  assert.equal(run({}), '');
+  assert.equal(run({ photo: { src: '/assets/img/x.jpg', alt: 'X', credit: 'M', permissionOnFile: true } }), '');
+  assert.notEqual(run({ photo: { src: '/assets/img/x.jpg', alt: 'X', credit: 'M' } }), '');
+  assert.notEqual(run({ cells: [] }), '');
+  assert.notEqual(run({ kind: 'magic' }), '');
+  assert.notEqual(run({ text: 'The best hand.' }), '');
+  assert.ok(Object.keys(kinds).length);
+});
+test('canonical addresses use the address the live site answers on', () => {
+  assert.equal(liveOrigin({}), 'https://rovkinrobotics.com');
+  assert.equal(liveOrigin({ NETLIFY: 'true', CONTEXT: 'deploy-preview', URL: 'https://x.netlify.app' }), 'https://rovkinrobotics.com');
+  assert.equal(liveOrigin({ NETLIFY: 'true', CONTEXT: 'production', URL: 'https://x.netlify.app' }), 'https://x.netlify.app');
+  assert.equal(liveOrigin({ NETLIFY: 'true', CONTEXT: 'production', URL: 'https://rovkinrobotics.com' }), 'https://rovkinrobotics.com');
+});
+test('structured data is valid and says only what the page shows', () => {
+  const norm = (x) => text(x).replace(/\s+([.,?!])/g, '$1').replace(/\s+/g, ' ');
+  for (const p of pages.filter((x) => x.path)) {
+    const h = p.render(), shown = norm(h);
+    for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      const d = JSON.parse(m[1]);
+      if (d['@type'] === 'FAQPage') for (const q of d.mainEntity) {
+        assert.ok(shown.includes(norm(q.name)), `${p.path}: ${q.name}`);
+        assert.ok(shown.includes(norm(q.acceptedAnswer.text)), `${p.path}: answer to ${q.name}`);
+      }
+      if (d['@type'] === 'ItemList') for (const e of d.itemListElement) assert.ok(h.includes(`id="${e.url.split('#')[1]}"`), `${p.path}: ${e.name}`);
+      assert.notEqual(d['@type'], 'Product', 'Rovkin does not sell these products online, so no Product data');
+    }
+  }
+});
+test('every guide opens with a short answer and cites https sources; every document exists', async () => {
+  for (const g of guides) {
+    const words = g.answer.split(/\s+/).length;
+    assert.ok(words >= 35 && words <= 70, `${g.slug} answer is ${words} words`);
+    assert.ok(g.sources.length >= 2 && g.sources.every(([, u]) => u.startsWith('https://')), g.slug);
+  }
+  for (const d of documents) await access(new URL(`../src${docPath(d.slug)}`, import.meta.url));
 });
 test('every kind of record links to an official https lookup', () => {
   for (const r of recordTypes) {
@@ -44,7 +88,9 @@ test('every kind of record links to an official https lookup', () => {
   }
 });
 
-const text = (html) => html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+function text(html) {
+  return html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ');
+}
 test('no page makes a claim we cannot support, and no old robot-sales content remains', () => {
   const banned = [
     /FDA[- ]approved/i, /\bour (?:certifications?|partners|clients)\b/i, /\b(?:authori[sz]ed|official) (?:dealer|distributor|reseller|partner)\b/i,
@@ -53,7 +99,7 @@ test('no page makes a claim we cannot support, and no old robot-sales content re
   for (const p of pages) {
     const t = text(p.render());
     for (const re of banned) assert.ok(!re.test(t), `${p.out}: "${(t.match(re) || [])[0]}"`);
-    for (const m of t.matchAll(/FDA certified/gi)) assert.equal(p.path, '/compliance/', `"FDA certified" on ${p.out} near ${t.slice(m.index - 40, m.index + 40)}`);
+    for (const m of t.matchAll(/FDA certified/gi)) assert.ok(['/compliance/', '/guides/fda-registered-cleared-approved/'].includes(p.path), `"FDA certified" on ${p.out} near ${t.slice(m.index - 40, m.index + 40)}`);
   }
 });
 test('home page keeps the credentials section and the clinician statement', () => {

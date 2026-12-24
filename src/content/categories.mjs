@@ -15,7 +15,8 @@ export const categoryOptions = {
 export const prosthetics = {
   upper: {
     key: 'upper-limb',
-    guideId: 'upper-limb',
+    types: ['hands', 'hooks', 'elbows', 'partial'],
+    typesTitle: 'Browse by device',
     path: '/prosthetics/upper-limb/',
     nav: 'Upper-limb prosthetics',
     title: 'Upper-Limb Prosthetics Sourcing for Clinics | Rovkin Robotics',
@@ -48,7 +49,8 @@ export const prosthetics = {
   },
   lower: {
     key: 'lower-limb',
-    guideId: 'lower-limb',
+    types: ['knees', 'feet', 'liners'],
+    typesTitle: 'Browse by device',
     path: '/prosthetics/lower-limb/',
     nav: 'Lower-limb prosthetics',
     title: 'Lower-Limb Prosthetics Sourcing for Clinics | Rovkin Robotics',
@@ -86,7 +88,9 @@ export const prosthetics = {
 export const categories = [
   {
     key: 'assistive-arms',
-    guideId: 'assistive-arms',
+    hub: 'rehab',
+    models: 'arms',
+    define: ['What is a wheelchair-mounted robotic arm?', 'It is a small robotic arm fixed to a power wheelchair and driven from the chair’s own controls. The person uses it to reach, lift and hold everyday objects. It helps someone who has limited arm movement. It does not replace a missing limb.'],
     path: '/assistive-robotic-arms/',
     nav: 'Assistive robotic arms',
     short: 'A robotic arm mounted on a power wheelchair, so its user can reach, pour and open doors.',
@@ -120,7 +124,10 @@ export const categories = [
   },
   {
     key: 'patient-transfer',
-    guideId: 'patient-transfer',
+    hub: 'transport',
+    models: 'transfer',
+    guide: 'patient-transfer-equipment-evaluation',
+    define: ['What is powered patient transfer equipment?', 'It is equipment that moves a lying patient sideways from one surface to another, such as from a bed to a stretcher, using a motor and not staff muscle. Some systems slide a powered surface under the patient. Others grip the sheet and pull. Trained staff control every move.'],
     path: '/patient-transfer/',
     nav: 'Patient transfer',
     short: 'Powered platforms and pull devices that move a patient sideways between bed, stretcher and imaging table.',
@@ -154,7 +161,10 @@ export const categories = [
   },
   {
     key: 'logistics',
-    guideId: 'logistics',
+    hub: 'transport',
+    models: 'logistics',
+    guide: 'hospital-robot-pilot-plan',
+    define: ['What is a hospital delivery robot?', 'It is a self-driving robot that carries medications, lab specimens, supplies, meals or linen between departments. Staff load it and choose a destination. It then finds its way along corridors and, once connected, uses elevators and automatic doors.'],
     path: '/hospital-logistics/',
     nav: 'Hospital logistics',
     short: 'Delivery robots for medications, specimens, supplies, meals and linen.',
@@ -189,7 +199,8 @@ export const categories = [
   },
   {
     key: 'rehabilitation',
-    guideId: 'rehabilitation',
+    types: ['gait', 'handTherapy'],
+    typesTitle: 'Browse by type',
     path: '/rehabilitation-robotics/',
     nav: 'Rehabilitation robotics',
     short: 'Gait trainers, exoskeletons and hand-therapy systems for clinician-led therapy.',
@@ -222,7 +233,9 @@ export const categories = [
   },
   {
     key: 'humanoids',
-    guideId: 'humanoids',
+    models: 'humanoids',
+    guide: 'hospital-robot-pilot-plan',
+    define: ['What is a medical humanoid robot?', 'It is a robot with a head, torso and arms, on legs or wheels, that a company offers for work in healthcare buildings. Today that means nonclinical jobs such as fetching supplies, carrying items and guiding visitors. It is an early technology, best tested in small supervised pilots.'],
     path: '/medical-humanoids/',
     nav: 'Medical humanoids',
     short: 'Supervised pilots for nonclinical work such as restocking and fetching supplies.',
