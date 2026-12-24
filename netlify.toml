@@ -1,3 +1,5 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
   command = "npm run build"
   publish = "dist"
@@ -14,6 +16,22 @@
   to = "https://rovkinrobotics.com/:splat"
   status = 301
   force = true
+
+# Pages from the earlier general-robotics site, sent to the closest medical page.
+[[redirects]]
+  from = "/robot-sales/*"
+  to = "/medical-robotics/"
+  status = 301
+
+[[redirects]]
+  from = "/service-repairs/*"
+  to = "/services/#owned-equipment"
+  status = 301
+
+[[redirects]]
+  from = "/maintenance/*"
+  to = "/services/"
+  status = 301
 
 [[headers]]
   for = "/*"

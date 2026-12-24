@@ -1,11 +1,18 @@
 // Single source of truth for business facts. Everything here was supplied by the owner.
 // Change a value here and every page, the footer, the JSON-LD and the email templates update.
 
+// Canonical addresses must point to a site that answers. On a production build Netlify sets URL to the project's
+// primary domain, so canonicals, the sitemap and structured data follow it automatically: the netlify.app address
+// until rovkinrobotics.com is connected, then rovkinrobotics.com from the next deploy on.
+const env = globalThis.process?.env ?? {};
+const DOMAIN = 'https://rovkinrobotics.com';
+export const liveOrigin = (e) => (e.NETLIFY && e.CONTEXT === 'production' && /^https:\/\//.test(e.URL || '') ? e.URL.replace(/\/$/, '') : DOMAIN);
+
 export const site = {
   name: 'Rovkin Robotics',
-  legalName: 'Rovkin Robotics LLC', // Florida filing in progress (Dec 2026). Confirm acceptance before launch.
-  origin: 'https://rovkinrobotics.com', // canonical origin (apex, HTTPS)
-  tagline: 'Find the right robot. Keep it running.',
+  legalName: 'Rovkin Robotics LLC',
+  origin: liveOrigin(env),
+  updated: '2026-12-24', // date the content was last reviewed: shown in the sitemap and structured data
   contactName: 'Sam',
   phoneDisplay: '561.704.8210',
   phoneE164: '+15617048210',
@@ -17,27 +24,9 @@ export const site = {
     postal: '33406',
     country: 'US',
   },
-  locality: 'West Palm Beach, Florida',
-  serviceArea: 'United States and Canada',
   hours: 'Monday to Friday, 9 am to 5 pm Eastern',
 };
 
 export const tel = `tel:${site.phoneE164}`;
 export const mailto = (subject = '') =>
   `mailto:${site.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
-
-// Tasks offered on the form. Keys are used in URLs (?task=...) and validated server-side.
-export const salesTasks = {
-  sort: 'Sort and organize',
-  production: 'Support production',
-  move: 'Move materials',
-  inspect: 'Inspect a facility',
-  humanoid: 'Evaluate a humanoid robot',
-  prosthetics: 'Robotic prosthetics (clinics)',
-  other: 'Something else / not sure',
-};
-
-export const serviceNeeds = {
-  repair: 'Repair or troubleshooting',
-  maintenance: 'Maintenance planning',
-};

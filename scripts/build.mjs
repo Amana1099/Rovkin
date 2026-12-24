@@ -1,34 +1,51 @@
 // Zero-dependency static build: renders pages to dist/, copies assets, writes sitemap and robots.
 // Usage: node scripts/build.mjs            (production build, root-relative links)
 //        node scripts/build.mjs --preview  (file-relative links so dist-preview/ opens anywhere)
-import { mkdir, writeFile, cp, rm, copyFile, access } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdir, writeFile, readFile, cp, rm, copyFile, access } from 'node:fs/promises';
 import { dirname, join, relative, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pages } from '../src/pages.mjs';
 import { site } from '../src/site.mjs';
+import { credentials, checkCredentials } from '../src/content/credentials.mjs';
+import { partners, checkPartners } from '../src/content/guide.mjs';
+import { models, checkModels } from '../src/content/models.mjs';
+import { documents, docPath } from '../src/content/documents.mjs';
+import { llmsTxt } from '../src/llms.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const preview = process.argv.includes('--preview');
 const out = join(root, preview ? 'dist-preview' : 'dist');
 const today = new Date().toISOString().slice(0, 10);
 
+// ---- Claims gate: never build a public page with an unverified, incomplete or expired claim.
+const problems = [...checkCredentials(credentials, today), ...checkPartners(partners), ...checkModels(models)];
+for (const d of documents) await access(join(root, 'src', docPath(d.slug))).catch(() => problems.push(`documents: ${d.slug} has no PDF. Run npm run documents`));
+if (problems.length) {
+  console.error(`Build stopped by the claims gate:\n- ${problems.join('\n- ')}`);
+  process.exit(1);
+}
+
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 await cp(join(root, 'src/assets'), join(out, 'assets'), { recursive: true });
-// Keep hero.png in the repo as the original, but don't ship 1.8 MB nobody requests.
-await rm(join(out, 'assets/img/hero.png'), { force: true });
 
-// ---- Self-hosted Space Grotesk (from the @fontsource-variable/space-grotesk npm package)
-const fontSrc = join(root, 'node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2');
+// ---- Self-hosted fonts (from the @fontsource-variable npm packages)
+const fonts = ['space-grotesk', 'ibm-plex-sans'];
 await mkdir(join(out, 'assets/fonts'), { recursive: true });
-try {
-  await access(fontSrc);
-  await copyFile(fontSrc, join(out, 'assets/fonts/space-grotesk-latin-wght-normal.woff2'));
-  await copyFile(join(root, 'node_modules/@fontsource-variable/space-grotesk/LICENSE'), join(out, 'assets/fonts/OFL-LICENSE.txt')).catch(() => {});
-} catch {
-  const msg = 'Space Grotesk font not found. Run `npm install` first.';
-  if (process.env.NETLIFY) { console.error(msg); process.exit(1); }
-  console.warn(`⚠ ${msg} Headings will fall back to Arial in this build.`);
+for (const name of fonts) {
+  const pkg = join(root, 'node_modules/@fontsource-variable', name);
+  const file = `${name}-latin-wght-normal.woff2`;
+  try {
+    await access(join(pkg, 'files', file));
+  } catch {
+    const msg = `Font ${name} not found. Run \`npm install\` first.`;
+    if (process.env.NETLIFY) { console.error(msg); process.exit(1); }
+    console.warn(`⚠ ${msg} Text will fall back to a system font in this build.`);
+    continue;
+  }
+  await copyFile(join(pkg, 'files', file), join(out, 'assets/fonts', file));
+  await copyFile(join(pkg, 'LICENSE'), join(out, `assets/fonts/${name}-LICENSE.txt`)).catch(() => {});
 }
 
 // ---- Favicon: the pivot mark, using the original logo.svg paths, on Ink.
@@ -55,8 +72,16 @@ function relativize(html, outFile) {
   }).replace(/url\('\/assets/g, "url('../assets");
 }
 
+// /assets is cached for a week, so CSS and JS carry a content hash: returning visitors get the new files at once.
+const versioned = {};
+for (const f of ['css/site.css', 'js/site.js']) {
+  const hash = createHash('sha256').update(await readFile(join(root, 'src/assets', f))).digest('hex').slice(0, 10);
+  versioned[`"/assets/${f}"`] = `"/assets/${f}?v=${hash}"`;
+}
+
 for (const page of pages) {
-  let html = page.render().replace('BUILD_DATE', today);
+  let html = page.render();
+  for (const [from, to] of Object.entries(versioned)) html = html.replaceAll(from, to);
   if (preview) html = relativize(html, page.out);
   const file = join(out, page.out);
   await mkdir(dirname(file), { recursive: true });
@@ -65,7 +90,6 @@ for (const page of pages) {
 
 if (preview) {
   // CSS font url is root-relative; make it relative to assets/css/.
-  const { readFile } = await import('node:fs/promises');
   const cssPath = join(out, 'assets/css/site.css');
   await writeFile(cssPath, (await readFile(cssPath, 'utf8')).replaceAll("url('/assets/fonts/", "url('../fonts/"));
 }
@@ -76,10 +100,13 @@ await writeFile(
   join(out, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((p) => `  <url><loc>${site.origin}${p.path}</loc><lastmod>${today}</lastmod><priority>${p.priority}</priority></url>`).join('\n')}
+${urls.map((p) => `  <url><loc>${site.origin}${p.path}</loc><lastmod>${site.updated}</lastmod><priority>${p.priority}</priority></url>`).join('\n')}
 </urlset>
 `
 );
-await writeFile(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${site.origin}/sitemap.xml\n`);
+// Search engines and AI assistants are welcome. The named agents are listed so nobody has to guess.
+const agents = ['*', 'Googlebot', 'Bingbot', 'Google-Extended', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'Claude-SearchBot', 'Claude-User', 'ClaudeBot', 'PerplexityBot', 'Applebot-Extended'];
+await writeFile(join(out, 'robots.txt'), `${agents.map((a) => `User-agent: ${a}`).join('\n')}\nAllow: /\nDisallow: /api/\n\nSitemap: ${site.origin}/sitemap.xml\n`);
+await writeFile(join(out, 'llms.txt'), llmsTxt());
 
 console.log(`Built ${pages.length} pages → ${relative(root, out)}/`);
