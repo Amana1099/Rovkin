@@ -19,7 +19,7 @@ src/content/documents.mjs       Text of the printable PDFs
 src/llms.mjs                    llms.txt, a plain-text map of the site for AI assistants
 src/content/credentials.mjs     Published credentials, official lookup links and the claims gate
 src/content/guide.mjs           Device labels, and the list of signed partners
-src/assets/                     CSS, JS, logos, original illustrations, the home page animation and PDFs
+src/assets/                     CSS, JS, logos, illustrations, maker photos, the home page film and PDFs
 scripts/build.mjs               Builds dist/ (pages, favicon, sitemap.xml, robots.txt, llms.txt, fonts)
 scripts/documents.mjs           Makes the PDFs (npm run documents, needs Playwright)
 scripts/serve.mjs               Local preview server that also runs the form function
@@ -29,7 +29,7 @@ netlify.toml                    Build settings, security headers, redirects
 tests/                          Unit tests (npm test) and browser QA script
 ```
 
-There are 40 public pages. Main sections:
+There are 41 public pages. Main sections:
 
 | Section | Pages |
 |---|---|
@@ -99,15 +99,17 @@ Edit `src/pages.mjs` or `src/content/` (copy) or `src/site.mjs` (contact details
 
 **Add a model:** copy an entry in `src/content/models.mjs`, then run `npm test`. The page, the comparison table, the maker directory and the structured data update together.
 
-**Add a manufacturer's photo:** put the file in `src/assets/img/makers/` and add this to the model:
+**Add a manufacturer's photo:** put the file in `src/assets/img/models/` and add this to the model:
 
 ```js
-photo: { src: '/assets/img/makers/example.jpg', alt: 'What the photo shows', credit: 'Maker name', permissionOnFile: true }
+photo: { src: '/assets/img/models/example.jpg', alt: 'What the photo shows', credit: 'Maker name', permissionOnFile: true }
 ```
 
 **Change a PDF:** edit `src/content/documents.mjs`, run `npm run documents`, and commit the new files in `src/assets/docs/`.
 
-Illustrations in `src/assets/img/` and the animation in `src/assets/video/` are original 3D renders made for this site. They don't show any manufacturer's product. Use manufacturer photos or logos only with written permission.
+Illustrations in `src/assets/img/` are original 3D renders made for this site and don't show any manufacturer's product, with two exceptions: `revo3-*` and everything in `src/assets/img/models/` are BrainCo's own pictures.
+
+The home page film (`src/assets/video/revo3-*.mp4`) is cut from BrainCo's official Revo 3 films. The teacup, apple and strawberry scenes in it are computer-generated from BrainCo's footage, and the caption under the film says so. Keep that caption, and keep the note that Revo 3 is a hand for robots and not a prosthesis. The site owner states that BrainCo has given permission to use its pictures and films. Use other manufacturers' photos or logos only with written permission.
 
 ## Search engines and AI assistants
 

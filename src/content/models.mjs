@@ -17,6 +17,13 @@ export const models = {
     cols: ['Sizes', 'Weight', 'Grips', 'Water rating'],
     items: [
       {
+        id: 'brainco-bionic-hand', name: 'Intelligent Bionic Hand', maker: 'BrainCo', kind: 'myo',
+        cells: [null, '530 g', '18 gestures shown', null],
+        text: 'Worn prosthetic hand with ten moving joints. It reads nerve and muscle signals from the arm, and each finger can move on its own. The maker’s page is in Chinese, so ask us to confirm U.S. availability and regulatory status first.',
+        url: 'https://www.brainco-hz.com/#/product/brain-robotics',
+        photo: { src: '/assets/img/models/brainco-bionic-hand.webp', alt: 'Black BrainCo prosthetic hand and forearm socket with thumb and index finger touching', credit: 'BrainCo', permissionOnFile: true },
+      },
+      {
         id: 'i-limb-quantum', name: 'i-Limb Quantum', maker: 'Össur', kind: 'myo',
         cells: [null, null, '24 preset, plus 12 custom', null],
         text: 'Hand with individually powered fingers and a thumb that rotates electronically. Grips can be chosen by gesture, app, muscle signal or Grip Chip.',
@@ -211,6 +218,12 @@ export const models = {
         cells: ['300 lb (243 lb for high impact)', 'IP68', 'About 70 hours', null],
         text: 'Össur’s submersible microprocessor knee, with a mechanical lock that engages at three angles.',
         url: 'https://www.ossur.com/en-us/prosthetics/knees/navii',
+      },
+      {
+        id: 'kneuro', name: 'Kneuro', maker: 'BrainRobotics', kind: 'mpk',
+        cells: ['330 lb (150 kg)', 'IP67, fresh water', 'About 5 days', 'K2 to K4'],
+        text: 'Hydraulic knee from Austin, Texas, with a published unit weight of 3.53 lb (1.6 kg). It charges by USB-C, and the maker lists step-over-step stair climbing.',
+        url: 'https://www.brainrobotics.com/kneuro',
       },
       {
         id: 'power-knee', name: 'Power Knee', maker: 'Össur', kind: 'powered',
@@ -513,6 +526,27 @@ export const models = {
         cells: [null, null, null, null],
         text: 'Wheeled nursing assistant with two arms, tested at Taichung Veterans General Hospital in Taiwan for medication and specimen runs. Kawasaki has targeted a market launch in fiscal 2026.',
         url: 'https://kawasakirobotics.com/eu-africa/?p=6250',
+      },
+    ],
+  },
+
+  // ------------------------------------------------------------ Robotic hands (for robots, not worn)
+  robotHands: {
+    cols: ['Joints', 'Weight', 'Whole-hand payload', 'Touch sensing'],
+    items: [
+      {
+        id: 'revo-3', name: 'Revo 3', maker: 'BrainCo', kind: 'robothand',
+        cells: ['21, all driven', null, '20 kg', 'Fingertips and palm, depending on version'],
+        text: 'The hand in our home page film. BrainCo publishes 33 grasp patterns, a grip force of at least 100 N and a fingertip pinch of at least 25 N. It comes in four versions that differ only in touch sensing.',
+        url: 'https://www.brainco.tech/product/revo3',
+        photo: { src: '/assets/img/models/revo-3.webp', alt: 'BrainCo Revo 3 robotic hand on a stand, holding a loop of red string between its fingers', credit: 'BrainCo', permissionOnFile: true },
+      },
+      {
+        id: 'revo-2', name: 'Revo 2', maker: 'BrainCo', kind: 'robothand',
+        cells: ['11, with 6 driven', '383 g', '20 kg', 'Touch version only'],
+        text: 'The lighter of the two hands, with a published pinch force of at least 15 N. In BrainCo’s own film it picks up and cracks an egg. Basic, Pro and Touch versions are listed.',
+        url: 'https://www.brainco.tech/product/revo2',
+        photo: { src: '/assets/img/models/revo-2.webp', alt: 'Three BrainCo Revo 2 robotic hands on a white stand, in dark gray, silver and gold', credit: 'BrainCo', permissionOnFile: true },
       },
     ],
   },

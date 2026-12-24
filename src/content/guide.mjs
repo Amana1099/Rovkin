@@ -14,6 +14,7 @@ export const kinds = {
   auto: 'Autonomous vehicle',
   robotic: 'Robotic',
   pilot: 'Emerging',
+  robothand: 'For robots, not worn',
 };
 
 export const partners = [];

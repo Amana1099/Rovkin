@@ -247,6 +247,8 @@ export const categories = [
     lead: 'Humanoid robots are new to healthcare. We treat them as supervised pilots for nonclinical work, with a clear test and a clear way to stop.',
     img: 'humanoid',
     alt: 'Illustration of a robotic hand, palm up, holding a sealed white supply case with a teal band',
+    types: ['robotHands'],
+    typesTitle: 'Hands for robots',
     rowsTitle: 'What fits a pilot, and what doesn’t',
     rows: [
       ['Reasonable to test', 'Restocking, fetching sealed supplies, moving empty equipment, greeting visitors and giving directions.', 'One task, one area, one shift'],

@@ -40,12 +40,13 @@ export const nav = [
         title: 'Medical humanoids', href: '/medical-humanoids/',
         items: [
           ['/medical-humanoids/#models', 'Humanoid models', 'RoBee M, GR-3 and Nurabot, with published figures.'],
+          t('robotHands'),
           ['/medical-humanoids/#fit', 'What fits a pilot', 'Tasks to test, and tasks to keep off the list.'],
           [guidePath('hospital-robot-pilot-plan'), 'How to plan a pilot', 'Baseline, reviews, trial and decision rule.'],
         ],
       },
     ],
-    feature: { href: '/medical-humanoids/', img: 'humanoid', kicker: 'Overview', label: 'Where humanoids stand in healthcare' },
+    feature: { href: types.robotHands.path, img: 'revo3', kicker: 'New', label: 'BrainCo Revo 3 and Revo 2 robotic hands' },
   },
   {
     id: 'services', href: '/services/', label: 'Services',

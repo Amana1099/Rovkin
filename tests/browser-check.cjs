@@ -125,30 +125,32 @@ const toolbar = (text) => /\/\/deploy-preview-\d+--/.test(BASE) && /app\.netlify
     console.log(`Menus: ${count} panels open by mouse, keyboard and touch, and close with Escape`);
   };
 
-  // 3c. Home animation: plays muted, can be paused, and gives way to a still picture for reduced motion
+  // 3c. Home film: plays muted, loops, can be paused, and gives way to a still picture for reduced motion
   const motion = async () => {
     const p = await open(); await p.goto(BASE + '/');
-    await p.waitForSelector('.hero-stage.playing', { timeout: 15000 }).catch(() => fail('Home animation did not start'));
-    await p.waitForTimeout(3600);
+    await p.waitForSelector('.hero-stage.playing', { timeout: 15000 }).catch(() => fail('Home film did not start'));
+    await p.waitForTimeout(600);
     const st = () => p.evaluate(() => [...document.querySelectorAll('.hero-stage video')].map((v) => ({ paused: v.paused, muted: v.muted, t: v.currentTime, src: v.currentSrc })));
     const a = await st();
-    if (a.length !== 1 || a[0].paused || !a[0].muted || !/hand-loop/.test(a[0].src)) fail(`Home animation did not move on to its loop: ${JSON.stringify(a)}`);
+    if (a.length !== 1 || a[0].paused || !a[0].muted || !/revo3-desktop/.test(a[0].src)) fail(`Home film is not playing as expected: ${JSON.stringify(a)}`);
     await p.click('.hero-toggle');
     if (!(await st())[0].paused || !/Play/.test(await p.textContent('.hero-toggle'))) fail('Pause button does not work');
     await p.click('.hero-toggle');
     if ((await st())[0].paused) fail('Play button does not work');
     // A browser or phone may stop the video by itself. It has to start again.
     await p.evaluate(() => document.querySelector('.hero-stage video').pause()); await p.waitForTimeout(700);
-    if ((await st())[0].paused) fail('Animation does not restart after the browser stops it');
+    if ((await st())[0].paused) fail('Film does not restart after the browser stops it');
     // Quick scrolling away and back
     await p.evaluate(async () => { for (let i = 0; i < 6; i++) { scrollTo(0, i % 2 ? 0 : 4000); await new Promise((r) => setTimeout(r, 30)); } scrollTo(0, 0); }); await p.waitForTimeout(700);
-    if ((await st())[0].paused) fail('Animation stays stopped after scrolling away and back');
+    if ((await st())[0].paused) fail('Film stays stopped after scrolling away and back');
     // The end of the loop leads straight into its start
     await p.evaluate(() => { const v = document.querySelector('.hero-stage video'); v.currentTime = v.duration - 0.4; }); await p.waitForTimeout(1500);
-    const end = (await st())[0]; if (end.paused || end.t > 3) fail(`Animation does not loop: ${JSON.stringify(end)}`);
+    const end = (await st())[0]; if (end.paused || end.t > 3) fail(`Film does not loop: ${JSON.stringify(end)}`);
+    const m = await open({ viewport: { width: 390, height: 844 } }); await m.goto(BASE + '/'); await m.waitForSelector('.hero-stage.playing', { timeout: 15000 }).catch(() => fail('Home film did not start on a phone'));
+    if (!/revo3-phone/.test(await m.evaluate(() => document.querySelector('.hero-stage video').currentSrc))) fail('Phone gets the desktop film');
     const q = await open({ reducedMotion: 'reduce' }); await q.goto(BASE + '/');
-    if ((await q.locator('video').count()) || !(await q.isVisible('.hero-still'))) fail('Reduced motion still loads the animation');
-    console.log('Animation: starts muted, loops, pauses, restarts after interruptions, and is replaced by a still picture for reduced motion');
+    if ((await q.locator('video').count()) || !(await q.isVisible('.hero-still'))) fail('Reduced motion still loads the film');
+    console.log('Film: starts muted, loops, pauses, restarts after interruptions, and is replaced by a still picture for reduced motion');
   };
 
   // 4. Form. The endpoint is mocked so no email is ever sent.

@@ -76,58 +76,42 @@
     var toggleBtn = document.querySelector('.hero-toggle');
     var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
     var saver = navigator.connection && navigator.connection.saveData;
-    var clip = function (name) {
-      var v = document.createElement('video');
-      v.muted = true; v.defaultMuted = true; v.playsInline = true; v.preload = 'auto';
-      v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
-      v.width = 960; v.height = 960;
-      [['mp4', 'video/mp4'], ['webm', 'video/webm']].forEach(function (t) {
-        var s = document.createElement('source');
-        s.src = '/assets/video/hand-' + name + '.' + t[0]; s.type = t[1];
-        v.appendChild(s);
-      });
-      return v;
-    };
     var startHero = function () {
-      var intro = clip('intro'), loop = clip('loop'), active = intro, paused = false, seen = true;
-      loop.loop = true;
-      stage.appendChild(loop); stage.appendChild(intro);
-      // The movement only rests when someone pauses it, or when nobody can see it.
+      var small = window.matchMedia('(max-width: 640px)').matches;
+      var film = document.createElement('video');
+      film.muted = true; film.defaultMuted = true; film.playsInline = true; film.loop = true; film.preload = 'auto';
+      film.setAttribute('playsinline', ''); film.setAttribute('aria-hidden', 'true'); film.tabIndex = -1;
+      film.width = small ? 720 : 1600; film.height = small ? 720 : 900;
+      film.src = '/assets/video/revo3-' + (small ? 'phone' : 'desktop') + '.mp4';
+      var paused = false, seen = true;
+      stage.appendChild(film);
+      // The film only rests when someone pauses it, or when nobody can see it.
       var keepGoing = function () {
         if (paused || !seen || document.hidden) return;
-        if (active.ended && active === loop) active.currentTime = 0;
-        if (active.paused && !(active === intro && active.ended)) {
-          active.play().then(function () {
-            stage.classList.add('playing');
-            toggleBtn.hidden = false;
-          }).catch(function () { return null; });
-        }
+        if (film.ended) film.currentTime = 0;
+        if (film.paused) film.play().catch(function () { return null; });
       };
-      var label = function () { toggleBtn.textContent = paused ? 'Play animation' : 'Pause animation'; };
-      intro.addEventListener('ended', function () {
-        active = loop;
-        loop.addEventListener('playing', function () { intro.remove(); }, { once: true });
-        keepGoing();
+      film.addEventListener('playing', function () {
+        stage.classList.add('playing');
+        toggleBtn.hidden = false;
       });
       // Phones and browsers can stop a video on their own, for example after switching apps.
-      [intro, loop].forEach(function (v) {
-        v.addEventListener('pause', function () { if (v === active) setTimeout(keepGoing, 250); });
-      });
-      loop.addEventListener('ended', keepGoing);
+      film.addEventListener('pause', function () { setTimeout(keepGoing, 250); });
+      film.addEventListener('ended', keepGoing);
       document.addEventListener('visibilitychange', keepGoing);
       window.addEventListener('pageshow', keepGoing);
       // If autoplay is refused, the still picture stays until the first touch or click.
       window.addEventListener('pointerup', keepGoing);
       toggleBtn.addEventListener('click', function () {
         paused = !paused;
-        if (paused) active.pause(); else keepGoing();
-        label();
+        if (paused) film.pause(); else keepGoing();
+        toggleBtn.textContent = paused ? 'Play video' : 'Pause video';
       });
-      // Don't spend battery on a movement nobody can see.
+      // Don't spend battery on a film nobody can see.
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (e) {
           seen = e[e.length - 1].isIntersecting;
-          if (seen) keepGoing(); else active.pause();
+          if (seen) keepGoing(); else film.pause();
         }).observe(stage);
       }
       keepGoing();

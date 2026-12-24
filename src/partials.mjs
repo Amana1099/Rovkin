@@ -184,7 +184,7 @@ export function layout({ path, title, description, body, jsonLd = [], section = 
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${image}">
-<meta property="og:image:alt" content="${img ? `Original illustration for ${esc(title.split(' | ')[0])}` : 'Rovkin Robotics, with an illustration of a bionic hand'}">
+<meta property="og:image:alt" content="${img ? `${PHOTO_BY[img] ? `${PHOTO_BY[img]} photo` : 'Original illustration'} for ${esc(title.split(' | ')[0])}` : 'Rovkin Robotics, with an illustration of a bionic hand'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -254,7 +254,7 @@ function footer() {
     </div>
   </div>
   <div class="wrap footer-legal">
-    <p>Rovkin Robotics sources and coordinates equipment. It does not provide medical advice, diagnosis, fitting or treatment. Product images on this site are original illustrations, not any manufacturer’s device. Company and product names belong to their owners.</p>
+    <p>Rovkin Robotics sources and coordinates equipment. It does not provide medical advice, diagnosis, fitting or treatment. Photos and film credited to a maker are used with permission. Other product images are original illustrations, not any manufacturer’s device. Company and product names belong to their owners.</p>
     <p>&copy; <span data-year>2026</span> ${site.legalName}</p>
   </div>
 </footer>`;
@@ -266,6 +266,8 @@ export const more = (href, label, hidden = '') =>
   `<a class="more" href="${href}">${label}${hidden ? `<span class="visually-hidden"> ${esc(hidden)}</span>` : ''} <span aria-hidden="true">→</span></a>`;
 export const inquiryUrl = (params) => `/contact/?${new URLSearchParams(params).toString()}#inquiry`;
 
+/** Pictures that are a maker's own photo, used with their permission. Every other picture is our illustration. */
+const PHOTO_BY = { revo3: 'BrainCo' };
 const SHAPES = { hero: [1920, 1080, 960], leg: [1080, 1350, 540] };
 /** Responsive image from src/assets/img/<name>-<width>.{webp,jpg}. */
 export function pic(name, alt, { sizes = '100vw', cls = '', eager = false } = {}) {
@@ -289,7 +291,7 @@ export function pageHero({ h1, lead, actions = '', img = '', alt = '', portrait 
       ${byline ? `<p class="byline">${byline}</p>` : ''}
       ${actions ? `<div class="actions">${actions}</div>` : ''}
     </div>
-    ${img ? `<figure class="page-hero-fig">${pic(img, alt, { sizes: '(max-width: 900px) 100vw, 50vw', eager: true })}<figcaption>Original illustration, not a specific product</figcaption></figure>` : ''}
+    ${img ? `<figure class="page-hero-fig">${pic(img, alt, { sizes: '(max-width: 900px) 100vw, 50vw', eager: true })}<figcaption>${PHOTO_BY[img] ? `Photo: ${PHOTO_BY[img]}, used with permission` : 'Original illustration, not a specific product'}</figcaption></figure>` : ''}
   </div>
 </section>`;
 }
@@ -326,7 +328,7 @@ export function modelSections({ key, category, name }) {
     <ul class="model-list">${items
       .map(
         (m) => `
-      <li id="${m.id}">${m.photo ? `<figure><img src="${m.photo.src}" alt="${esc(m.photo.alt)}" loading="lazy"><figcaption>Photo: ${esc(m.photo.credit)}, used with permission</figcaption></figure>` : ''}
+      <li id="${m.id}"${m.photo && items.filter((x) => x.photo).length === 1 ? ' class="feature"' : ''}>${m.photo ? `<figure><img src="${m.photo.src}" alt="${esc(m.photo.alt)}" loading="lazy"><figcaption>Photo: ${esc(m.photo.credit)}, used with permission</figcaption></figure>` : ''}
         <h3>${esc(m.name)}</h3><p class="by">${esc(m.maker)} <span class="kind">${kinds[m.kind]}</span></p>
         <p>${m.text}</p>
         <p class="model-links"><a href="${m.url}" rel="noopener">Maker’s page<span class="visually-hidden"> for ${esc(m.name)}</span></a><a href="${askUrl(category, m)}">Ask about it<span class="visually-hidden">: ${esc(m.name)}</span></a></p></li>`

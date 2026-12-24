@@ -155,34 +155,38 @@ h2 + .section-lead { margin-top: 18px; }
   html:not(.js) .nav-top > li { border: 0; }
 }
 
-/* Home hero: a dark stage with the hand rising in the centre. The flat colour matches the video's own background. */
-.hero { position: relative; overflow: hidden; isolation: isolate; background: #0E1A25; color: var(--white); }
-.hero-grid { position: relative; display: grid; grid-template-columns: 1fr clamp(380px, 33vw, 480px) 1fr; align-items: center; min-height: clamp(560px, min(calc(100svh - 79px), 62vw), 860px); }
-.hero h1 { grid-column: 1; grid-row: 1; font-size: clamp(42px, 4.35vw, 64px); line-height: 1; }
-.hero-stage { position: absolute; z-index: -1; left: 50%; bottom: 0; height: min(100%, 58vw, 750px); aspect-ratio: 1; transform: translateX(-50%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
-.hero-stage img, .hero-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero-still { animation: appear .8s .7s both; }
+/* Home hero: the film fills the banner with the hand in the centre. Text sits below it on a dark fade. */
+.hero { --stage: #070B10; position: relative; overflow: hidden; isolation: isolate; background: var(--stage); color: var(--white); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 430px); gap: 0 clamp(32px, 5vw, 80px); align-content: end; align-items: end; min-height: clamp(600px, calc(100svh - 79px), 1000px); padding-bottom: 76px; }
+.hero h1 { font-size: clamp(40px, 4.3vw, 62px); line-height: 1.02; margin: 0; max-width: 15em; text-wrap: balance; }
+.hero-stage { position: absolute; z-index: -2; left: 50%; top: 0; height: 92%; aspect-ratio: 2 / 1; transform: translateX(-50%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent); mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent); }
+.hero-stage img, .hero-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.hero-stage::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, var(--stage) 4%, rgba(7, 11, 16, .9) 17%, rgba(7, 11, 16, .5) 28%, transparent 44%); }
+/* Soft shade that follows the text, so it stays readable over the bright scenes. */
+.hero h1, .hero-side { position: relative; }
+.hero h1::before, .hero-side::before { content: ''; position: absolute; z-index: -1; inset: -46px -140px -60px -52px; background: rgba(7, 11, 16, .9); filter: blur(28px); }
+.hero h1::before { inset: -14px 0 -60px -140px; background: rgba(7, 11, 16, .72); }
 .hero-stage.playing .hero-still { visibility: hidden; }
-@keyframes appear { from { opacity: 0; } }
-.hero-side { grid-column: 3; grid-row: 1; }
-.hero .lead { color: #DCE6EC; margin: 0 0 28px; }
-.hero .actions { flex-direction: column; align-items: stretch; max-width: 350px; }
-.hero-third { margin: 24px 0 0; font-size: 16px; color: var(--muted-dark); }
+.hero .lead { color: #E3EBF0; margin: 0 0 20px; font-size: 18px; line-height: 1.5; }
+.hero .actions { flex-direction: column; align-items: stretch; gap: 10px; }
+.hero-third { margin: 16px 0 0; font-size: 16px; color: #C3CFD8; }
 .hero-third a { white-space: nowrap; }
-.hero-note { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 18px; margin: 0; max-width: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 14px; color: var(--muted-dark); }
-.hero-toggle { min-height: 36px; padding: 5px 14px; font: 500 14px var(--body); color: var(--white); background: rgba(14, 26, 37, .7); border: 1px solid rgba(255, 255, 255, .5); border-radius: 7px; cursor: pointer; }
+.hero-note { position: absolute; left: 0; right: 0; bottom: 18px; margin: 0 auto; width: 100%; max-width: calc(1280px + 2 * var(--gutter)); padding-inline: var(--gutter); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 14px; color: #B7C4CE; }
+.hero-note a { color: inherit; }
+.hero-note a:hover { color: var(--white); }
+.hero-toggle { min-height: 36px; padding: 5px 14px; font: 500 14px var(--body); color: var(--white); background: rgba(7, 11, 16, .7); border: 1px solid rgba(255, 255, 255, .5); border-radius: 7px; cursor: pointer; }
 .hero-toggle:hover { background: var(--white); color: var(--ink); }
 @media (max-width: 1000px) {
-  .hero-grid { display: block; min-height: 0; padding-block: 36px 28px; }
-  .hero h1 { font-size: clamp(38px, 8.4vw, 64px); max-width: 13ch; }
-  .hero-stage { position: relative; left: auto; bottom: auto; transform: none; height: auto; width: min(100%, 560px); margin: -6px auto 26px; }
-  .hero .actions { max-width: none; flex-flow: row wrap; }
+  .hero-grid { display: block; min-height: 0; padding-block: 32px 28px; }
+  .hero h1 { font-size: clamp(37px, 8.4vw, 64px); max-width: 13ch; }
+  .hero-stage { position: relative; left: auto; transform: none; height: auto; aspect-ratio: 16 / 9; width: calc(100% + 2 * var(--gutter)); margin: 18px calc(-1 * var(--gutter)) 20px; -webkit-mask-image: linear-gradient(transparent, #000 7%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 7%, #000 86%, transparent); }
+  .hero-stage::after, .hero h1::before, .hero-side::before { content: none; }
+  .hero .actions { flex-flow: row wrap; }
   .hero .lead { max-width: 60ch; }
-  .hero-note { position: static; margin-top: 26px; }
+  .hero-note { position: static; padding: 0; margin-top: 24px; max-width: none; }
 }
-@media (max-width: 520px) {
-  .hero-stage { width: calc(100% + 40px); margin-inline: -20px; aspect-ratio: 1 / .86; margin-bottom: 14px; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
-  .hero-stage img, .hero-stage video { object-position: 50% 0; }
+@media (max-width: 640px) {
+  .hero-stage { aspect-ratio: 1; }
   .hero-third a { white-space: normal; }
   .hero .btn, .page-hero .btn { width: 100%; }
 }
@@ -391,6 +395,17 @@ h2 + .tiles, .section-lead + .tiles { margin-top: clamp(28px, 3vw, 40px); }
 .model-links { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; font-weight: 600; }
 .model-links a { padding: 4px 0; }
 .models .fine { margin-top: 32px; }
+.type-row { display: grid; grid-template-columns: 1fr 1fr; gap: 28px clamp(32px, 5vw, 72px); align-items: center; }
+.type-row img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r); }
+.type-row .btn { margin-top: 22px; }
+@media (max-width: 760px) { .type-row { grid-template-columns: 1fr; } }
+/* The one model on a page that has a photo gets the full width, photo beside text. */
+@media (min-width: 761px) {
+  .model-list .feature { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr repeat(3, auto) 1.4fr; column-gap: clamp(32px, 5vw, 72px); }
+  .model-list .feature > * { grid-column: 2; }
+  .model-list .feature figure { grid-area: 1 / 1 / -1 / 2; margin: 0; }
+  .model-list .feature h3 { align-self: end; font-size: 28px; }
+}
 @media (max-width: 760px) { .model-list { grid-template-columns: 1fr; } }
 
 /* Downloads */

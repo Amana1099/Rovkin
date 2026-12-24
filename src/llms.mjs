@@ -24,7 +24,7 @@ ${Object.values(types).filter((t) => t.path.startsWith('/prosthetics')).map((t) 
 ## Medical robotics
 ${link('/transport/', 'Transport', 'Patient transfer equipment and hospital delivery robots, and how they differ.')}
 ${categories.map((c) => link(c.path, c.nav, c.description)).join('\n')}
-${Object.values(types).filter((t) => t.path.startsWith('/rehab')).map((t) => link(t.path, t.nav, `${models[t.models].items.length} models compared. ${t.define[1]}`)).join('\n')}
+${Object.values(types).filter((t) => /^\/(rehab|medical-humanoids)/.test(t.path)).map((t) => link(t.path, t.nav, `${models[t.models].items.length} models compared. ${t.define[1]}`)).join('\n')}
 
 ## Guides
 ${guides.map((g) => link(guidePath(g.slug), g.h1, g.answer)).join('\n')}

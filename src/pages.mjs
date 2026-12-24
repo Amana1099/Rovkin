@@ -47,6 +47,7 @@ const hubs = {
   lower: { crumbs: [pros, [prosthetics.lower.path, 'Legs and feet']], section: '/prosthetics/' },
   rehab: { crumbs: [['/rehabilitation-robotics/', 'Rehabilitation']], section: '/rehabilitation-robotics/' },
   transport: { crumbs: [['/transport/', 'Transport']], section: '/transport/' },
+  humanoids: { crumbs: [['/medical-humanoids/', 'Medical humanoids']], section: '/medical-humanoids/' },
 };
 
 // ---------------------------------------------------------------- HOME
@@ -63,7 +64,10 @@ const home = () =>
   <div class="wrap hero-grid">
     <h1 id="hero-h">Medical Robotics &amp; Advanced Limb Prosthetics</h1>
     <div class="hero-stage" data-hero>
-      <img class="hero-still" src="/assets/video/hand-still.webp" width="960" height="960" alt="A white and graphite bionic hand, raised with its fingers open">
+      <picture>
+        <source media="(max-width: 640px)" srcset="/assets/video/revo3-phone.webp" width="720" height="720">
+        <img class="hero-still" src="/assets/video/revo3-desktop.webp" width="1600" height="900" fetchpriority="high" alt="BrainCo Revo 3 robotic hand with its fingers raised, lit from behind">
+      </picture>
     </div>
     <div class="hero-side">
       <p class="lead">Connecting healthcare professionals with emerging robotics, assistive devices and prosthetic technology.</p>
@@ -73,7 +77,7 @@ const home = () =>
       </div>
       <p class="hero-third">Make medical devices? ${more(partner, 'Discuss a Distribution Partnership')}</p>
     </div>
-    <p class="hero-note"><button class="hero-toggle" type="button" hidden>Pause animation</button> <span>Original animation, not a specific product</span></p>
+    <p class="hero-note"><button class="hero-toggle" type="button" hidden>Pause video</button> <span>On screen: <a href="/medical-humanoids/robotic-hands/#revo-3">BrainCo Revo 3</a>, a hand for robots, not a prosthesis. The cup and fruit scenes are computer-generated.</span></p>
   </div>
 </section>
 
@@ -184,7 +188,7 @@ function solution(c, { crumbs, section }) {
     body: `
 ${pageHero({ h1: c.h1, lead: c.lead, img: c.img, alt: c.alt, portrait: c.portrait, crumbs, actions: `${btn(consult(c.key), 'Ask about this category')}${c.models ? btn('#models', 'Compare models', 'secondary') : btn(tel, `Call ${site.phoneDisplay}`, 'secondary')}` })}
 ${c.define ? definition(c.define) : ''}
-${c.types ? typeTiles(c.types, c.typesTitle, 'Each page lists the models, with the figures their makers publish.') : ''}
+${c.types?.length === 1 ? typeRow(types[c.types[0]], c.typesTitle) : c.types ? typeTiles(c.types, c.typesTitle, 'Each page lists the models, with the figures their makers publish.') : ''}
 ${c.models ? modelSections({ key: c.models, category: c.key, name: c.nav }) : ''}
 <section class="section" aria-labelledby="${c.key === 'humanoids' ? 'fit' : 'types'}">
   <div class="wrap">
@@ -215,6 +219,16 @@ ${faq('faq', 'Questions', c.faq)}
 
 ${contactBand({ href: consult(c.key) })}`,
   });
+}
+
+/** A category with a single product type gets one wide row instead of a lone tile. */
+function typeRow(t, title) {
+  return `<section class="section" aria-labelledby="types-h">
+  <div class="wrap type-row">
+    ${pic(t.img, t.alt, { sizes: '(max-width: 900px) 100vw, 50vw' })}
+    <div><h2 id="types-h">${title}</h2><p class="answer-lead">${t.lead}</p>${btn(t.path, `Compare ${t.nav.toLowerCase()}`, 'secondary')}</div>
+  </div>
+</section>`;
 }
 
 // ---------------------------------------------------------------- PRODUCT TYPE PAGES
