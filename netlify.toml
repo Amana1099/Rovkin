@@ -10,7 +10,26 @@
 [functions]
   node_bundler = "esbuild"
 
-# Canonical host: send www to the apex domain.
+# One official address: https://rovkinrobotics.com. Netlify carries the path and any ?query over.
+# Only the production netlify.app address is redirected. Deploy previews have their own addresses and keep working.
+[[redirects]]
+  from = "https://rovkin-robotics.netlify.app/*"
+  to = "https://rovkinrobotics.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://rovkin-robotics.netlify.app/*"
+  to = "https://rovkinrobotics.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.rovkinrobotics.com/*"
+  to = "https://rovkinrobotics.com/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "https://www.rovkinrobotics.com/*"
   to = "https://rovkinrobotics.com/:splat"

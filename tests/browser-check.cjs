@@ -3,7 +3,8 @@
 const { chromium } = require('playwright');
 const { mkdirSync } = require('node:fs');
 const BASE = process.env.BASE || 'http://localhost:8888';
-let pages = [], origin = ''; // read from the sitemap, plus the three pages that are not in it
+const origin = 'https://rovkinrobotics.com'; // the official address, on every build
+let pages = []; // read from the sitemap, plus the three pages that are not in it
 const widths = [375, 768, 1440];
 const out = 'test-output';
 mkdirSync(out, { recursive: true });
@@ -18,7 +19,9 @@ const toolbar = (text) => /\/\/deploy-preview-\d+--/.test(BASE) && /app\.netlify
   {
     const p = await browser.newPage(); await p.goto(BASE + '/');
     const locs = await p.evaluate(() => fetch('/sitemap.xml').then((r) => r.text()).then((x) => [...x.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1])));
-    origin = new URL(locs[0]).origin;
+    for (const u of locs) if (new URL(u).origin !== origin) fail(`Sitemap address is not on the official domain: ${u}`);
+    const robots = await p.evaluate(() => fetch('/robots.txt').then((r) => r.text()));
+    if (!robots.includes(`Sitemap: ${origin}/sitemap.xml`)) fail('robots.txt points to the wrong sitemap');
     pages = [...locs.map((u) => new URL(u).pathname), '/contact/sent/', '/contact/not-sent/', '/404.html'];
     for (const f of ['/robots.txt', '/llms.txt']) if ((await p.evaluate((u) => fetch(u).then((r) => r.status), f)) !== 200) fail(`Missing ${f}`);
     await p.close();
@@ -48,7 +51,7 @@ const toolbar = (text) => /\/\/deploy-preview-\d+--/.test(BASE) && /app\.netlify
   // 2. Links, contact details and metadata
   const links = async () => {
     const p = await open();
-    const seen = new Set(), external = new Set(), anchors = new Map();
+    const seen = new Set(), external = new Set(), anchors = new Map(), pics = new Set();
     for (const path of pages) {
       await p.goto(BASE + path);
       for (const h of await p.$$eval('a[href]', (as) => as.map((a) => a.getAttribute('href')))) {
@@ -64,12 +67,20 @@ const toolbar = (text) => /\/\/deploy-preview-\d+--/.test(BASE) && /app\.netlify
         h1: document.querySelectorAll('h1').length, d: document.querySelector('meta[name=description]')?.content,
         index: !document.querySelector('meta[name=robots]'), c: document.querySelector('link[rel=canonical]')?.href,
         ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent)['@type']),
+        og: document.querySelector('meta[property="og:url"]')?.content, pic: document.querySelector('meta[property="og:image"]')?.content,
+        old: (document.documentElement.outerHTML.match(/https?:\/\/[\w.-]*(?:rovkin-robotics\.netlify\.app|www\.rovkinrobotics\.com)|http:\/\/rovkinrobotics\.com/) || [])[0],
+        mixed: document.querySelector('[src^="http:"], link[href^="http:"], form[action^="http:"]')?.outerHTML,
       }));
       if (m.h1 !== 1) fail(`${path} has ${m.h1} h1`);
       if (!m.d) fail(`${path} has no description`);
       if (m.index && m.c !== origin + path) fail(`${path} canonical is ${m.c}`);
+      if (m.index && m.og !== origin + path) fail(`${path} og:url is ${m.og}`);
+      if (m.old) fail(`${path} still mentions ${m.old}`);
+      if (m.mixed) fail(`${path} loads something without HTTPS: ${m.mixed.slice(0, 120)}`);
+      if (!m.pic?.startsWith(origin + '/')) fail(`${path} social image is ${m.pic}`); else pics.add(new URL(m.pic).pathname);
       if (!m.ld.includes('Organization')) fail(`${path} has no Organization data`);
     }
+    for (const x of pics) { const r = await p.evaluate((u) => fetch(u).then((q) => `${q.status} ${q.headers.get('content-type')}`), x); if (!/^200 image\//.test(r)) fail(`Social image ${x}: ${r}`); }
     for (const path of seen) { const code = await p.evaluate((u) => fetch(u).then((r) => r.status), path); if (code !== 200) fail(`Broken link ${path}: ${code}`); }
     for (const [a, from] of anchors) { const [path, id] = a.split('#'); await p.goto(BASE + path); if (!(await p.$(`[id="${id}"]`))) fail(`Missing anchor ${a} linked from ${from}`); }
     console.log(`Links: ${seen.size} internal pages and ${anchors.size} anchors resolve; ${external.size} external links listed`);
