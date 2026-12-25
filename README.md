@@ -80,7 +80,7 @@ The GitHub repository is connected to the Netlify project `rovkin-robotics`. Mer
    - `FORMSPREE_ENDPOINT`: the address of Rovkin's own Formspree form, `https://formspree.io/f/…`. This repository is public, so never commit it.
 5. Redeploy (**Deploys → Trigger deploy**) so the function picks up the variable.
 
-`/api/inquiry` checks each inquiry and passes it to [Formspree](https://formspree.io), which stores it and emails the recipients set in Formspree. The form there belongs to Rovkin only. Don't share it with another company's site. In its settings, turn reCAPTCHA off: our server sends the inquiry, so nobody is there to answer the puzzle. Our own spam checks run first.
+`/api/inquiry` checks each inquiry and passes it to [Formspree](https://formspree.io), which stores it and emails `inquiries@rovkinrobotics.com`, a Google group that delivers it to the people who answer. The form there belongs to Rovkin only. Don't share it with another company's site. In its settings, turn reCAPTCHA off: our server sends the inquiry, so nobody is there to answer the puzzle. "Restrict to Domain" can be set to `rovkinrobotics.com`; Formspree sends anything else to its spam folder. Our own spam checks run first.
 
 If the provider changes, edit `netlify/lib/formspree.mjs` and update the privacy notice.
 
@@ -100,7 +100,7 @@ No analytics service, cookies or personal data are used. Every inquiry in Formsp
 - **No duplicates:** the button locks while sending. The server also keeps a keyed fingerprint of each inquiry (never its content) in Netlify Blobs for a day, so a double click, a retry or a lost connection can't deliver it twice. If Formspree never answered, the inquiry may have arrived, so it isn't sent again and the visitor is asked to call.
 - **No copy on the website:** Formspree keeps the inquiry. The function never logs visitor details.
 
-**What the site can't see:** Formspree's help pages say that once the monthly allowance is used up, forms keep accepting inquiries but hold them without emailing anyone. The same can happen to inquiries it marks as spam. Watch Formspree's usage notices, its **Over limit** folder and its spam folder.
+**What the site can't see:** Formspree's help pages say that once the monthly allowance is used up, forms keep accepting inquiries but hold them without emailing anyone. It emails the account owner at 50%, 75%, 90% and at the limit. Spam is also filed without an email. Watch those notices, the **Over Limit** folder and the **Spam** folder.
 
 ## Changing content
 

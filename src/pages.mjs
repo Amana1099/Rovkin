@@ -922,7 +922,7 @@ ${pageHero({ h1: 'Privacy notice', lead: 'What this website collects and what ha
     <h2>What we collect</h2>
     <p>Only what you type into the inquiry form: your name, role, organization, business email, location, the optional details you add, and your message. We also note which page on this site led you to the form, so we know which pages are useful.</p>
     <h2>How it’s sent</h2>
-    <p>The form goes to a small program on our web host, Netlify, which checks it and passes it to <a href="https://formspree.io/legal/privacy-policy/" rel="noopener">Formspree</a>, the company that processes our inquiry form. Formspree stores the inquiry in our account and emails it to ${site.email} and to one other business inbox we use to handle inquiries. Formspree says it transfers information to the United States and other countries where it operates.</p>
+    <p>The form goes to a small program on our web host, Netlify, which checks it and passes it to <a href="https://formspree.io/legal/privacy-policy/" rel="noopener">Formspree</a>, the company that processes our inquiry form. Formspree stores the inquiry in our account and emails it to our inquiries address, which delivers it to ${site.email} and to one other business inbox we use to handle inquiries. Formspree says it transfers information to the United States and other countries where it operates.</p>
     <p>This website doesn’t keep a copy of your inquiry. To avoid sending the same inquiry twice, it keeps a one-way code made from it, with the time and the result. The code can’t be turned back into your message, and older codes are deleted automatically.</p>
     <p>If sending fails, the page tells you so. You can try again or call us.</p>
     <h2>How we use it</h2>
