@@ -2,6 +2,7 @@
 
 // Shown on the inquiry form and validated server-side (netlify/lib/inquiry-core.mjs keeps its own copy; a test compares them).
 export const categoryOptions = {
+  prosthetics: 'Prosthetics, upper or lower limb',
   'upper-limb': 'Upper-limb prosthetics',
   'lower-limb': 'Lower-limb prosthetics',
   'assistive-arms': 'Assistive robotic arms',
@@ -10,6 +11,16 @@ export const categoryOptions = {
   rehabilitation: 'Rehabilitation robotics',
   humanoids: 'Medical humanoids (pilot)',
   other: 'Something else or more than one',
+};
+
+// "How can we help?" on the form. Keys double as link values (?request=...).
+export const requestOptions = {
+  compare: 'Compare options',
+  quote: 'Get a quote',
+  demo: 'Arrange a demonstration',
+  training: 'Plan staff training',
+  support: 'Support for equipment we own',
+  unsure: 'Not sure yet',
 };
 
 export const prosthetics = {

@@ -57,7 +57,7 @@ The old addresses `/robot-sales/`, `/service-repairs/` and `/maintenance/` redir
 
 ## Run it locally
 
-Requires Node 20 or newer.
+Requires Node 22.12 or newer.
 
 ```bash
 npm install        # fetches the self-hosted fonts
@@ -65,7 +65,7 @@ npm test           # unit tests: form endpoint, patient-data guard, claims gate,
 npm start          # builds and serves http://localhost:8888 (form endpoint included)
 ```
 
-To test real email delivery locally, copy `.env.example` to `.env` and fill it in. For a production-faithful run with Netlify's headers and rate limits, use `npx netlify dev`.
+To send real inquiries from a local copy, copy `.env.example` to `.env` and fill it in. The tests never need it: they use a stand-in for Formspree. For a production-faithful run with Netlify's headers and rate limits, use `npx netlify dev`.
 
 Browser QA (needs Playwright and `npm start` running): `node tests/browser-check.cjs`. It reads the page list from the sitemap and checks every page at 375, 768 and 1440 px for sideways scrolling and broken images, plus internal links and anchors, metadata, keyboard use, the menus on mouse, keyboard and touch, the home page animation, every form state and the no-JavaScript version. It never sends a real inquiry. Screenshots go to `test-output/`.
 
@@ -76,13 +76,19 @@ The GitHub repository is connected to the Netlify project `rovkin-robotics`. Mer
 1. Open a pull request and check the deploy preview.
 2. Merge when it's approved.
 3. To go back, open **Deploys** in Netlify, pick the earlier deploy and choose **Publish deploy**. That takes effect right away. Then revert the merge on GitHub so the next deploy matches.
-4. Set up email delivery (see the checklist). Until it's done, the form says online sending isn't available and offers email and phone. Add these under **Site configuration → Environment variables**, scope **Functions**:
-   - `RESEND_API_KEY`: from resend.com, for the verified domain
-   - `INQUIRY_FROM`: `Rovkin Robotics Website <inquiries@rovkinrobotics.com>`
-   - `INQUIRY_TO`: `sam@rovkinrobotics.com`
-5. Redeploy (**Deploys → Trigger deploy**) so the function picks up the variables.
+4. Set up the form's delivery (see the checklist). Until it's done, the form says online sending isn't available and gives the phone number. Add one variable under **Site configuration → Environment variables**, scope **Functions**, production only:
+   - `FORMSPREE_ENDPOINT`: the address of Rovkin's own Formspree form, `https://formspree.io/f/…`. This repository is public, so never commit it.
+5. Redeploy (**Deploys → Trigger deploy**) so the function picks up the variable.
 
-The form uses [Resend](https://resend.com) because it needs only an API call, with no extra npm packages. To use a different provider (Postmark, SendGrid, Mailgun), change the one `fetch` call in `netlify/functions/inquiry.mjs`, and update the privacy notice if the provider changes.
+`/api/inquiry` checks each inquiry and passes it to [Formspree](https://formspree.io), which stores it and emails `inquiries@rovkinrobotics.com`, a Google group that delivers it to the people who answer. The form there belongs to Rovkin only. Don't share it with another company's site. In its settings, turn reCAPTCHA off: our server sends the inquiry, so nobody is there to answer the puzzle. "Restrict to Domain" can be set to `rovkinrobotics.com`; Formspree sends anything else to its spam folder. Our own spam checks run first.
+
+If the provider changes, edit `netlify/lib/formspree.mjs` and update the privacy notice.
+
+**Replaced settings.** The form used Resend before December 2026. `RESEND_API_KEY`, `INQUIRY_FROM` and `INQUIRY_TO` are no longer read by anything and can be removed from Netlify once the Formspree release is confirmed. Going back to an older deploy needs them again.
+
+## Counting inquiries
+
+No analytics service, cookies or personal data are used. Every inquiry in Formspree carries its **Inquiry type**, **Category** and **Started from** (the page on this site that led to the form), so leads can be counted there. The function also writes one line per attempt to the Netlify function log with the result, type, category and page. It never logs names, contact details or messages.
 
 ## How the form protects itself
 
@@ -90,8 +96,11 @@ The form uses [Resend](https://resend.com) because it needs only an API call, wi
 - **Patient information:** the sender must confirm there is none, and messages with common identifiers (Social Security number format, date of birth, record numbers, patient names) are refused. This is a safety net, not a guarantee.
 - **Rate limiting:** Netlify's built-in limit (5 requests per minute per IP, set in the function config) plus a per-instance limit of 5 per 10 minutes.
 - **Spam:** a hidden honeypot field, a minimum fill time, a same-origin check and a body size cap.
-- **No fake success:** when delivery isn't configured, the server returns 503 and the page offers a pre-filled email and the phone number. It says plainly that nothing was sent.
-- **No storage:** inquiries are emailed, not saved. The function never logs visitor details.
+- **No fake success:** the page says "sent" only when Formspree confirms it. A refusal, a rate limit or missing setup says "not sent". No answer in time says "not confirmed". What was typed stays in the form, with the phone number and, when a retry can work, **Try again**.
+- **No duplicates:** the button locks while sending. The server also keeps a keyed fingerprint of each inquiry (never its content) in Netlify Blobs for a day, so a double click, a retry or a lost connection can't deliver it twice. If Formspree never answered, the inquiry may have arrived, so it isn't sent again for a day. The page then offers the phone number and no **Try again**.
+- **No copy on the website:** Formspree keeps the inquiry. The function never logs visitor details.
+
+**What the site can't see:** Formspree's help pages say that once the monthly allowance is used up, forms keep accepting inquiries but hold them without emailing anyone. It emails the account owner at 50%, 75%, 90% and at the limit. Spam is also filed without an email. Watch those notices, the **Over Limit** folder and the **Spam** folder.
 
 ## Changing content
 

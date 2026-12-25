@@ -1,22 +1,23 @@
-// POST /api/inquiry  — validates an inquiry and emails it to the business.
-// GET  /api/inquiry  — reports whether email delivery is configured (no secrets exposed).
+// POST /api/inquiry  checks an inquiry and passes it to Rovkin's own Formspree form, which emails it to the business.
+// GET  /api/inquiry  says whether sending is set up (no addresses or secrets exposed).
 //
-// Environment variables (Netlify → Site configuration → Environment variables, scope: Functions):
-//   RESEND_API_KEY   API key from resend.com for a VERIFIED sending domain (rovkinrobotics.com)
-//   INQUIRY_FROM     e.g.  Rovkin Robotics Website <inquiries@rovkinrobotics.com>
-//   INQUIRY_TO       e.g.  sam@rovkinrobotics.com   (comma-separate for more than one)
-// Until all three are set, POST returns 503 and the site offers mailto/phone instead. Nothing is faked.
+// Environment variable (Netlify → Site configuration → Environment variables):
+//   FORMSPREE_ENDPOINT   the form's address, https://formspree.io/f/…   Never commit it: this repository is public.
+// Until it is set, POST returns 503 and the site asks visitors to call. Nothing is faked.
 
-import { validateInquiry, formatEmail, createLimiter } from '../lib/inquiry-core.mjs';
+import { getStore } from '@netlify/blobs';
+import { validateInquiry, formatInquiry, inquiryType, sourcePage, createLimiter } from '../lib/inquiry-core.mjs';
+import { validEndpoint, sendToFormspree } from '../lib/formspree.mjs';
+import { once, tidy, fingerprint, reference, memoryStore, blobStore } from '../lib/once.mjs';
 
 const limiter = createLimiter({ max: 5, windowMs: 10 * 60 * 1000 });
 const env = (k) => (globalThis.Netlify?.env?.get(k) ?? process.env[k] ?? '').trim();
+const endpoint = () => validEndpoint(env('FORMSPREE_ENDPOINT'));
 
-function deliveryConfig() {
-  const key = env('RESEND_API_KEY');
-  const from = env('INQUIRY_FROM');
-  const to = env('INQUIRY_TO').split(',').map((s) => s.trim()).filter(Boolean);
-  return { key, from, to, ready: Boolean(key && from && to.length) };
+// One-time delivery needs a record that every running copy of this function shares. Local runs use memory instead.
+const memory = memoryStore();
+function openStore(context) {
+  try { return blobStore(getStore({ name: `inquiries-${context?.deploy?.context || 'local'}`, consistency: 'strong' })); } catch { return memory; }
 }
 
 const json = (status, body) =>
@@ -26,17 +27,18 @@ const json = (status, body) =>
   });
 
 // No-JS form posts get a redirect to a static result page instead of JSON.
+const NOT_SENT = '/contact/not-sent/', NOT_CONFIRMED = '/contact/not-confirmed/', SENT = '/contact/sent/';
 const redirect = (path) => new Response(null, { status: 303, headers: { Location: path, 'Cache-Control': 'no-store' } });
 
 export default async (req, context) => {
-  const cfg = deliveryConfig();
+  const url = endpoint();
 
-  if (req.method === 'GET') return json(200, { configured: cfg.ready });
+  if (req.method === 'GET') return json(200, { configured: Boolean(url) });
   if (req.method !== 'POST') return json(405, { error: 'Method not allowed' });
 
   const type = (req.headers.get('content-type') || '').toLowerCase();
   const wantsJson = type.includes('application/json');
-  const fail = (status, body) => (wantsJson ? json(status, body) : redirect('/contact/not-sent/'));
+  const fail = (status, body) => (wantsJson ? json(status, body) : redirect(body.reason === 'unconfirmed' ? NOT_CONFIRMED : NOT_SENT));
 
   // Reject oversized bodies before parsing.
   const len = Number(req.headers.get('content-length') || 0);
@@ -65,38 +67,39 @@ export default async (req, context) => {
   const result = validateInquiry(raw);
   if (result.spam) {
     // Honeypot: a person can't see that field, so quietly accept and drop.
-    if (result.reason === 'honeypot') return wantsJson ? json(200, { ok: true }) : redirect('/contact/sent/');
+    if (result.reason === 'honeypot') return wantsJson ? json(200, { ok: true }) : redirect(SENT);
     return fail(422, { errors: { message: 'That was quick. Please wait a few seconds and send again.' } });
   }
   if (!result.ok) return fail(422, { errors: result.errors });
 
-  if (!cfg.ready) return fail(503, { error: 'Email delivery is not configured', configured: false });
+  if (!url) return fail(503, { error: 'Online sending is not set up', reason: 'unavailable' });
 
-  const mail = formatEmail(result.data);
+  const print = fingerprint(url, result.data);
+  const ref = reference(print);
+  const from = sourcePage(raw.from);
+  const send = () => sendToFormspree(url, formatInquiry(result.data, { reference: ref, from }), { origin: new URL(req.url).origin });
+  let store = openStore(context);
+  let outcome;
   try {
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${cfg.key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from: cfg.from,
-        to: cfg.to,
-        subject: mail.subject,
-        text: mail.text,
-        html: mail.html,
-        ...(mail.replyTo ? { reply_to: mail.replyTo } : {}),
-      }),
-    });
-    if (!res.ok) {
-      // Log status only — never the visitor's details.
-      console.error('Email provider rejected inquiry', res.status);
-      return fail(502, { error: 'Delivery failed' });
-    }
+    outcome = await once(store, print, send);
   } catch (err) {
-    console.error('Email provider unreachable', err?.name);
-    return fail(502, { error: 'Delivery failed' });
+    // The shared record is unreachable. A lost inquiry is worse, so rely on this copy's own memory.
+    console.error('Inquiry record unavailable', err?.name);
+    store = memory;
+    outcome = await once(store, print, send);
   }
 
-  return wantsJson ? json(200, { ok: true }) : redirect('/contact/sent/');
+  // For counting only: no names, contact details or message text.
+  const line = JSON.stringify({ event: 'inquiry', result: outcome.state, repeat: Boolean(outcome.repeat), why: outcome.why, type: inquiryType(result.data), category: result.data.category || result.data.line, from, reference: ref, record: store === memory ? 'memory' : 'shared' });
+  if (outcome.state === 'sent') console.log(line); else console.error(line);
+
+  if (outcome.state === 'sent') {
+    if (!outcome.repeat) await tidy(store).catch(() => {});
+    return wantsJson ? json(200, { ok: true, reference: ref }) : redirect(SENT);
+  }
+  return outcome.state === 'unconfirmed'
+    ? fail(504, { error: 'Delivery could not be confirmed', reason: 'unconfirmed', reference: ref })
+    : fail(502, { error: 'Delivery failed', reason: 'failed', reference: ref });
 };
 
 export const config = {

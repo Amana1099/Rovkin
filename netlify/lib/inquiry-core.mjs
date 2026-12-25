@@ -1,7 +1,8 @@
-// Pure logic for the inquiry endpoint: validation, spam checks, patient-data guard and email formatting.
+// Pure logic for the inquiry endpoint: validation, spam checks, patient-data guard and the fields we send.
 // Kept free of Netlify APIs so it can be unit tested with `node --test`.
 
 export const CATEGORIES = {
+  prosthetics: 'Prosthetics, upper or lower limb',
   'upper-limb': 'Upper-limb prosthetics',
   'lower-limb': 'Lower-limb prosthetics',
   'assistive-arms': 'Assistive robotic arms',
@@ -11,7 +12,11 @@ export const CATEGORIES = {
   humanoids: 'Medical humanoids (pilot)',
   other: 'Something else or more than one',
 };
-export const PATHS = { facility: 'Facility procurement', manufacturer: 'Manufacturer partnership' };
+export const PATHS = { facility: 'Healthcare facility or clinic', manufacturer: 'Manufacturer', general: 'Someone else' };
+export const REQUESTS = {
+  compare: 'Compare options', quote: 'Get a quote', demo: 'Arrange a demonstration', training: 'Plan staff training',
+  support: 'Support for equipment we own', unsure: 'Not sure yet',
+};
 
 // field -> max length. Anything not listed is ignored.
 const LIMITS = {
@@ -24,6 +29,7 @@ const SHARED = ['path', 'name', 'role', 'organization', 'email', 'phone', 'locat
 const BY_PATH = {
   facility: ['facility', 'category', 'request', 'timing', 'quantity'],
   manufacturer: ['website', 'line', 'arrangement'],
+  general: [],
 };
 
 const EMAIL_RE = /^[^\s@<>()",;]+@[^\s@<>()",;]+\.[^\s@<>()",;]{2,}$/;
@@ -67,7 +73,7 @@ export function validateInquiry(raw, { now = Date.now(), minFillMs = 3000 } = {}
 
   const errors = {};
   const path = Object.hasOwn(PATHS, input.path) ? input.path : null;
-  if (!path) errors.path = 'Choose facility or manufacturer.';
+  if (!path) errors.path = 'Choose who you’re with.';
   if (!input.name) errors.name = 'Enter your name.';
   if (!input.organization) errors.organization = 'Enter your organization.';
   if (!input.email) errors.email = 'Enter your business email.';
@@ -96,25 +102,33 @@ export function validateInquiry(raw, { now = Date.now(), minFillMs = 3000 } = {}
 }
 
 const LABELS = {
-  path: 'Inquiry', name: 'Name', role: 'Role', organization: 'Organization', email: 'Email', phone: 'Phone', location: 'Location',
+  name: 'Name', role: 'Role', organization: 'Organization', phone: 'Phone', location: 'Location',
   facility: 'Facility type', category: 'Category', request: 'Request', timing: 'Timing', quantity: 'Quantity',
   website: 'Website', line: 'Product category', arrangement: 'Wants to discuss', message: 'Message',
 };
-const display = (k, v) => (k === 'path' ? PATHS[v] || v : k === 'category' || k === 'line' ? CATEGORIES[v] || v : v);
-const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-export function formatEmail(data) {
-  const topic = data.category || data.line;
-  const subject = [PATHS[data.path], topic && CATEGORIES[topic], `${data.organization}, ${data.location}`]
-    .filter(Boolean).join(' | ').replace(/[\r\n]+/g, ' ').slice(0, 180);
-  const rows = Object.keys(LABELS).filter((k) => data[k]).map((k) => [LABELS[k], display(k, data[k])]);
-  const text = rows.map(([l, v]) => (l === 'Message' ? `\n${l}:\n${v}` : `${l}: ${v}`)).join('\n') +
-    '\n\nSent from the inquiry form at rovkinrobotics.com. Reply directly to respond.';
-  const html = `<table cellpadding="6" style="font-family:Arial,sans-serif;font-size:15px;border-collapse:collapse">${rows
-    .map(([l, v]) => `<tr><th align="left" valign="top" style="color:#101D29;white-space:nowrap">${escHtml(l)}</th><td style="white-space:pre-wrap">${escHtml(v)}</td></tr>`)
-    .join('')}</table><p style="font-family:Arial,sans-serif;font-size:13px;color:#44535F">Sent from the inquiry form at rovkinrobotics.com.</p>`;
-  return { subject, text, html, replyTo: data.email || undefined };
+/** What kind of inquiry this is, for the subject line and for counting. */
+export function inquiryType(data) {
+  if (data.path === 'manufacturer') return 'Manufacturer inquiry';
+  if (data.path === 'general') return 'General inquiry';
+  if (data.request === REQUESTS.support) return 'Service inquiry';
+  return data.category && data.category !== 'other' ? 'Product inquiry' : 'Facility consultation';
 }
+
+/** The fields sent to Formspree. It uses "subject" for the subject line and "email" for Reply-To. */
+export function formatInquiry(data, { reference = '', from = '' } = {}) {
+  const topic = CATEGORIES[data.category || data.line];
+  const subject = ['Rovkin Robotics', inquiryType(data), topic, data.organization]
+    .filter(Boolean).join(' | ').replace(/[{}]/g, '').replace(/\s+/g, ' ').slice(0, 200);
+  const out = { subject, email: data.email, 'Inquiry type': inquiryType(data), Sender: PATHS[data.path] };
+  for (const [k, label] of Object.entries(LABELS)) if (data[k]) out[label] = k === 'category' || k === 'line' ? topic : data[k];
+  if (from) out['Started from'] = from;
+  if (reference) out.Reference = reference;
+  return out;
+}
+
+/** The page on this site the visitor came from. Anything that isn't a plain site path is dropped. */
+export const sourcePage = (v) => (typeof v === 'string' && /^\/(?:[a-z0-9-]+\/)*$/.test(v) && v.length <= 100 ? v : '');
 
 // Best-effort per-instance limiter. The authoritative limit is Netlify's rateLimit config;
 // this only adds a second layer within a warm function instance.

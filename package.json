@@ -5,7 +5,7 @@
   "description": "Website and inquiry form for Rovkin Robotics (rovkinrobotics.com): medical robotics and limb prosthetics sourcing. Static pages plus one Netlify Function.",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12.0"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "5.3.1",
-    "@fontsource-variable/space-grotesk": "5.3.1"
+    "@fontsource-variable/space-grotesk": "5.3.1",
+    "@netlify/blobs": "11.1.15"
   }
 }
