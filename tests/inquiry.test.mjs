@@ -100,6 +100,10 @@ test('every field has a readable label, reply-to is the customer, and the subjec
   assert.equal(w.subject, 'Rovkin Robotics | Manufacturer inquiry | Upper-limb prosthetics | Example Devices');
   assert.equal(w.Website, 'example.com'); assert.equal(w['Product category'], 'Upper-limb prosthetics'); assert.equal(w['Wants to discuss'], 'Distribution');
 });
+test('a long organization name with a dash stays whole in the subject', () => {
+  for (const organization of ['ROVKIN FORM TEST — DO NOT ACTION', 'Ö'.repeat(120)])
+    assert.ok(formatInquiry(validateInquiry({ ...base, organization, category: 'prosthetics' }).data).subject.endsWith(` | ${organization}`));
+});
 test('subject stays on one line and carries no template codes', () => {
   const m = formatInquiry(validateInquiry({ ...base, organization: 'Clinic\r\nBcc: x@example.com {{ email }}' }).data);
   assert.ok(!/[\r\n{}]/.test(m.subject)); assert.match(m.subject, /^Rovkin Robotics \| Facility consultation \| Clinic/);

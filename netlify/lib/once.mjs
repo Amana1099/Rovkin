@@ -40,7 +40,7 @@ export function blobStore(blobs) {
 /**
  * send() returns { state: 'sent' | 'failed' | 'unconfirmed' }.
  * sent: never sent again for a day. failed: certainly not delivered, so a retry may send.
- * unconfirmed: it may have arrived, so it is not sent again.
+ * unconfirmed: it may have arrived, so it is not sent again. The page must not offer a retry then.
  */
 export async function once(store, print, send, { now = Date.now, waitMs = 8000, stepMs = 400, staleMs = 30000 } = {}) {
   const today = `${day(now())}/${print}`;

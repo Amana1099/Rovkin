@@ -222,12 +222,13 @@
   }
 
   // Nothing typed is lost: the form keeps its entries until the server confirms delivery.
-  function problem(title, text, ref) {
+  // `final`: the server won't send this inquiry again, so calling is the only useful next step.
+  function problem(title, text, ref, final) {
+    var call = '<a class="btn btn-' + (final ? 'primary' : 'secondary') + '" href="tel:' + PHONE + '">Call ' + PHONE_DISPLAY + '</a>';
     showStatus('problem',
       '<h3>' + title + '</h3><p>' + text + ' Your details are still in the form below.</p>' +
       (ref ? '<p>If you call, mention reference <strong>' + esc(ref) + '</strong>.</p>' : '') +
-      '<div class="actions"><button class="btn btn-primary" type="button" data-retry>Try again</button>' +
-      '<a class="btn btn-secondary" href="tel:' + PHONE + '">Call ' + PHONE_DISPLAY + '</a></div>');
+      '<div class="actions">' + (final ? '' : '<button class="btn btn-primary" type="button" data-retry>Try again</button>') + call + '</div>');
   }
   var NOT_SENT = 'Your inquiry was not sent';
   var UNSURE = 'We couldn’t confirm your inquiry arrived';
@@ -280,8 +281,10 @@
           problem(NOT_SENT, 'Online sending isn’t available right now. Please call us.');
         } else if (b.reason === 'failed' || (res.status >= 400 && res.status < 500)) {
           problem(NOT_SENT, 'Something went wrong while sending it. Try again, or call us.', b.reference);
+        } else if (b.reason === 'unconfirmed') {
+          problem(UNSURE, 'It may have reached us, but we didn’t get an answer in time. Please call to check. To avoid duplicates, we don’t send the same inquiry again today.', b.reference, true);
         } else {
-          problem(UNSURE, 'It may have reached us. You can try again safely: the same inquiry is never delivered twice. Or call us to check.', b.reference);
+          problem(UNSURE, 'It may have reached us. You can try again safely: the same inquiry is never delivered twice. Or call us.', b.reference);
         }
       })
       .catch(function () { problem(UNSURE, 'The connection was lost before we got an answer. You can try again safely: the same inquiry is never delivered twice. Or call us.'); })

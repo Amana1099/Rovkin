@@ -255,13 +255,13 @@ const toolbar = (text) => /\/\/deploy-preview-\d+--/.test(BASE) && /app\.netlify
       const w = received(maker).at(-1);
       if (received(maker).length !== 3 || !/^Rovkin Robotics \| Manufacturer inquiry \|/.test(w.subject) || w['Wants to discuss'] !== 'Distribution' || w.Website !== 'example.com') fail(`${device}: wrong manufacturer inquiry ${JSON.stringify(w)}`);
 
-      // No answer from Formspree: it may have arrived, so a retry must not send it again
+      // No answer from Formspree: it may have arrived. The page offers the phone and no retry, and sending again delivers nothing
       const u = await visit(size, '/contact/?path=general#inquiry'), other = `Other ${device}`; modes[other] = 'silent';
       if ((await u.isVisible('#f-facility')) || (await u.isVisible('#f-website'))) fail(`${device}: general form shows fields for others`);
       await fill(u, other); await send(u); await settled(u, 'problem');
-      if (!/couldn’t confirm/.test(await box(u))) fail(`${device}: a timeout is not described honestly: "${await box(u)}"`);
+      if (!/couldn’t confirm/.test(await box(u)) || !/RV-/.test(await box(u)) || /try again/i.test(await box(u)) || (await u.locator('[data-retry]').count()) || !(await u.isVisible('.form-status a.btn-primary[href^="tel:"]'))) fail(`${device}: a timeout is not described honestly: "${await box(u)}"`);
       await u.locator('.form-status').screenshot({ path: `${out}/form-unconfirmed-${device}.png` });
-      modes[other] = 'ok'; await u.click('[data-retry]'); await u.waitForTimeout(600); await settled(u, 'problem');
+      modes[other] = 'ok'; await send(u); await u.waitForTimeout(600); await settled(u, 'problem');
       if (received(other).length !== 1) fail(`${device}: retry after a timeout sent ${received(other).length} copies`);
 
       // The visitor's own connection drops after the inquiry went through. Retry confirms it without a second copy.
@@ -298,7 +298,7 @@ const toolbar = (text) => /\/\/deploy-preview-\d+--/.test(BASE) && /app\.netlify
       const got = await c.evaluate(() => { const f = document.getElementById('inquiry-form'), e = f.elements; return { path: f.querySelector('[name=path]:checked').value, category: e.category.value, request: e.request.selectedOptions[0].dataset.key || '', message: e.message.value, from: e.from.value }; });
       if (got.path !== (q.get('path') || 'facility') || got.category !== (q.get('category') || '') || got.request !== (q.get('request') || '') || (q.get('model') && !/ask about the \S+/.test(got.message)) || got.from !== (from.startsWith('/contact/') && from === '/contact/' ? '' : from)) fail(`${href} on ${from} opens the wrong form: ${JSON.stringify(got)}`);
     }
-    const hub = await visit(sizes.phone, '/prosthetics/'); await hub.click('main a[href^="/contact/"]');
+    const hub = await visit(sizes.phone, '/prosthetics/'); await hub.click('main a[href^="/contact/"]'); await hub.waitForURL('**/contact/**', { waitUntil: 'load' });
     if ((await hub.inputValue('#f-category')) !== 'prosthetics' || (await hub.inputValue('[name=from]')) !== '/prosthetics/') fail('Prosthetics page preselects the wrong category');
     globalThis.fetch = realFetch; [console.log, console.error] = say; delete process.env.FORMSPREE_ENDPOINT;
     console.log(`Form on phone, tablet and desktop: checks, patient-data stop, double click, success, refusal, limit, timeout, lost connection, retry and no JavaScript. ${links.size} contact links open the right form.`);
