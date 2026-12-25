@@ -1,17 +1,12 @@
 // Single source of truth for business facts. Everything here was supplied by the owner.
 // Change a value here and every page, the footer, the JSON-LD and the email templates update.
 
-// Canonical addresses must point to a site that answers. On a production build Netlify sets URL to the project's
-// primary domain, so canonicals, the sitemap and structured data follow it automatically: the netlify.app address
-// until rovkinrobotics.com is connected, then rovkinrobotics.com from the next deploy on.
-const env = globalThis.process?.env ?? {};
-const DOMAIN = 'https://rovkinrobotics.com';
-export const liveOrigin = (e) => (e.NETLIFY && e.CONTEXT === 'production' && /^https:\/\//.test(e.URL || '') ? e.URL.replace(/\/$/, '') : DOMAIN);
-
+// The one official address. Canonicals, the sitemap, robots.txt, llms.txt, social tags and structured data all use it,
+// on every build. Deploy previews use it too, so a preview never presents itself as the original.
 export const site = {
   name: 'Rovkin Robotics',
   legalName: 'Rovkin Robotics LLC',
-  origin: liveOrigin(env),
+  origin: 'https://rovkinrobotics.com',
   updated: '2026-12-24', // date the content was last reviewed: shown in the sitemap and structured data
   contactName: 'Sam',
   phoneDisplay: '561.704.8210',

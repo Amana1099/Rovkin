@@ -10,10 +10,11 @@ Technical steps only. This repository is public, so business approvals, credenti
 
 ## 2. Domain and HTTPS
 
-- [ ] Netlify → **Domain management**: add `rovkinrobotics.com` and `www.rovkinrobotics.com`.
-- [ ] Make **rovkinrobotics.com** the primary domain. `netlify.toml` sends `www` to it. Then trigger a new deploy: canonical addresses, the sitemap and `llms.txt` follow the primary domain automatically.
-- [ ] At the registrar, switch to Netlify DNS or add the records Netlify shows. Keep the existing **MX**, SPF and TXT records, because they carry email.
-- [ ] When the certificate is issued, check that `http://`, `https://www.` and `https://` all end at `https://rovkinrobotics.com/`.
+- [x] Netlify: `rovkinrobotics.com` is the primary domain of the `rovkin-robotics` project.
+- [x] The site's code uses `https://rovkinrobotics.com` everywhere, and `netlify.toml` redirects `www` and the old `rovkin-robotics.netlify.app` address to it.
+- [ ] Netlify → **Domain management**: check that `www.rovkinrobotics.com` is listed too and has a DNS record. The redirect only works once it does.
+- [ ] Email for `@rovkinrobotics.com`: check that the domain has **MX** records from your email provider and that a test message to sam@ arrives. Never remove MX, SPF or TXT records you didn't add for the website.
+- [ ] Check that `http://`, `https://www.` and `https://` all end at `https://rovkinrobotics.com/`.
 
 ## 3. Email delivery for the form
 

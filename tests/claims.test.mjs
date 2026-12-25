@@ -7,7 +7,8 @@ import { kinds, partners, checkPartners } from '../src/content/guide.mjs';
 import { models, checkModels } from '../src/content/models.mjs';
 import { documents, docPath } from '../src/content/documents.mjs';
 import { guides } from '../src/content/guides.mjs';
-import { liveOrigin } from '../src/site.mjs';
+import { site } from '../src/site.mjs';
+import { llmsTxt } from '../src/llms.mjs';
 import { pages } from '../src/pages.mjs';
 
 const today = '2026-12-24';
@@ -52,11 +53,22 @@ test('claims gate stops a model photo without permission, a wrong row and a supe
   assert.notEqual(run({ text: 'The best hand.' }), '');
   assert.ok(Object.keys(kinds).length);
 });
-test('canonical addresses use the address the live site answers on', () => {
-  assert.equal(liveOrigin({}), 'https://rovkinrobotics.com');
-  assert.equal(liveOrigin({ NETLIFY: 'true', CONTEXT: 'deploy-preview', URL: 'https://x.netlify.app' }), 'https://rovkinrobotics.com');
-  assert.equal(liveOrigin({ NETLIFY: 'true', CONTEXT: 'production', URL: 'https://x.netlify.app' }), 'https://x.netlify.app');
-  assert.equal(liveOrigin({ NETLIFY: 'true', CONTEXT: 'production', URL: 'https://rovkinrobotics.com' }), 'https://rovkinrobotics.com');
+test('every address in the site uses the official domain', async () => {
+  assert.equal(site.origin, 'https://rovkinrobotics.com');
+  for (const p of pages) {
+    const h = p.render();
+    assert.ok(!/netlify\.app|www\.rovkinrobotics|http:\/\/rovkin/i.test(h), `${p.out} mentions an old address`);
+    if (!p.path) continue;
+    for (const re of [/<link rel="canonical" href="([^"]+)"/, /property="og:url" content="([^"]+)"/]) assert.equal(h.match(re)?.[1], site.origin + p.path, p.out);
+    assert.ok(h.match(/property="og:image" content="([^"]+)"/)[1].startsWith(`${site.origin}/assets/img/`), p.out);
+  }
+  assert.ok(!/netlify\.app/.test(llmsTxt()));
+});
+test('old and www addresses redirect permanently to the official domain, and previews are left alone', async () => {
+  const toml = await readFile(new URL('../netlify.toml', import.meta.url), 'utf8');
+  for (const from of ['https://rovkin-robotics.netlify.app/*', 'http://rovkin-robotics.netlify.app/*', 'https://www.rovkinrobotics.com/*', 'http://www.rovkinrobotics.com/*'])
+    assert.ok(toml.includes(`from = "${from}"\n  to = "https://rovkinrobotics.com/:splat"\n  status = 301\n  force = true`), from);
+  assert.ok(!/from = "https?:\/\/[^"]*(?:\*|--)[^"/]*netlify\.app/.test(toml), 'a rule would catch deploy previews');
 });
 test('structured data is valid and says only what the page shows', () => {
   const norm = (x) => text(x).replace(/\s+([.,?!])/g, '$1').replace(/\s+/g, ' ');
