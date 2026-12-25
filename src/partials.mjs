@@ -1,5 +1,5 @@
 import { site, tel, mailto } from './site.mjs';
-import { categoryOptions } from './content/categories.mjs';
+import { categoryOptions, requestOptions } from './content/categories.mjs';
 import { recordTypes, lookups, credentials } from './content/credentials.mjs';
 import { kinds } from './content/guide.mjs';
 import { models, checkedOn } from './content/models.mjs';
@@ -421,6 +421,7 @@ export const rolesTable = () =>
 // ---------- Inquiry form ----------
 const opts = (list) => list.map((v) => `<option>${esc(v)}</option>`).join('');
 const catOpts = Object.entries(categoryOptions).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
+const requestOpts = Object.entries(requestOptions).map(([k, v]) => `<option data-key="${k}">${esc(v)}</option>`).join('');
 const REQ = '<span class="req">(required)</span>';
 const OPT = '<span class="opt">(optional)</span>';
 const input = (id, label, { type = 'text', auto = '', max = 120, req = false, ph = '', attrs = '' } = {}) =>
@@ -436,6 +437,7 @@ export function inquiryForm() {
     <legend>Who are you with?</legend>
     <label class="choice"><input type="radio" name="path" value="facility" checked> <span><strong>A healthcare facility or clinic</strong><br>Sourcing equipment or asking about it</span></label>
     <label class="choice"><input type="radio" name="path" value="manufacturer"> <span><strong>A manufacturer</strong><br>Discussing distribution or partnership</span></label>
+    <label class="choice"><input type="radio" name="path" value="general"> <span><strong>Someone else</strong><br>General questions and corrections</span></label>
   </fieldset>
 
   <p class="notice"><strong>Please don’t include patient information.</strong> No names, dates of birth, diagnoses or record numbers. Describe the need, not the person.</p>
@@ -461,7 +463,7 @@ export function inquiryForm() {
       ${select('category', 'Category', catOpts)}
     </div>
     <div class="row2">
-      ${select('request', 'How can we help?', opts(['Compare options', 'Get a quote', 'Arrange a demonstration', 'Plan staff training', 'Support for equipment we own', 'Not sure yet']))}
+      ${select('request', 'How can we help?', requestOpts)}
       ${select('timing', 'Timing', opts(['Researching', 'Within 3 months', '3 to 6 months', '6 to 12 months', 'Next budget year']))}
     </div>
     ${input('quantity', 'Quantity', { max: 100, ph: 'e.g. 2 units, or one per floor' })}
@@ -477,7 +479,7 @@ export function inquiryForm() {
   </fieldset>
 
   <div class="field">
-    <label for="f-message"><span data-label-for="facility">What are you trying to solve?</span><span data-label-for="manufacturer" hidden>Tell us about your products and goals</span> ${REQ}</label>
+    <label for="f-message"><span data-label-for="facility">What are you trying to solve?</span><span data-label-for="manufacturer" hidden>Tell us about your products and goals</span><span data-label-for="general" hidden>How can we help?</span> ${REQ}</label>
     <textarea id="f-message" name="message" rows="6" maxlength="3000" required aria-describedby="m-hint e-message"></textarea>
     <p class="hint" id="m-hint">A few sentences is plenty.</p>
     <p class="err" id="e-message" hidden></p>
@@ -490,8 +492,9 @@ export function inquiryForm() {
 
   <div class="hp" aria-hidden="true"><label for="f-fax">Leave this field empty</label><input id="f-fax" name="fax" type="text" tabindex="-1" autocomplete="off"></div>
   <input type="hidden" name="started" value="">
+  <input type="hidden" name="from" value="">
 
-  <p class="hint">We use what you send only to reply to you. See our <a href="/privacy/">privacy notice</a>.</p>
+  <p class="hint">We use what you send only to reply to you. Formspree processes the form for us. See our <a href="/privacy/">privacy notice</a>.</p>
   <div class="actions"><button class="btn btn-primary" type="submit">Send inquiry</button></div>
 </form>`;
 }

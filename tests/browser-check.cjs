@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const { mkdirSync } = require('node:fs');
 const BASE = process.env.BASE || 'http://localhost:8888';
 const origin = 'https://rovkinrobotics.com'; // the official address, on every build
-let pages = []; // read from the sitemap, plus the three pages that are not in it
+let pages = []; // read from the sitemap, plus the four pages that are not in it
 const widths = [375, 768, 1440];
 const out = 'test-output';
 mkdirSync(out, { recursive: true });
@@ -22,7 +22,7 @@ const toolbar = (text) => /\/\/deploy-preview-\d+--/.test(BASE) && /app\.netlify
     for (const u of locs) if (new URL(u).origin !== origin) fail(`Sitemap address is not on the official domain: ${u}`);
     const robots = await p.evaluate(() => fetch('/robots.txt').then((r) => r.text()));
     if (!robots.includes(`Sitemap: ${origin}/sitemap.xml`)) fail('robots.txt points to the wrong sitemap');
-    pages = [...locs.map((u) => new URL(u).pathname), '/contact/sent/', '/contact/not-sent/', '/404.html'];
+    pages = [...locs.map((u) => new URL(u).pathname), '/contact/sent/', '/contact/not-sent/', '/contact/not-confirmed/', '/404.html'];
     for (const f of ['/robots.txt', '/llms.txt']) if ((await p.evaluate((u) => fetch(u).then((r) => r.status), f)) !== 200) fail(`Missing ${f}`);
     await p.close();
   }
@@ -164,50 +164,144 @@ const toolbar = (text) => /\/\/deploy-preview-\d+--/.test(BASE) && /app\.netlify
     console.log('Film: starts muted, loops, pauses, restarts after interruptions, and is replaced by a still picture for reduced motion');
   };
 
-  // 4. Form. The endpoint is mocked so no email is ever sent.
-  const fill = async (f, extra = {}) => { for (const [k, v] of Object.entries({ name: 'Pat Lee', organization: 'Example Clinic', email: 'pat@example.com', location: 'Jupiter, FL', ...extra })) await f.fill(`#f-${k}`, v); };
-  const status = async (f) => (await f.textContent('.form-status')).trim();
+  // 4. Form. Runs the real endpoint code in this process, with a stand-in for Formspree. No inquiry ever leaves this machine.
   const form = async () => {
-    // Delivery not configured
-    const f = await open();
-    await f.route(api, (r) => r.fulfill({ json: { configured: false } }));
-    await f.goto(`${BASE}/contact/?path=facility&category=lower-limb#inquiry`, { waitUntil: 'networkidle' });
-    if ((await f.inputValue('#f-message')) !== '') fail('Message is prefilled without a model');
-    if ((await f.inputValue('#f-category')) !== 'lower-limb') fail('Category not preselected from the link');
-    if (!(await f.isVisible('#f-facility')) || (await f.isVisible('#f-website'))) fail('Facility form shows the wrong fields');
-    if (!(await f.isVisible('[data-config-note]'))) fail('No notice when online sending is unavailable');
-    await f.click('#inquiry-form button[type=submit]');
-    if (!/check 6 fields/.test(await status(f)) || (await f.evaluate(() => document.activeElement.id)) !== 'f-name') fail(`Empty submit: "${await status(f)}"`);
-    await f.locator('#inquiry').screenshot({ path: `${out}/form-errors.png` });
-    await fill(f, { message: 'Patient name: J. Doe, DOB 4/2/1961, needs a knee.' }); await f.check('#f-nophi');
-    await f.click('#inquiry-form button[type=submit]');
-    if (!/patient information/.test(await status(f))) fail('Patient information was not stopped');
-    await f.fill('#f-message', 'We want to compare microprocessor knees for our clinic.');
-    await f.click('#inquiry-form button[type=submit]');
-    const href = await f.getAttribute('.form-status a.btn-primary', 'href');
-    if (!/not been sent/.test(await status(f)) || !/Lower-limb%20prosthetics/.test(href)) fail('Fallback is missing or incomplete');
-    await f.locator('.form-status').screenshot({ path: `${out}/form-fallback.png` });
+    const { default: endpoint } = await import('../netlify/functions/inquiry.mjs');
+    process.env.FORMSPREE_ENDPOINT = 'https://formspree.io/f/test';
+    const got = [], modes = {}; // what "Formspree" received, and how it answers each organization
+    const realFetch = globalThis.fetch, say = [console.log, console.error];
+    console.error = () => {}; console.log = (...a) => (/^\{"event"/.test(a[0]) ? 0 : say[0](...a));
+    const answers = {
+      ok: () => Response.json({ ok: true }), refuse: () => Response.json({ error: 'x' }, { status: 422 }), busy: () => Response.json({ error: 'x' }, { status: 429 }), page: () => new Response('<html>Thanks</html>'),
+      slow: async () => { await new Promise((r) => setTimeout(r, 1200)); return Response.json({ ok: true }); },
+      silent: (o) => new Promise((_, no) => o.signal.addEventListener('abort', () => no(o.signal.reason))),
+    };
+    globalThis.fetch = async (url, o) => {
+      if (!String(url).startsWith('https://formspree.io/')) return realFetch(url, o);
+      const b = JSON.parse(o.body); got.push(b); return answers[modes[b.Organization] || 'ok'](o);
+    };
+    let n = 0;
+    /** A page whose inquiries go through the real endpoint code. `net` can break the connection. */
+    const visit = async (opts, path, net = {}) => {
+      const p = await open(opts), ip = `10.0.0.${++n}`; p.left = []; p.setDefaultTimeout(12000);
+      p.on('request', (r) => { if (!r.url().startsWith(BASE) && !r.url().startsWith('data:')) p.left.push(r.url()); });
+      p.on('pageerror', (e) => fail(`Form script error: ${e.message}`));
+      await p.route(api, async (route) => {
+        const q = route.request();
+        if (q.method() === 'POST' && net.dropBefore) return route.abort();
+        const r = await endpoint(new Request('https://rovkinrobotics.com/api/inquiry', { method: q.method(), headers: { 'content-type': q.headers()['content-type'] || '' }, body: q.postDataBuffer() || undefined }), { ip });
+        if (q.method() === 'POST' && net.dropAfter) { net.dropAfter = false; return route.abort(); }
+        const location = r.headers.get('location');
+        if (location) return route.fulfill({ contentType: 'text/html', body: `<meta http-equiv="refresh" content="0;url=${location}">` });
+        return route.fulfill({ status: r.status, headers: Object.fromEntries(r.headers), body: await r.text() });
+      });
+      await p.goto(BASE + path, { waitUntil: 'load' });
+      return p;
+    };
+    const person = { name: 'Pat Lee', role: 'Director', email: 'pat@example.com', phone: '(561) 555-0100', location: 'Jupiter, FL', message: 'We want to compare options for our clinic.' };
+    const press = async (p, sel, key) => { await p.focus(sel); await p.keyboard.press(key); };
+    const fill = async (p, organization, extra = {}) => {
+      if (await p.isChecked('#f-nophi')) await press(p, '#f-nophi', 'Space');
+      for (const [k, v] of Object.entries({ ...person, organization, ...extra })) await p.fill(`#f-${k}`, v);
+      await press(p, '#f-nophi', 'Space');
+      await p.evaluate(() => { const s = document.getElementById('inquiry-form').elements.started; s.value = String(s.value - 60000); }).catch(() => {});
+    };
+    const box = async (p) => (await p.textContent('.form-status')).trim();
+    const send = (p) => p.click('.actions button[type=submit]');
+    const settled = (p, kind) => p.waitForSelector(`.form-status.is-${kind}`, { timeout: 20000 }).catch(async () => fail(`Expected "${kind}", saw "${await box(p)}"`));
+    const received = (org) => got.filter((b) => b.Organization === org);
+    const sizes = { phone: { viewport: { width: 375, height: 800 }, hasTouch: true, isMobile: true }, tablet: { viewport: { width: 768, height: 1024 }, hasTouch: true }, desktop: {} };
 
-    // Delivery configured: success, then server refusal
-    for (const [label, reply, want] of [['ok', { json: { ok: true } }, 'is-ok'], ['server error', { status: 502, json: { error: 'x' } }, 'is-fallback']]) {
-      const s = await open(); let sent;
-      await s.route(api, (r) => { if (r.request().method() === 'GET') return r.fulfill({ json: { configured: true } }); sent = r.request().postDataJSON(); return r.fulfill(reply); });
-      await s.goto(`${BASE}/contact/?path=manufacturer#inquiry`, { waitUntil: 'networkidle' });
-      if ((await s.isVisible('#f-facility')) || !(await s.isVisible('#f-website'))) fail('Manufacturer form shows the wrong fields');
-      await fill(s, { organization: 'Example Devices', website: 'example.com', message: 'We make powered prosthetic wrists and want US distribution.' });
-      await s.selectOption('#f-arrangement', 'Distribution'); await s.check('#f-nophi');
-      await s.click('#inquiry-form button[type=submit]');
-      await s.waitForSelector(`.form-status.${want}`);
-      if (sent.path !== 'manufacturer' || sent.arrangement !== 'Distribution' || 'facility' in sent) fail(`${label}: wrong data sent ${JSON.stringify(sent)}`);
-      if (label === 'ok') await s.locator('.form-status').screenshot({ path: `${out}/form-success.png` });
-      else if ((await s.inputValue('#f-name')) !== 'Pat Lee') fail('Form was cleared after a failed send');
+    const onDevice = async (device) => {
+      const size = sizes[device];
+      // Empty, patient data, then a full facility inquiry
+      const p = await visit(size, '/contact/?path=facility&category=lower-limb&request=quote#inquiry');
+      if ((await p.inputValue('#f-category')) !== 'lower-limb' || (await p.inputValue('#f-request')) !== 'Get a quote') fail(`${device}: link did not preselect the category and request`);
+      if (!(await p.isVisible('#f-facility')) || (await p.isVisible('#f-website'))) fail(`${device}: facility form shows the wrong fields`);
+      if (await p.isVisible('[data-config-note]')) fail(`${device}: "not available" note shows although sending is set up`);
+      await send(p);
+      if (!/check 6 fields/.test(await box(p)) || (await p.evaluate(() => document.activeElement.id)) !== 'f-name') fail(`${device}: empty submit: "${await box(p)}"`);
+      await p.locator('#inquiry').screenshot({ path: `${out}/form-errors-${device}.png` });
+      const org = `Clinic ${device}`;
+      await fill(p, org, { message: 'Patient name: J. Doe, DOB 4/2/1961, needs a knee.' }); await send(p);
+      if (!/patient information/.test(await box(p))) fail(`${device}: patient information was not stopped`);
+      await p.fill('#f-email', 'pat@'); await p.fill('#f-message', person.message); await send(p);
+      if (!(await p.isVisible('#e-email')) || received(org).length) fail(`${device}: bad email was not stopped`);
+      await p.fill('#f-email', person.email); await p.selectOption('#f-facility', 'Hospital'); await p.selectOption('#f-timing', 'Researching'); await p.fill('#f-quantity', '2 units');
+      // Double click while the answer is slow
+      modes[org] = 'slow';
+      await p.dblclick('.actions button[type=submit]'); await p.evaluate(() => document.getElementById('inquiry-form').requestSubmit());
+      if (!/Sending/.test(await p.textContent('.actions button[type=submit]')) || !(await p.isDisabled('.actions button[type=submit]')) || !(await p.isVisible('.form-status.is-sending'))) fail(`${device}: no loading state, or the button is not locked`);
+      await p.screenshot({ path: `${out}/form-sending-${device}.png` });
+      await settled(p, 'ok'); await p.waitForTimeout(300);
+      const m = received(org);
+      if (m.length !== 1) fail(`${device}: double click sent ${m.length} inquiries`);
+      if (m[0]?.subject !== `Rovkin Robotics | Product inquiry | Lower-limb prosthetics | ${org}` || m[0]?.email !== person.email) fail(`${device}: wrong subject or reply address: ${JSON.stringify(m[0])}`);
+      for (const v of [person.name, person.role, person.phone, person.location, 'Hospital', 'Get a quote', 'Researching', '2 units', person.message]) if (!Object.values(m[0] || {}).includes(v)) fail(`${device}: "${v}" did not arrive`);
+      if ((await p.inputValue('#f-name')) !== '' || (await p.textContent('.actions button[type=submit]')) !== 'Send inquiry') fail(`${device}: form not cleared after success`);
+      await p.locator('.form-status').screenshot({ path: `${out}/form-success-${device}.png` });
+
+      // Refused, then Try again works. Nothing typed is lost.
+      const q = await visit(size, '/contact/?path=manufacturer#inquiry'), maker = `Maker ${device}`;
+      if ((await q.isVisible('#f-facility')) || !(await q.isVisible('#f-website'))) fail(`${device}: manufacturer form shows the wrong fields`);
+      await fill(q, maker, { website: 'example.com' }); await q.selectOption('#f-arrangement', 'Distribution');
+      for (const mode of ['refuse', 'busy']) {
+        modes[maker] = mode; await (mode === 'refuse' ? send(q) : q.click('[data-retry]')); await q.waitForSelector('.form-status.is-sending', { state: 'detached' }); await settled(q, 'problem');
+        const text = await box(q);
+        if (!/was not sent/.test(text) || !/Call 561/.test(text) || !/RV-/.test(text) || (await q.inputValue('#f-name')) !== person.name) fail(`${device}, ${mode}: unclear failure or lost entries: "${text}"`);
+      }
+      await q.locator('.form-status').screenshot({ path: `${out}/form-failed-${device}.png` });
+      modes[maker] = 'ok'; await q.click('[data-retry]'); await settled(q, 'ok');
+      const w = received(maker).at(-1);
+      if (received(maker).length !== 3 || !/^Rovkin Robotics \| Manufacturer inquiry \|/.test(w.subject) || w['Wants to discuss'] !== 'Distribution' || w.Website !== 'example.com') fail(`${device}: wrong manufacturer inquiry ${JSON.stringify(w)}`);
+
+      // No answer from Formspree: it may have arrived, so a retry must not send it again
+      const u = await visit(size, '/contact/?path=general#inquiry'), other = `Other ${device}`; modes[other] = 'silent';
+      if ((await u.isVisible('#f-facility')) || (await u.isVisible('#f-website'))) fail(`${device}: general form shows fields for others`);
+      await fill(u, other); await send(u); await settled(u, 'problem');
+      if (!/couldn’t confirm/.test(await box(u))) fail(`${device}: a timeout is not described honestly: "${await box(u)}"`);
+      await u.locator('.form-status').screenshot({ path: `${out}/form-unconfirmed-${device}.png` });
+      modes[other] = 'ok'; await u.click('[data-retry]'); await u.waitForTimeout(600); await settled(u, 'problem');
+      if (received(other).length !== 1) fail(`${device}: retry after a timeout sent ${received(other).length} copies`);
+
+      // The visitor's own connection drops after the inquiry went through. Retry confirms it without a second copy.
+      const d = await visit(size, '/contact/', { dropAfter: true }), drop = `Dropped ${device}`;
+      await fill(d, drop); await send(d); await settled(d, 'problem'); await d.click('[data-retry]'); await settled(d, 'ok');
+      if (received(drop).length !== 1) fail(`${device}: retry after a lost connection sent ${received(drop).length} copies`);
+
+      // Without JavaScript
+      const plain = await visit({ ...size, javaScriptEnabled: false }, '/contact/'), noJs = `No script ${device}`;
+      if (!(await plain.isVisible('#site-nav a[href="/contact/"]')) || !(await plain.isVisible('#f-facility')) || !(await plain.isVisible('#f-website'))) fail('Navigation or form fields hidden without JavaScript');
+      for (const [mode, to] of [['refuse', '/contact/not-sent/'], ['page', '/contact/not-confirmed/'], ['ok', '/contact/sent/']]) {
+        const name = `${noJs} ${mode}`; modes[name] = mode; await plain.goto(BASE + '/contact/'); await fill(plain, name); await press(plain, '.actions button[type=submit]', 'Enter');
+        await plain.waitForURL(`**${to}`, { timeout: 10000 }).catch(() => fail(`${device}, no JavaScript, ${mode}: ended at ${plain.url()}`));
+        if (received(name).length !== 1) fail(`${device}, no JavaScript, ${mode}: sent ${received(name).length}`);
+      }
+      for (const x of [p, q, u, d, plain]) if (x.left.length) fail(`${device}: the form contacted another site or opened an app: ${x.left}`);
+    };
+    await Promise.all(Object.keys(sizes).map((d) => onDevice(d).catch((e) => fail(`Form on ${d} stopped: ${e.message.split('\n').slice(0, 12).join(' ')} ${(e.stack.match(/browser-check\.cjs:\d+/g) || []).join()}`))));
+
+    // Not set up yet: said up front and after sending
+    const url = process.env.FORMSPREE_ENDPOINT; delete process.env.FORMSPREE_ENDPOINT;
+    const off = await visit({}, '/contact/'); await off.waitForSelector('[data-config-note]:not([hidden])').catch(() => fail('No notice when online sending is unavailable'));
+    await fill(off, 'Not set up'); await send(off); await settled(off, 'problem');
+    if (!/was not sent/.test(await box(off)) || received('Not set up').length) fail('Unavailable sending is not reported');
+    process.env.FORMSPREE_ENDPOINT = url;
+
+    // Every link to the form on the site opens the right version of it
+    const links = new Map();
+    const look = await open(); for (const path of pages) { await look.goto(BASE + path, { waitUntil: 'domcontentloaded' }); for (const h of await look.$$eval('a[href^="/contact/"]', (a) => a.map((x) => x.getAttribute('href')))) if (!links.has(h)) links.set(h, path); }
+    const c = await visit(sizes.phone, '/contact/');
+    for (const [href, from] of links) {
+      if (/sent|confirmed/.test(href)) continue;
+      const q = new URL(href, BASE).searchParams; await c.goto(BASE + href, { waitUntil: 'domcontentloaded', referer: BASE + from });
+      const got = await c.evaluate(() => { const f = document.getElementById('inquiry-form'), e = f.elements; return { path: f.querySelector('[name=path]:checked').value, category: e.category.value, request: e.request.selectedOptions[0].dataset.key || '', message: e.message.value, from: e.from.value }; });
+      if (got.path !== (q.get('path') || 'facility') || got.category !== (q.get('category') || '') || got.request !== (q.get('request') || '') || (q.get('model') && !/ask about the \S+/.test(got.message)) || got.from !== (from.startsWith('/contact/') && from === '/contact/' ? '' : from)) fail(`${href} on ${from} opens the wrong form: ${JSON.stringify(got)}`);
     }
-    const g = await open(); await g.goto(`${BASE}/prosthetics/bionic-hands/`); await g.locator('.model-links a[href^="/contact/"]').first().click();
-    if (!/ask about the \S+/.test(await g.inputValue('#f-message'))) fail('“Ask about it” does not carry the model name to the form');
-    // No JavaScript
-    const n = await open({ javaScriptEnabled: false, viewport: { width: 375, height: 800 } }); await n.goto(BASE + '/contact/');
-    if (!(await n.isVisible('#site-nav a[href="/contact/"]')) || !(await n.isVisible('#f-facility')) || !(await n.isVisible('#f-website'))) fail('Navigation or form fields hidden without JavaScript');
-    console.log('Form: preselect, validation, patient-data stop, fallback, success, failed send and no-JavaScript checked');
+    const hub = await visit(sizes.phone, '/prosthetics/'); await hub.click('main a[href^="/contact/"]');
+    if ((await hub.inputValue('#f-category')) !== 'prosthetics' || (await hub.inputValue('[name=from]')) !== '/prosthetics/') fail('Prosthetics page preselects the wrong category');
+    globalThis.fetch = realFetch; [console.log, console.error] = say; delete process.env.FORMSPREE_ENDPOINT;
+    console.log(`Form on phone, tablet and desktop: checks, patient-data stop, double click, success, refusal, limit, timeout, lost connection, retry and no JavaScript. ${links.size} contact links open the right form.`);
   };
 
   // ONLY=mega,form runs just those parts

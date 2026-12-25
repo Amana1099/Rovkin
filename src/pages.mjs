@@ -18,6 +18,8 @@ const modelCount = Object.values(models).reduce((n, g) => n + g.items.length, 0)
 
 const consult = (category) => inquiryUrl(category ? { path: 'facility', category } : { path: 'facility' });
 const partner = inquiryUrl({ path: 'manufacturer' });
+const ask = (request) => inquiryUrl(request ? { path: 'facility', request } : { path: 'facility' });
+const general = inquiryUrl({ path: 'general' });
 
 // ---------------------------------------------------------------- SHARED BLOCKS
 /** Image tile for any page object that has path, nav, short and img. */
@@ -285,7 +287,7 @@ ${pageHero({
   img: 'hand',
   alt: upper.alt,
   crumbs,
-  actions: `${btn(consult('upper-limb'), 'Start a clinic inquiry')}${btn(tel, `Call ${site.phoneDisplay}`, 'secondary')}`,
+  actions: `${btn(consult('prosthetics'), 'Start a clinic inquiry')}${btn(tel, `Call ${site.phoneDisplay}`, 'secondary')}`,
 })}
 
 ${[upper, lower]
@@ -332,7 +334,7 @@ ${[upper, lower]
   </div>
 </section>
 
-${contactBand({ title: 'Ask about a device', text: 'Send the models you’re weighing up, or just the clinical need in general terms. No patient details, please.', href: consult('upper-limb'), label: 'Start a clinic inquiry' })}`,
+${contactBand({ title: 'Ask about a device', text: 'Send the models you’re weighing up, or just the clinical need in general terms. No patient details, please.', href: consult('prosthetics'), label: 'Start a clinic inquiry' })}`,
   });
 };
 
@@ -478,7 +480,7 @@ ${pageHero({
     <div>
       <p>Send the make, model, serial number, warranty status and what’s going wrong. We’ll tell you whether we can help or whether it has to go straight to the manufacturer or its authorized service provider.</p>
       <p><strong>If equipment may be unsafe, stop using it.</strong> Follow your facility’s incident procedure and contact the manufacturer first. We aren’t an emergency service.</p>
-      ${more(consult(), 'Send a service question')}
+      ${more(ask('support'), 'Send a service question')}
     </div>
   </div>
 </section>
@@ -504,7 +506,7 @@ const servicePage = (x) => {
     description: x.description,
     jsonLd: [breadcrumbJsonLd(crumbs), serviceJsonLd(x), faqJsonLd(x.faq)],
     body: `
-${pageHero({ h1: x.h1, lead: x.lead, crumbs, actions: `${btn(consult(), 'Request a facility consultation')}${btn(tel, `Call ${site.phoneDisplay}`, 'secondary')}` })}
+${pageHero({ h1: x.h1, lead: x.lead, crumbs, actions: `${btn(ask(x.request), 'Request a facility consultation')}${btn(tel, `Call ${site.phoneDisplay}`, 'secondary')}` })}
 <section class="section" aria-labelledby="does">
   <div class="wrap duo">
     <div><h2 id="does">What we do</h2><ul class="plain-list">${x.does.map((d) => `<li>${d}</li>`).join('')}</ul></div>
@@ -516,7 +518,7 @@ ${pageHero({ h1: x.h1, lead: x.lead, crumbs, actions: `${btn(consult(), 'Request
 </section>
 ${faq('faq', 'Questions', x.faq, `Next service: ${more(next.path, next.nav)}`)}
 ${docBlock(x.doc)}
-${contactBand()}`,
+${contactBand({ href: ask(x.request) })}`,
   });
 };
 
@@ -670,7 +672,7 @@ ${publishedCredentials()}
       <ul class="plain-list">
         <li>Our forms never ask for patient information, and they reject messages that appear to contain it</li>
         <li>There are no file uploads, so records can’t be sent to us by accident</li>
-        <li>Inquiries are emailed to us and are not stored in a website database</li>
+        <li>Inquiries go through Formspree, our form processor, which stores them in our account and emails them to us. This website keeps no copy</li>
         <li>The site uses no cookies, analytics or advertising trackers</li>
       </ul>
       ${more('/privacy/', 'Read the privacy notice')}
@@ -824,7 +826,7 @@ ${pageHero({
     </dl>
   </div>
 </section>
-${contactBand({ title: 'Is something missing or out of date?', text: 'Makers and clinicians can send a correction. We’ll check it and update the page.', href: partner, label: 'Send a correction' })}`,
+${contactBand({ title: 'Is something missing or out of date?', text: 'Makers and clinicians can send a correction. We’ll check it and update the page.', href: general, label: 'Send a correction' })}`,
   });
 };
 
@@ -914,22 +916,23 @@ const privacy = () =>
 ${pageHero({ h1: 'Privacy notice', lead: 'What this website collects and what happens to it, in plain language.' })}
 <section class="section prose" aria-label="Privacy notice">
   <div class="wrap narrow">
-    <p class="fine">Last updated December 24, 2026</p>
+    <p class="fine">Last updated December 25, 2026</p>
     <h2>Please don’t send patient information</h2>
     <p>This website is for business inquiries. Don’t send patient names, dates of birth, diagnoses, record numbers, images or any other health information through the form, by email or by phone. The form checks for some common patterns and asks you to remove them, but it can’t catch everything. If you send patient information by mistake, tell us and we’ll delete it.</p>
     <h2>What we collect</h2>
-    <p>Only what you type into the inquiry form: your name, role, organization, business email, location, the optional details you add, and your message.</p>
+    <p>Only what you type into the inquiry form: your name, role, organization, business email, location, the optional details you add, and your message. We also note which page on this site led you to the form, so we know which pages are useful.</p>
     <h2>How it’s sent</h2>
-    <p>The form goes to a small program on our web host, Netlify, which checks it and emails it to ${site.email} through our email delivery provider. The website doesn’t save your inquiry in a database.</p>
-    <p>If online sending isn’t available, the site offers to open your own email app or phone instead. Your message then goes through your own provider.</p>
+    <p>The form goes to a small program on our web host, Netlify, which checks it and passes it to <a href="https://formspree.io/legal/privacy-policy/" rel="noopener">Formspree</a>, the company that processes our inquiry form. Formspree stores the inquiry in our account and emails it to ${site.email} and to one other business inbox we use to handle inquiries. Formspree says it transfers information to the United States and other countries where it operates.</p>
+    <p>This website doesn’t keep a copy of your inquiry. To avoid sending the same inquiry twice, it keeps a one-way code made from it, with the time and the result. The code can’t be turned back into your message, and older codes are deleted automatically.</p>
+    <p>If sending fails, the page tells you so. You can try again or call us.</p>
     <h2>How we use it</h2>
     <p>To reply and follow up. If you ask us to source something, we may share your organization’s name and business requirements with a manufacturer to get an answer. We don’t sell your information or add you to marketing lists.</p>
     <h2>Technical data</h2>
-    <p>Like most web hosts, Netlify processes your IP address to deliver pages, prevent abuse and limit repeated form submissions. Our form code doesn’t keep it.</p>
+    <p>Like most web hosts, Netlify processes your IP address to deliver pages, prevent abuse and limit repeated form submissions. Our form code doesn’t store it and doesn’t pass it to Formspree.</p>
     <h2>Cookies and tracking</h2>
     <p>This site doesn’t use cookies, analytics or advertising trackers, and it doesn’t load fonts or scripts from other companies. Links to other websites are covered by their own policies.</p>
     <h2>How long we keep it</h2>
-    <p>Inquiry emails stay in our business email for as long as we need them to respond and keep normal business records. Ask us and we’ll delete yours where we’re able to.</p>
+    <p>Inquiries stay in our Formspree account and business email for as long as we need them to respond and keep normal business records. Ask us and we’ll delete yours where we’re able to.</p>
     <h2>Questions or requests</h2>
     <p>Email <a href="${mailto('Privacy request')}">${site.email}</a> or call <a href="${tel}">${site.phoneDisplay}</a>.</p>
   </div>
@@ -967,6 +970,7 @@ const sent = () =>
     })
   );
 
+const again = `${btn(tel, `Call ${site.phoneDisplay}`)}${btn('/contact/#inquiry', 'Back to the form', 'secondary')}`;
 const notSent = () =>
   noindex(
     layout({
@@ -975,8 +979,22 @@ const notSent = () =>
       description: 'Your inquiry was not sent.',
       body: pageHero({
         h1: 'Your inquiry was not sent',
-        lead: `A required field may be missing, the message may have looked like it contained patient information, or online sending may be unavailable. Please go back and check it, or reach ${site.contactName} directly.`,
-        actions: `${btn(mailto('Inquiry'), `Email ${site.email}`)}${btn(tel, `Call ${site.phoneDisplay}`, 'secondary')}`,
+        lead: `A required field may be missing, the message may have looked like it contained patient information, or sending may have failed. Use your browser’s Back button to return to what you typed, check it and send it again. You can also call ${site.contactName}.`,
+        actions: again,
+      }),
+    })
+  );
+
+const notConfirmed = () =>
+  noindex(
+    layout({
+      path: '/contact/not-confirmed/',
+      title: 'Inquiry not confirmed | Rovkin Robotics',
+      description: 'We couldn’t confirm that your inquiry arrived.',
+      body: pageHero({
+        h1: 'We couldn’t confirm your inquiry',
+        lead: `It may have reached us, but we didn’t get an answer in time. Please call ${site.contactName} to check. Sending the same inquiry again won’t create a second copy.`,
+        actions: again,
       }),
     })
   );
@@ -1010,5 +1028,6 @@ export const pages = [
   page('/privacy/', privacy, '0.3'),
   { out: 'contact/sent/index.html', path: null, render: sent },
   { out: 'contact/not-sent/index.html', path: null, render: notSent },
+  { out: 'contact/not-confirmed/index.html', path: null, render: notConfirmed },
   { out: '404.html', path: null, render: notFound },
 ];

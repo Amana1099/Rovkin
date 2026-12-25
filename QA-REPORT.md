@@ -19,8 +19,9 @@ Results are from `npm test`, `tests/browser-check.cjs` (local build and Netlify 
 | Keyboard: skip link first, visible focus on every stop, mobile menu opens with Enter and closes with Escape | Pass |
 | Form: category and model name carried over from the link, only the relevant fields shown, errors listed, focus moves to the first error | Pass |
 | Form: a message with a patient name and date of birth is refused in the browser and on the server, and never forwarded | Pass |
-| Form: honest fallback when sending isn't available, and entries kept after a failed send | Pass |
-| Form: success only after the server confirms (email provider simulated) | Pass |
+| Form on phone, tablet and desktop: success only after Formspree confirms (simulated), and clear messages for a refusal, a rate limit, no answer and a lost connection, with entries kept and Try again (2026-12-25) | Pass |
+| Form: a double click, a repeat and a retry after a timeout deliver one inquiry (2026-12-25) | Pass |
+| All 89 different links to the form open the right path, category and request (2026-12-25) | Pass |
 | Form and navigation work without JavaScript | Pass |
 | Netlify preview: old addresses return 301 to the right pages, unknown addresses return 404, security headers present, form endpoint validates | Pass |
 | Copy scan: no "FDA approved", partner, dealer, guarantee or superlative claims, and no industrial or warehouse content | Pass |
@@ -29,7 +30,7 @@ BrainCo and BrainRobotics figures were read on the makers' own pages on 2026-12-
 
 ## Not tested here (see LAUNCH-CHECKLIST.md)
 
-- Real email delivery. The form's email service isn't connected yet, so the site offers a pre-filled email and the phone number instead.
+- Real delivery through Formspree. The form's address isn't set yet, so the tests use a stand-in and the live site says that sending isn't available.
 - Links to manufacturers' sites, except BrainCo and BrainRobotics. They were listed, not opened, because this build environment blocks those sites.
 - Search rankings and AI assistant answers. Both depend on indexing after launch.
 - Netlify's own rate limit

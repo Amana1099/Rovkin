@@ -16,21 +16,25 @@ Technical steps only. This repository is public, so business approvals, credenti
 - [ ] Email for `@rovkinrobotics.com`: check that the domain has **MX** records from your email provider and that a test message to sam@ arrives. Never remove MX, SPF or TXT records you didn't add for the website.
 - [ ] Check that `http://`, `https://www.` and `https://` all end at `https://rovkinrobotics.com/`.
 
-## 3. Email delivery for the form
+## 3. Delivery for the form (Formspree)
 
-- [ ] Create a Resend account, add the domain, and add the DNS records it gives you. Wait for **Verified**.
-- [ ] Create an API key with **sending access** only.
-- [ ] In Netlify, set `RESEND_API_KEY`, `INQUIRY_FROM` and `INQUIRY_TO` (scope: Functions), then redeploy.
+- [ ] In Formspree, create the project **Rovkin Robotics** and the form **Rovkin Robotics — Website Inquiries**. Don't reuse another company's form.
+- [ ] Add both recipients and confirm each address from its inbox.
+- [ ] In the form's settings, turn reCAPTCHA off. If you restrict it to a domain, use `rovkinrobotics.com`.
+- [ ] Check that the plan allows more than one recipient and enough inquiries a month, and that usage notices go to an inbox someone reads.
+- [ ] In Netlify, set `FORMSPREE_ENDPOINT` (scope: Functions, production only), then redeploy.
 - [ ] Check that `/api/inquiry` returns `{"configured":true}`.
+- [ ] After the live test passes, remove the unused `INQUIRY_FROM`, `INQUIRY_TO` and `RESEND_API_KEY` from Netlify.
 
 ## 4. Lead tests on the live site
 
 Use an outside email address, not sam@.
 
-- [ ] **Facility:** Lower-limb page → "Ask about this category". The form opens with that category selected. Send it. The page confirms and the email arrives with every field.
+- [ ] **Facility:** Lower-limb page → "Ask about this category". The form opens with that category selected. Send it. The page confirms, Formspree records it once, and both inboxes get it with every field.
 - [ ] **Manufacturer:** Manufacturers page → "Discuss a distribution partnership". Send it and check the email.
 - [ ] **Reply:** pressing Reply addresses the visitor, not the website.
 - [ ] **Patient information:** a message containing "DOB 1/1/1960" is refused.
+- [ ] **Double click:** pressing Send twice delivers one inquiry.
 - [ ] **Empty form:** errors are listed and nothing is sent.
 - [ ] **Spam folder:** the first emails didn't land there.
 - [ ] **Old addresses:** `/robot-sales/`, `/service-repairs/` and `/maintenance/` go to the new pages.

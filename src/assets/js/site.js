@@ -3,7 +3,6 @@
   'use strict';
   document.documentElement.classList.add('js');
 
-  var EMAIL = 'sam@rovkinrobotics.com';
   var PHONE = '+15617048210';
   var PHONE_DISPLAY = '561.704.8210';
 
@@ -129,7 +128,7 @@
   var statusBox = form.querySelector('.form-status');
   var submitBtn = form.querySelector('button[type="submit"]');
   var configNote = document.querySelector('[data-config-note]');
-  var deliveryConfigured = null; // null = unknown, true/false after status check
+  var sending = false;
   form.elements.started.value = String(Date.now());
 
   function each(sel, fn) { Array.prototype.forEach.call(form.querySelectorAll(sel), fn); }
@@ -147,28 +146,30 @@
   try {
     var q = new URLSearchParams(window.location.search);
     var p = q.get('path');
-    if (p === 'facility' || p === 'manufacturer') form.querySelector('input[name="path"][value="' + p + '"]').checked = true;
+    if (p === 'facility' || p === 'manufacturer' || p === 'general') form.querySelector('input[name="path"][value="' + p + '"]').checked = true;
     var c = q.get('category');
     var model = (q.get('model') || '').replace(/[^\p{L}\p{N} .,+&()/’'-]/gu, '').slice(0, 90);
     if (model && !form.elements.message.value) form.elements.message.value = 'We’d like to ask about the ' + model + '.\n';
     if (c && form.elements.category.querySelector('option[value="' + CSS.escape(c) + '"]')) form.elements.category.value = c;
+    var ask = form.elements.request.querySelector('option[data-key="' + CSS.escape(q.get('request') || '') + '"]');
+    if (ask) ask.selected = true;
+    // Which of our own pages led here. Never another site, and never the query string.
+    var ref = new URL(document.referrer);
+    if (ref.origin === location.origin && ref.pathname !== location.pathname) form.elements.from.value = ref.pathname;
   } catch (e) { /* ignore bad params */ }
 
   form.addEventListener('change', function (e) { if (e.target.name === 'path') update(); });
   update();
 
-  // Ask the server whether email delivery is configured, so we never pretend.
+  // Say so up front if the server reports that sending isn't set up.
   fetch('/api/inquiry', { headers: { Accept: 'application/json' } })
-    .then(function (r) { return r.ok ? r.json() : { configured: false }; })
-    .then(function (d) { deliveryConfigured = !!d.configured; })
-    .catch(function () { deliveryConfigured = false; })
-    .then(function () {
-      if (!deliveryConfigured && configNote) {
-        configNote.hidden = false;
-        configNote.textContent = 'Online sending isn’t available right now. When you continue, we’ll open a pre-filled email in your email app, or you can call ' + PHONE_DISPLAY + '.';
-        submitBtn.textContent = 'Continue in my email app';
-      }
-    });
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (d) {
+      if (d.configured !== false || !configNote) return;
+      configNote.textContent = 'Online sending isn’t available right now. Please call ' + PHONE_DISPLAY + '.';
+      configNote.hidden = false;
+    })
+    .catch(function () { /* the form still works, and reports its own errors */ });
 
   // ---- Validation (mirrors netlify/lib/inquiry-core.mjs; the server is the authority)
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -220,32 +221,29 @@
     return data;
   }
 
-  var LABELS = { path: 'Inquiry', name: 'Name', role: 'Role', organization: 'Organization', email: 'Email', phone: 'Phone', location: 'Location', facility: 'Facility type', category: 'Category', request: 'Request', timing: 'Timing', quantity: 'Quantity', website: 'Website', line: 'Product category', arrangement: 'Wants to discuss', message: 'Message' };
-
-  function mailtoFor(data) {
-    var subject = (data.path === 'manufacturer' ? 'Manufacturer partnership: ' : 'Facility inquiry: ') + data.organization;
-    var body = Object.keys(LABELS).filter(function (k) { return data[k]; }).map(function (k) {
-      var v = data[k];
-      if (k === 'path') v = v === 'manufacturer' ? 'Manufacturer partnership' : 'Facility procurement';
-      if (k === 'category' || k === 'line') { var o = form.elements[k].querySelector('option[value="' + CSS.escape(v) + '"]'); v = o ? o.textContent : v; }
-      return LABELS[k] + ': ' + v;
-    }).join('\n');
-    if (body.length > 1800) body = body.slice(0, 1800) + '…';
-    return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  // Nothing typed is lost: the form keeps its entries until the server confirms delivery.
+  function problem(title, text, ref) {
+    showStatus('problem',
+      '<h3>' + title + '</h3><p>' + text + ' Your details are still in the form below.</p>' +
+      (ref ? '<p>If you call, mention reference <strong>' + esc(ref) + '</strong>.</p>' : '') +
+      '<div class="actions"><button class="btn btn-primary" type="button" data-retry>Try again</button>' +
+      '<a class="btn btn-secondary" href="tel:' + PHONE + '">Call ' + PHONE_DISPLAY + '</a></div>');
+  }
+  var NOT_SENT = 'Your inquiry was not sent';
+  var UNSURE = 'We couldn’t confirm your inquiry arrived';
+  function busy(on) {
+    sending = on;
+    submitBtn.disabled = on;
+    submitBtn.textContent = on ? 'Sending…' : 'Send inquiry';
+    form.setAttribute('aria-busy', String(on));
   }
 
-  function fallback(data, reason) {
-    showStatus('fallback',
-      '<h3>Your message has not been sent yet</h3>' +
-      '<p>' + esc(reason) + ' Use one of these to reach Sam. Your details are still in the form below.</p>' +
-      '<div class="actions"><a class="btn btn-primary" href="' + esc(mailtoFor(data)) + '">Open a pre-filled email</a>' +
-      '<a class="btn btn-secondary" href="tel:' + PHONE + '">Call ' + PHONE_DISPLAY + '</a></div>' +
-      '<p class="hint">Or email <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.</p>');
-  }
   function listErrors(errs) { return Object.keys(errs).map(function (k) { return esc(errs[k]); }).join(' '); }
 
+  statusBox.addEventListener('click', function (e) { if (e.target.hasAttribute('data-retry')) submitBtn.click(); });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (sending) return;
     var errs = validate();
     var keys = Object.keys(errs);
     if (keys.length) {
@@ -253,38 +251,40 @@
       form.elements[keys[0]].focus();
       return;
     }
-    var data = collect();
-    if (deliveryConfigured === false) { fallback(data, 'Online sending isn’t available right now.'); return; }
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending…';
-    fetch('/api/inquiry', {
+    var stop = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (stop) stop.abort(); }, 25000);
+    var options = {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(data),
-    })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { return { status: r.status, body: b }; }); })
+      body: JSON.stringify(collect()),
+    };
+    if (stop) options.signal = stop.signal;
+    busy(true);
+    showStatus('sending', '<p>Sending your inquiry. This usually takes a few seconds.</p>');
+    fetch('/api/inquiry', options)
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { return { status: r.status, body: b || {} }; }); })
       .then(function (res) {
-        if (res.status === 200 && res.body.ok) {
+        var b = res.body;
+        if (res.status === 200 && b.ok === true) {
           form.reset();
           form.elements.started.value = String(Date.now());
           update();
-          showStatus('ok', '<h3>Thanks. Your inquiry was sent.</h3><p>Sam will reply within one business day. If it’s urgent, call <a href="tel:' + PHONE + '">' + PHONE_DISPLAY + '</a>.</p>');
-        } else if (res.status === 422 && res.body.errors) {
-          Object.keys(res.body.errors).forEach(function (k) { setErr(k, res.body.errors[k]); });
-          showStatus('error', '<h3>Please check the highlighted fields</h3><p>' + listErrors(res.body.errors) + '</p>');
+          showStatus('ok', '<h3>Thanks. Your inquiry was sent.</h3><p>Sam will reply within one business day. If it’s urgent, call <a href="tel:' + PHONE + '">' + PHONE_DISPLAY + '</a>.</p>' +
+            (b.reference ? '<p>Your reference is <strong>' + esc(b.reference) + '</strong>.</p>' : ''));
+        } else if (res.status === 422 && b.errors) {
+          Object.keys(b.errors).forEach(function (k) { setErr(k, b.errors[k]); });
+          showStatus('error', '<h3>Please check the highlighted fields</h3><p>' + listErrors(b.errors) + '</p>');
         } else if (res.status === 429) {
-          fallback(data, 'Too many messages were sent from this connection in a short time.');
-        } else if (res.status === 503) {
-          deliveryConfigured = false;
-          fallback(data, 'Online sending isn’t available right now.');
+          problem(NOT_SENT, 'There were too many attempts from this connection. Wait a few minutes, then try again, or call us.');
+        } else if (b.reason === 'unavailable') {
+          problem(NOT_SENT, 'Online sending isn’t available right now. Please call us.');
+        } else if (b.reason === 'failed' || (res.status >= 400 && res.status < 500)) {
+          problem(NOT_SENT, 'Something went wrong while sending it. Try again, or call us.', b.reference);
         } else {
-          fallback(data, 'Something went wrong on our side.');
+          problem(UNSURE, 'It may have reached us. You can try again safely: the same inquiry is never delivered twice. Or call us to check.', b.reference);
         }
       })
-      .catch(function () { fallback(data, 'We couldn’t reach the server.'); })
-      .then(function () {
-        submitBtn.disabled = false;
-        submitBtn.textContent = deliveryConfigured === false ? 'Continue in my email app' : 'Send inquiry';
-      });
+      .catch(function () { problem(UNSURE, 'The connection was lost before we got an answer. You can try again safely: the same inquiry is never delivered twice. Or call us.'); })
+      .then(function () { clearTimeout(timer); busy(false); });
   });
 })();
