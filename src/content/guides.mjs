@@ -197,6 +197,48 @@ export const guides = [
     see: ['/hospital-logistics/', '/medical-humanoids/'],
     doc: 'robot-pilot-plan',
   },
+  {
+    slug: 'sourcing-prosthetics-from-several-makers', feature: true, updated: '2026-12-26', img: 'foot', alt: 'Illustration of a carbon-fiber prosthetic foot with a dark ankle unit and a steel pylon', category: 'prosthetics',
+    nav: 'Sourcing from several makers',
+    title: 'Sourcing Prosthetics From Several Makers | Rovkin Robotics',
+    description: 'How a prosthetic clinic can source bionic hands, robotic arms, knees and feet from several makers: accounts, training, compatibility, warranty and quotes.',
+    h1: 'How a clinic can source prosthetics from several makers',
+    answer: 'Write the requirement first, then ask every maker the same questions. Can our clinic buy it? What training comes first? What does it connect to? What would void the warranty? Get the answers in writing and compare full costs on one sheet. You can do this maker by maker, through a distributor or with a sourcing company.',
+    table: {
+      caption: 'Three ways to buy from more than one maker', cols: ['Question', 'Direct from each maker', 'Through a distributor', 'With a sourcing company'],
+      rows: [
+        ['Who do you deal with?', 'One contact per maker', 'One contact for the brands it carries', 'One contact, who asks each maker for you'],
+        ['Which brands?', 'That maker’s own', 'The brands it has agreements with', 'Any brand can be compared. Each maker still decides who may buy'],
+        ['Who arranges training?', 'You, with the maker', 'You or the distributor, with the maker', 'The sourcing company, with the maker'],
+        ['What to confirm', 'Account terms and lead time', 'Whether the maker honors the warranty on its sales', 'Whether the maker honors the warranty, and who takes the order'],
+        ['Tends to suit', 'Clinics that mostly fit one brand', 'Regular orders of common components', 'Comparing unfamiliar or costly devices across brands'],
+      ],
+    },
+    sections: [
+      ['Step 1: write one page before you call anyone', '<p>Your prosthetist sets the clinical requirement. Turn it into a list a maker can answer:</p><ol><li>Level of limb loss, side and size</li><li>User weight range and, for legs, the <a href="/guides/prosthetic-k-levels/">K-level</a></li><li>Socket, wrist or adapter already in use</li><li>Exposure to water, dust or heavy work</li><li>Budget range and the date you need it</li></ol><p>Leave out the patient’s name, date of birth, diagnosis and record number. We don’t need them to ask for a quote.</p>'],
+      ['Step 2: find out who may buy and fit it', '<p>Some makers want training done first. Össur says its product courses may be required before an order can be processed. Ottobock says only professionals who have completed its training may fit the Genium X4 knee. Ask about the account and the course on your first call, because either one can hold up an order.</p>'],
+      ['Step 3: confirm the parts work together', '<p>One arm can include parts from several makers. Fillauer, for example, says its Utah Arm attaches to the TASKA hand as well as its own, and works with Coapt’s pattern-recognition control. Any <a href="/prosthetics/elbows-and-arms/">robotic prosthetic arm</a> built from more than one brand needs the same check.</p><p>Ask both makers to confirm the exact versions, the connector, the power supply and the combined weight limit in writing. An old brochure isn’t proof.</p>'],
+      ['Step 4: read the warranty before the price', '<p>Where you buy can matter as much as what you buy. Fillauer’s US warranty doesn’t cover products bought from anyone other than Fillauer or its authorized dealers, or products that have been altered. Other makers set their own terms.</p><p>Ask every seller, including us, whether the maker will honor the warranty on that sale. Then ask how long it lasts, what it excludes and whether a loaner is included.</p>'],
+      ['Step 5: check the payer’s timing', '<p>Medicare requires prior authorization before it will pay for six lower-limb codes: L5856, L5857, L5858, L5973, L5980 and L5987. They include microprocessor knees and certain ankles and feet. The request goes in before the device is provided. The list changes, so check the current version. Private payers set their own rules, and your billing team decides which code applies.</p>'],
+      ['Step 6: compare every quote on the same lines', '<ol><li>The device, with its exact version</li><li>Wrist, adapter, battery, charger and glove or cover</li><li>Shipping and lead time as of today</li><li>Training and software</li><li>Trial and return terms</li><li>Warranty, service and loaner terms</li></ol><p>A cheap device with three missing lines isn’t cheap.</p>'],
+      ['Where Rovkin fits', '<p>We turn your need into a requirement list, ask each maker the questions above and put the answers on one itemized quote. See <a href="/services/sourcing-and-quotes/">sourcing and quotes</a>. We don’t make devices, assess patients or fit anything. A model shown on this website is there for reference and doesn’t mean we have an agreement with its maker. If a maker sells only direct, we’ll say so and point you to it.</p>'],
+    ],
+    faq: [
+      ['Can one company supply prosthetics from every maker?', 'Not always. Some makers sell only to clinics that hold an account, or only through their own channels. A sourcing company can still compare the options and tell you which ones to order direct.'],
+      ['Can Rovkin help a Florida clinic compare bionic hands and robotic arms?', 'Yes. We are based in West Palm Beach, serve South Florida first and take inquiries from clinics across the United States. Start with our <a href="/prosthetics/bionic-hands/">bionic hand</a> and <a href="/prosthetics/elbows-and-arms/">robotic prosthetic arm</a> comparisons.'],
+      ['Should we ask for a trial before buying?', 'Ask every maker, because terms differ. Find out how long the trial lasts, who does the setup, what it costs and what happens if the device comes back damaged.'],
+    ],
+    sources: [
+      ['Össur: prosthetic product courses (US)', 'https://www.ossur.com/en-us/professionals/education-and-support-prosthetics/prosthetic-product-courses'],
+      ['Ottobock: Genium X4', 'https://www.ottobock.com/en-gb/product/3B5-4-61135'],
+      ['Fillauer: Utah Arm 3 package', 'https://fillauer.com/product/utah-arm-3-package/'],
+      ['Fillauer: US limited warranty', 'https://fillauer.com/warranty/'],
+      ['CMS: required prior authorization list', 'https://www.cms.gov/Research-Statistics-Data-and-Systems/Monitoring-Programs/Medicare-FFS-Compliance-Programs/DMEPOS/Downloads/DMEPOS_PA_Required-Prior-Authorization-List.pdf'],
+      ['CMS: how prior authorization works for prosthetics', 'https://www.cms.gov/data-research/monitoring-programs/medicare-fee-service-compliance-programs/prior-authorization-and-pre-claim-review-initiatives/prior-authorization-process-certain-durable-medical-equipment-prosthetics-orthotics-and-supplies'],
+    ],
+    see: ['/services/sourcing-and-quotes/', '/prosthetics/elbows-and-arms/', '/prosthetics/bionic-hands/'],
+    doc: 'clinic-sourcing-worksheet',
+  },
 ];
 
 export const guideBySlug = Object.fromEntries(guides.map((g) => [g.slug, g]));

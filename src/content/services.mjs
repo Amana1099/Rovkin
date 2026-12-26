@@ -5,7 +5,7 @@ export const services = [
   {
     path: '/services/sourcing-and-quotes/', request: 'quote', nav: 'Sourcing and quotes', img: 'knee',
     short: 'Compare models and get one itemized quote.',
-    title: 'Medical Equipment Sourcing & Quotes | Rovkin Robotics',
+    title: 'Prosthetics & Medical Equipment Sourcing | Rovkin Robotics',
     description: 'How Rovkin Robotics sources prosthetics and medical robotics: we compare models, confirm account rules and lead times, and give you one itemized quote.',
     h1: 'Sourcing and quotes',
     lead: 'Tell us what the product has to do. We compare the options, check who may buy each one and put the full cost on one page.',
@@ -17,7 +17,7 @@ export const services = [
       ['Do you charge for sourcing?', 'Ask us at the start. If there is a charge, it appears as its own line on the quote.'],
       ['Can you quote a brand that isn’t on this website?', 'Often, yes. Send the make and model and we’ll check whether we can get it for your facility.'],
     ],
-    doc: 'clinic-sourcing-worksheet',
+    guide: 'sourcing-prosthetics-from-several-makers', doc: 'clinic-sourcing-worksheet',
   },
   {
     path: '/services/demonstrations-training/', request: 'demo', nav: 'Demonstrations and training', img: 'glove',

@@ -38,7 +38,7 @@ There are 41 public pages. Main sections:
 | Rehabilitation | `/rehabilitation-robotics/`, `gait-and-exoskeletons/`, `hand-and-arm-therapy/`, `/assistive-robotic-arms/` |
 | Humanoids | `/medical-humanoids/` |
 | Services | `/services/`, `sourcing-and-quotes/`, `demonstrations-training/`, `delivery-installation/`, `maintenance-warranty/` |
-| Resources | `/guides/` and six guides, `/faq/`, `/downloads/`, `/technology-guide/`, `/compliance/`, `/about/` |
+| Resources | `/guides/` and seven guides, `/faq/`, `/downloads/`, `/technology-guide/`, `/compliance/`, `/about/` |
 | Other | `/`, `/medical-robotics/`, `/manufacturers/`, `/contact/`, `/privacy/` |
 
 The old addresses `/robot-sales/`, `/service-repairs/` and `/maintenance/` redirect (301) to the closest new page.
