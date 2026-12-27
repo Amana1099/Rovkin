@@ -93,6 +93,13 @@ test('every guide opens with a short answer and cites https sources; every docum
   }
   for (const d of documents) await access(new URL(`../src${docPath(d.slug)}`, import.meta.url));
 });
+test('the arms page uses the words clinics search for, and both pages lead to the sourcing guide', () => {
+  const at = (path) => pages.find((p) => p.path === path).render();
+  const arms = at('/prosthetics/elbows-and-arms/'), sourcing = at('/services/sourcing-and-quotes/'), term = /robotic prosthetic arm/i;
+  for (const re of [/<title>(.*?)<\/title>/, /<h1[^>]*>([\s\S]*?)<\/h1>/, /<h1[\s\S]*?<\/h1>\s*<p[^>]*>([\s\S]*?)<\/p>/]) assert.match(arms.match(re)?.[1] || '', term, String(re));
+  assert.match(sourcing.match(/<title>(.*?)<\/title>/)[1], /prosthetics/i);
+  for (const h of [arms, sourcing]) assert.ok(h.includes('href="/guides/sourcing-prosthetics-from-several-makers/"'));
+});
 test('every kind of record links to an official https lookup', () => {
   for (const r of recordTypes) {
     assert.ok(r.check.length, r.kind);

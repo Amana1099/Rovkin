@@ -224,11 +224,11 @@ ${contactBand({ href: consult(c.key) })}`,
 }
 
 /** A category with a single product type gets one wide row instead of a lone tile. */
-function typeRow(t, title) {
+function typeRow(t, title, label = `Compare ${t.nav.toLowerCase()}`) {
   return `<section class="section" aria-labelledby="types-h">
   <div class="wrap type-row">
     ${pic(t.img, t.alt, { sizes: '(max-width: 900px) 100vw, 50vw' })}
-    <div><h2 id="types-h">${title}</h2><p class="answer-lead">${t.lead}</p>${btn(t.path, `Compare ${t.nav.toLowerCase()}`, 'secondary')}</div>
+    <div><h2 id="types-h">${title}</h2><p class="answer-lead">${t.lead}</p>${btn(t.path, label, 'secondary')}</div>
   </div>
 </section>`;
 }
@@ -254,7 +254,7 @@ ${modelSections({ key: t.models, category: t.category, name: t.nav })}
 <section class="section tint" aria-labelledby="checks">
   <div class="wrap">
     <h2 id="checks">What to check before ordering</h2>
-    ${checks(t.checks)}
+    ${checks(t.checks)}${t.next ? `\n    <p class="next">Next: ${more(guidePath(t.next), guideBySlug[t.next].h1)}</p>` : ''}
   </div>
 </section>
 ${faq('faq', 'Questions', t.faq)}
@@ -514,7 +514,7 @@ ${pageHero({ h1: x.h1, lead: x.lead, crumbs, actions: `${btn(ask(x.request), 'Re
   </div>
 </section>
 <section class="section tint" aria-labelledby="depends">
-  <div class="wrap split"><h2 id="depends">What it depends on</h2><p class="answer-lead">${x.depends}</p></div>
+  <div class="wrap split"><h2 id="depends">What it depends on</h2>${x.guide ? `<div><p class="answer-lead">${x.depends}</p><p class="next">Guide: ${more(guidePath(x.guide), guideBySlug[x.guide].h1)}</p></div>` : `<p class="answer-lead">${x.depends}</p>`}</div>
 </section>
 ${faq('faq', 'Questions', x.faq, `Next service: ${more(next.path, next.nav)}`)}
 ${docBlock(x.doc)}
@@ -534,9 +534,10 @@ const guidesHub = () => {
     jsonLd: [breadcrumbJsonLd(crumbs)],
     body: `
 ${pageHero({ h1: 'Buying guides', lead: 'Each guide answers one question in the first paragraph, then shows the detail and the official sources behind it.', crumbs })}
+${guides.filter((g) => g.feature).map((g) => typeRow({ path: guidePath(g.slug), img: g.img, alt: g.alt, lead: g.description, nav: g.nav }, g.h1, 'Read the guide')).join('')}
 <section class="section" aria-labelledby="all">
   <div class="wrap"><h2 id="all">Pick a question</h2><div class="tiles">
-      ${guides.map(guideTile).join('\n      ')}
+      ${guides.filter((g) => !g.feature).map(guideTile).join('\n      ')}
   </div></div>
 </section>
 <section class="section tint" aria-labelledby="also"><div class="wrap split"><h2 id="also">Also useful</h2>
