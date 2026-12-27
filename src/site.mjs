@@ -7,7 +7,7 @@ export const site = {
   name: 'Rovkin Robotics',
   legalName: 'Rovkin Robotics LLC',
   origin: 'https://rovkinrobotics.com',
-  updated: '2026-12-24', // date the content was last reviewed: shown in the sitemap and structured data
+  updated: '2026-12-24', // date the content was last reviewed. Each page's own date is in content/page-dates.json (npm run dates)
   contactName: 'Sam',
   phoneDisplay: '561.704.8210',
   phoneE164: '+15617048210',

@@ -1,3 +1,4 @@
+import pageDates from './content/page-dates.json' with { type: 'json' };
 import { site, tel, mailto } from './site.mjs';
 import { categoryOptions, requestOptions } from './content/categories.mjs';
 import { recordTypes, lookups, credentials } from './content/credentials.mjs';
@@ -167,7 +168,7 @@ function header(path, section) {
 export function layout({ path, title, description, body, jsonLd = [], section = path, img = '', updated = site.updated, type = 'website' }) {
   const canonical = `${site.origin}${path}`;
   const image = imageUrl(img);
-  const ld = [orgJsonLd(), siteJsonLd(), pageJsonLd({ path, title, description, updated, image }), ...jsonLd]
+  const ld = [orgJsonLd(), siteJsonLd(), pageJsonLd({ path, title, description, updated: pageDates[path]?.date || updated, image }), ...jsonLd]
     .map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`)
     .join('\n');
   return `<!doctype html>
@@ -192,6 +193,7 @@ export function layout({ path, title, description, body, jsonLd = [], section = 
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="preload" href="/assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/assets/js/start.js"></script>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script src="/assets/js/site.js" defer></script>
 ${ld}
