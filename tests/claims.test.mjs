@@ -10,6 +10,7 @@ import { guides } from '../src/content/guides.mjs';
 import { site } from '../src/site.mjs';
 import { llmsTxt } from '../src/llms.mjs';
 import { pages } from '../src/pages.mjs';
+import { datesFile, fingerprint, updateDates } from '../scripts/page-dates.mjs';
 
 const today = '2026-12-24';
 const good = {
@@ -150,4 +151,28 @@ test('pages follow the security policy: no inline styles, scripts or event handl
     assert.ok(!/<style|<[^>]+\sstyle=|<[^>]+\son[a-z]+=/i.test(h), p.out);
     for (const m of h.matchAll(/<script\b([^>]*)>/g)) assert.ok(/ src="\/assets\//.test(m[1]) || /application\/ld\+json/.test(m[1]), `${p.out}: ${m[0]}`);
   }
+});
+test('every page has its own date, and it is current: if this fails, run npm run dates', async () => {
+  const dates = JSON.parse(await readFile(datesFile, 'utf8')), now = new Date().toISOString().slice(0, 10);
+  const listed = pages.filter((p) => p.path);
+  assert.deepEqual(Object.keys(dates).sort(), listed.map((p) => p.path).sort());
+  for (const p of listed) {
+    const h = p.render(), d = dates[p.path];
+    assert.equal(d.print, fingerprint(h), `${p.path} changed after its date was recorded`);
+    assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(d.date) && d.date <= now, p.path);
+    assert.ok(h.includes(`"dateModified":"${d.date}"`), `${p.path}: structured data shows another date`);
+  }
+});
+test('a page date moves only when that page changes', () => {
+  const page = (path, body, menu = 'a') => ({ path, render: () => `<title>T</title><meta name="description" content="D"><nav>${menu}</nav><main id="main">${body}</main>` });
+  const first = updateDates([page('/a/', '<p>One</p>'), page('/b/', '<p>Two</p>')], {}, '2026-01-01');
+  const next = updateDates([page('/a/', '<p>One, edited</p>', 'b'), page('/b/', '<p class="x">Two</p>', 'b'), page('/c/', '<p>New</p>', 'b')], first, '2026-02-02');
+  assert.deepEqual(Object.entries(next).map(([k, v]) => [k, v.date]), [['/a/', '2026-02-02'], ['/b/', '2026-01-01'], ['/c/', '2026-02-02']]);
+});
+test('the menu is set up before the page is drawn, so it does not jump', async () => {
+  for (const p of pages) {
+    const h = p.render(), at = h.indexOf('<script src="/assets/js/start.js"></script>');
+    assert.ok(at > 0 && at < h.indexOf('<link rel="stylesheet"') && at < h.indexOf('<body'), p.out);
+  }
+  assert.ok((await readFile(new URL('../src/assets/js/start.js', import.meta.url), 'utf8')).length < 1000, 'keep start.js tiny: it holds up the first paint');
 });

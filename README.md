@@ -22,6 +22,7 @@ src/content/guide.mjs           Device labels, and the list of signed partners
 src/assets/                     CSS, JS, logos, illustrations, maker photos, the home page film and PDFs
 scripts/build.mjs               Builds dist/ (pages, favicon, sitemap.xml, robots.txt, llms.txt, fonts)
 scripts/documents.mjs           Makes the PDFs (npm run documents, needs Playwright)
+scripts/page-dates.mjs          Records when each page last changed (npm run dates)
 scripts/serve.mjs               Local preview server that also runs the form function
 netlify/functions/inquiry.mjs   POST /api/inquiry: validation, rate limit, spam checks, email
 netlify/lib/inquiry-core.mjs    Validation, patient-data guard and email formatting (unit tested)
@@ -29,7 +30,7 @@ netlify.toml                    Build settings, security headers, redirects
 tests/                          Unit tests (npm test) and browser QA script
 ```
 
-There are 41 public pages. Main sections:
+Main sections:
 
 | Section | Pages |
 |---|---|
@@ -104,7 +105,7 @@ No analytics service, cookies or personal data are used. Every inquiry in Formsp
 
 ## Changing content
 
-Edit `src/pages.mjs` or `src/content/` (copy) or `src/site.mjs` (contact details), run `npm test`, then open a pull request.
+Edit `src/pages.mjs` or `src/content/` (copy) or `src/site.mjs` (contact details), run `npm run dates` and `npm test`, then open a pull request. The first command gives changed pages today's date in the sitemap.
 
 **Add a model:** copy an entry in `src/content/models.mjs`, then run `npm test`. The page, the comparison table, the maker directory and the structured data update together.
 

@@ -12,6 +12,7 @@ import { partners, checkPartners } from '../src/content/guide.mjs';
 import { models, checkModels } from '../src/content/models.mjs';
 import { documents, docPath } from '../src/content/documents.mjs';
 import { llmsTxt } from '../src/llms.mjs';
+import { datesFile, fingerprint } from './page-dates.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const preview = process.argv.includes('--preview');
@@ -74,7 +75,7 @@ function relativize(html, outFile) {
 
 // /assets is cached for a week, so CSS and JS carry a content hash: returning visitors get the new files at once.
 const versioned = {};
-for (const f of ['css/site.css', 'js/site.js']) {
+for (const f of ['css/site.css', 'js/start.js', 'js/site.js']) {
   const hash = createHash('sha256').update(await readFile(join(root, 'src/assets', f))).digest('hex').slice(0, 10);
   versioned[`"/assets/${f}"`] = `"/assets/${f}?v=${hash}"`;
 }
@@ -96,11 +97,19 @@ if (preview) {
 
 // ---- sitemap.xml + robots.txt
 const urls = pages.filter((p) => p.path);
+const pageDates = JSON.parse(await readFile(datesFile, 'utf8'));
+// A page that changed without `npm run dates` gets no date: search engines handle a missing date better than a wrong one.
+const lastmod = (p) => {
+  const d = pageDates[p.path];
+  if (d?.print === fingerprint(p.render())) return `<lastmod>${d.date}</lastmod>`;
+  console.warn(`⚠ ${p.path} changed and has no recorded date. Run \`npm run dates\`.`);
+  return '';
+};
 await writeFile(
   join(out, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((p) => `  <url><loc>${site.origin}${p.path}</loc><lastmod>${site.updated}</lastmod><priority>${p.priority}</priority></url>`).join('\n')}
+${urls.map((p) => `  <url><loc>${site.origin}${p.path}</loc>${lastmod(p)}<priority>${p.priority}</priority></url>`).join('\n')}
 </urlset>
 `
 );
