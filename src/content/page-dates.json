@@ -1,7 +1,7 @@
 {
  "/": {
   "date": "2026-12-28",
-  "print": "b0d03b1c9ac0"
+  "print": "916464b665c7"
  },
  "/prosthetics/": {
   "date": "2026-12-28",
@@ -57,7 +57,7 @@
  },
  "/transport/": {
   "date": "2026-12-28",
-  "print": "08cb792a0b20"
+  "print": "50a1c5785722"
  },
  "/medical-robotics/": {
   "date": "2026-12-24",
@@ -125,7 +125,7 @@
  },
  "/guides/patient-transfer-equipment-evaluation/": {
   "date": "2026-12-28",
-  "print": "75e11ebe83b4"
+  "print": "4aca6ea473c3"
  },
  "/guides/hospital-robot-pilot-plan/": {
   "date": "2026-12-24",
