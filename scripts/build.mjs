@@ -10,6 +10,7 @@ import { site } from '../src/site.mjs';
 import { credentials, checkCredentials } from '../src/content/credentials.mjs';
 import { partners, checkPartners } from '../src/content/guide.mjs';
 import { models, checkModels } from '../src/content/models.mjs';
+import { manufacturers, showcase, checkManufacturers } from '../src/content/manufacturers.mjs';
 import { documents, docPath } from '../src/content/documents.mjs';
 import { llmsTxt } from '../src/llms.mjs';
 import { datesFile, fingerprint } from './page-dates.mjs';
@@ -20,7 +21,7 @@ const out = join(root, preview ? 'dist-preview' : 'dist');
 const today = new Date().toISOString().slice(0, 10);
 
 // ---- Claims gate: never build a public page with an unverified, incomplete or expired claim.
-const problems = [...checkCredentials(credentials, today), ...checkPartners(partners), ...checkModels(models)];
+const problems = [...checkCredentials(credentials, today), ...checkPartners(partners), ...checkModels(models), ...checkManufacturers(manufacturers, showcase)];
 for (const d of documents) await access(join(root, 'src', docPath(d.slug))).catch(() => problems.push(`documents: ${d.slug} has no PDF. Run npm run documents`));
 if (problems.length) {
   console.error(`Build stopped by the claims gate:\n- ${problems.join('\n- ')}`);

@@ -12,6 +12,9 @@ src/nav.mjs                     Mega menu: groups, links and pictures
 src/content/categories.mjs      Prosthetics and robotics categories
 src/content/types.mjs           Product type pages (bionic hands, knees, gait trainers…)
 src/content/models.mjs          The models on those pages, with the makers' published figures
+src/content/manufacturers.mjs   The 23 prosthetic makers, and the band that shows them on the home page
+src/content/moments.mjs         The home page scenes: pictures, captions and links
+src/media.mjs                   Decides which maker photos and logos may be shown
 src/content/services.mjs        Service pages
 src/content/guides.mjs          Buying guides, with sources
 src/content/faqs.mjs            Site-wide questions and answers
@@ -19,7 +22,7 @@ src/content/documents.mjs       Text of the printable PDFs
 src/llms.mjs                    llms.txt, a plain-text map of the site for AI assistants
 src/content/credentials.mjs     Published credentials, official lookup links and the claims gate
 src/content/guide.mjs           Device labels, and the list of signed partners
-src/assets/                     CSS, JS, logos, illustrations, maker photos, the home page film and PDFs
+src/assets/                     CSS, JS, logos, illustrations, the home page scenes, maker photos and PDFs
 scripts/build.mjs               Builds dist/ (pages, favicon, sitemap.xml, robots.txt, llms.txt, fonts)
 scripts/documents.mjs           Makes the PDFs (npm run documents, needs Playwright)
 scripts/page-dates.mjs          Records when each page last changed (npm run dates)
@@ -50,8 +53,9 @@ The old addresses `/robot-sales/`, `/service-repairs/` and `/maintenance/` redir
 
 - **Credentials** appear only when listed in `src/content/credentials.mjs` with an exact name, holder, issuer, scope, official record link, the date it was checked and its expiry. Expired entries stop the build. Logos also need `logoPermissionOnFile: true`.
 - **Partner** labels need an entry in `partners` (`src/content/guide.mjs`) with `agreementOnFile: true` and a date.
-- **Product photos** need `permissionOnFile: true`, a credit line and alt text on the model in `src/content/models.mjs`. Permission to use a photo isn't a partnership.
-- **Models** need the maker, a link to the maker's page and one value per column. A figure the maker doesn't publish, or publishes inconsistently, is `null` and shows as "Ask the maker".
+- **Product photos** appear only with `permissionOnFile: true`, a credit line and alt text on the model in `src/content/models.mjs`. With `false`, the maker's name stands in for the photo. Permission to use a photo isn't a partnership. Maker logos follow the same rule with `logoPermissionOnFile` in `src/content/manufacturers.mjs`.
+- **Models** need the maker, a link to the maker's page and one value per column. A figure the maker doesn't publish, or publishes inconsistently, is `null` and shows as "—", with a note that it isn't published.
+- **Prosthetic makers** are listed in `src/content/manufacturers.mjs`. The build stops if that list and the models don't match.
 - A clinician's, facility's or manufacturer's credential belongs to them. Never list it as Rovkin's.
 
 **This repository is public.** Keep certificates, permission letters, agreements and open questions in a private file, not here.
@@ -68,7 +72,7 @@ npm start          # builds and serves http://localhost:8888 (form endpoint incl
 
 To send real inquiries from a local copy, copy `.env.example` to `.env` and fill it in. The tests never need it: they use a stand-in for Formspree. For a production-faithful run with Netlify's headers and rate limits, use `npx netlify dev`.
 
-Browser QA (needs Playwright and `npm start` running): `node tests/browser-check.cjs`. It reads the page list from the sitemap and checks every page at 375, 768 and 1440 px for sideways scrolling and broken images, plus internal links and anchors, metadata, keyboard use, the menus on mouse, keyboard and touch, the home page animation, every form state and the no-JavaScript version. It never sends a real inquiry. Screenshots go to `test-output/`.
+Browser QA (needs Playwright and `npm start` running): `node tests/browser-check.cjs`. It reads the page list from the sitemap and checks every page at 375, 768 and 1440 px for sideways scrolling and broken images, plus internal links and anchors, metadata, keyboard use, the menus on mouse, keyboard and touch, the sticky header and phone bar, the moving band of makers, picture cropping, every form state and the no-JavaScript version. It never sends a real inquiry. Screenshots go to `test-output/`.
 
 ## Deploy on Netlify
 
@@ -119,7 +123,13 @@ photo: { src: '/assets/img/models/example.jpg', alt: 'What the photo shows', cre
 
 Illustrations in `src/assets/img/` are original 3D renders made for this site and don't show any manufacturer's product, with two exceptions: `revo3-*` and everything in `src/assets/img/models/` are BrainCo's own pictures.
 
-The home page film (`src/assets/video/revo3-*.mp4`) is cut from BrainCo's official Revo 3 films. The teacup, apple and strawberry scenes in it are computer-generated from BrainCo's footage, and the caption under the film says so. Keep that caption, and keep the note that Revo 3 is a hand for robots and not a prosthesis. The site owner states that BrainCo has given permission to use its pictures and films. Use other manufacturers' photos or logos only with written permission.
+The pictures in `src/assets/img/homepage/` are illustrative scenes supplied by the site owner. They don't show Rovkin patients or a named maker's product, and the page says so. Keep that note.
+
+**See a maker's photo before permission arrives:** `PRIVATE_PREVIEW=1 npm run build` shows photos and logos that are still waiting for permission, and the placeholder text for Sam. It works on your own computer only: the build stops if the setting is ever used on Netlify.
+
+**The band of makers on the home page** is set in `showcase` in `src/content/manufacturers.mjs`. Changing `mode` to `privateLabel` shows a private label line in its place.
+
+The earlier home page film (`src/assets/video/revo3-*.mp4`) is no longer shown on any page. It was cut from BrainCo's official Revo 3 films, and its teacup, apple and strawberry scenes are computer-generated from that footage. If it returns, say so in a caption, and say that Revo 3 is a hand for robots and not a prosthesis. The site owner states that BrainCo has given permission to use its pictures and films. Use other manufacturers' photos or logos only with written permission.
 
 ## Search engines and AI assistants
 

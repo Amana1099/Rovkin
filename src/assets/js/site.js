@@ -6,24 +6,45 @@
   var PHONE = '+15617048210';
   var PHONE_DISPLAY = '561.704.8210';
 
-  // ---- Mobile menu
+  var root = document.documentElement;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var canWatch = 'IntersectionObserver' in window;
+
+  // ---- Header: slimmer once the page is scrolled
+  var onScroll = function () { root.classList.toggle('scrolled', window.scrollY > 12); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // ---- Full-screen menu on phones and tablets
+  var wide = window.matchMedia('(min-width: 1240px)');
   var btn = document.querySelector('.menu-btn');
   var nav = document.getElementById('site-nav');
+  var setMenu = function () { return null; };
   if (btn && nav) {
-    var setMenu = function (open) {
-      btn.setAttribute('aria-expanded', String(open));
-      btn.textContent = open ? 'Close' : 'Menu';
+    var closeBtn = nav.querySelector('.menu-close');
+    // Everything behind the drawer: not clickable, not reachable with Tab, silent for screen readers.
+    var behind = Array.prototype.filter.call(document.body.children, function (el) { return !el.contains(nav) && el.tagName !== 'SCRIPT'; })
+      .concat(Array.prototype.filter.call(nav.parentNode.children, function (el) { return el !== nav; }));
+    setMenu = function (open, keepFocus) {
+      if (open === nav.classList.contains('open')) return;
       nav.classList.toggle('open', open);
+      root.classList.toggle('menu-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      behind.forEach(function (el) { el.inert = open; });
+      if (open) closeBtn.focus({ preventScroll: true }); else if (!keepFocus) btn.focus({ preventScroll: true });
     };
     btn.hidden = false;
-    btn.addEventListener('click', function () { setMenu(btn.getAttribute('aria-expanded') !== 'true'); });
+    btn.addEventListener('click', function () { setMenu(true); });
+    closeBtn.addEventListener('click', function () { setMenu(false); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !e.defaultPrevented && btn.getAttribute('aria-expanded') === 'true') { setMenu(false); btn.focus(); }
+      if (e.key === 'Escape' && !e.defaultPrevented && nav.classList.contains('open')) setMenu(false);
     });
+    // A link to a section of the same page should not leave the menu open over it.
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false, true); });
+    wide.addEventListener('change', function () { setMenu(false, true); });
   }
 
-  // ---- Mega menu: a panel under each main link. Opens by arrow button everywhere, and by mouse hover on wide screens.
-  var wide = window.matchMedia('(min-width: 1261px)');
+  // ---- Panels under the main links. Open by arrow button everywhere, and by mouse hover on wide screens.
   var items = Array.prototype.map.call(document.querySelectorAll('.has-mega'), function (li) {
     var toggle = li.querySelector('.mega-btn');
     var timer, openedAt = 0;
@@ -53,69 +74,63 @@
       if (wide.matches && e.relatedTarget && !li.contains(e.relatedTarget)) set(false);
     });
     li.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape' || !li.classList.contains('open')) return;
+      if (e.key !== 'Escape' || !wide.matches || !li.classList.contains('open')) return;
       e.preventDefault();
       set(false);
       toggle.focus();
     });
-    // A link to a section on the same page should not leave the menu open over it.
-    li.querySelector('.mega').addEventListener('click', function (e) {
-      if (e.target.closest('a')) { set(false); if (btn && !wide.matches) setMenu(false); }
-    });
+    li.querySelector('.mega').addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
     return { li: li, set: set };
   });
   document.addEventListener('pointerdown', function (e) {
     if (wide.matches) items.forEach(function (o) { if (!o.li.contains(e.target)) o.set(false); });
   });
 
-  // ---- Home page animation: the hand rises once, then a short movement repeats until paused.
-  // The still picture stays for reduced motion, data saver, or when the browser refuses to autoplay.
-  var stage = document.querySelector('[data-hero]');
-  if (stage) {
-    var toggleBtn = document.querySelector('.hero-toggle');
-    var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var saver = navigator.connection && navigator.connection.saveData;
-    var startHero = function () {
-      var small = window.matchMedia('(max-width: 640px)').matches;
-      var film = document.createElement('video');
-      film.muted = true; film.defaultMuted = true; film.playsInline = true; film.loop = true; film.preload = 'auto';
-      film.setAttribute('playsinline', ''); film.setAttribute('aria-hidden', 'true'); film.tabIndex = -1;
-      film.width = small ? 720 : 1600; film.height = small ? 720 : 900;
-      film.src = '/assets/video/revo3-' + (small ? 'phone' : 'desktop') + '.mp4';
-      var paused = false, seen = true;
-      stage.appendChild(film);
-      // The film only rests when someone pauses it, or when nobody can see it.
-      var keepGoing = function () {
-        if (paused || !seen || document.hidden) return;
-        if (film.ended) film.currentTime = 0;
-        if (film.paused) film.play().catch(function () { return null; });
-      };
-      film.addEventListener('playing', function () {
-        stage.classList.add('playing');
-        toggleBtn.hidden = false;
-      });
-      // Phones and browsers can stop a video on their own, for example after switching apps.
-      film.addEventListener('pause', function () { setTimeout(keepGoing, 250); });
-      film.addEventListener('ended', keepGoing);
-      document.addEventListener('visibilitychange', keepGoing);
-      window.addEventListener('pageshow', keepGoing);
-      // If autoplay is refused, the still picture stays until the first touch or click.
-      window.addEventListener('pointerup', keepGoing);
-      toggleBtn.addEventListener('click', function () {
-        paused = !paused;
-        if (paused) film.pause(); else keepGoing();
-        toggleBtn.textContent = paused ? 'Play video' : 'Pause video';
-      });
-      // Don't spend battery on a film nobody can see.
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (e) {
-          seen = e[e.length - 1].isIntersecting;
-          if (seen) keepGoing(); else film.pause();
-        }).observe(stage);
-      }
-      keepGoing();
+  // ---- Moving band of makers. It stands still, and scrolls by hand, for anyone who asked for less motion.
+  var band = document.querySelector('[data-marquee]');
+  if (band) {
+    var bandBtn = document.querySelector('.marquee-toggle');
+    var label = bandBtn.firstChild;
+    var move = function () {
+      band.classList.toggle('moves', !calm.matches);
+      bandBtn.hidden = calm.matches;
+      if (!calm.matches) band.scrollLeft = 0;
     };
-    if (!calm.matches && !saver) startHero();
+    bandBtn.addEventListener('click', function () {
+      label.nodeValue = band.classList.toggle('paused') ? 'Play' : 'Pause';
+    });
+    calm.addEventListener('change', move);
+    move();
+  }
+
+  // ---- Phone bar: only between the top of the page and its closing section, so two sets of buttons never show at once
+  var bar = document.querySelector('.action-bar');
+  if (bar && canWatch) {
+    var inView = new Set();
+    var ends = document.querySelectorAll('main .hero, main .page-hero, main .band, .site-footer');
+    bar.hidden = false;
+    var watchEnds = new IntersectionObserver(function (list) {
+      list.forEach(function (e) { if (e.isIntersecting) inView.add(e.target); else inView.delete(e.target); });
+      bar.classList.toggle('show', !inView.size);
+    });
+    Array.prototype.forEach.call(ends, function (el) { watchEnds.observe(el); });
+  }
+
+  // ---- Sections below the first screen rise once as they come into view
+  if (canWatch && !calm.matches) {
+    var watchRise = new IntersectionObserver(function (list) {
+      list.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        watchRise.unobserve(e.target);
+        e.target.classList.add('in');
+        setTimeout(function () { e.target.classList.remove('rise', 'in'); }, 700);
+      });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    Array.prototype.forEach.call(document.querySelectorAll('main .section > .wrap'), function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      el.classList.add('rise');
+      watchRise.observe(el);
+    });
   }
 
   var y = document.querySelector('[data-year]');

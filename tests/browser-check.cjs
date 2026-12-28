@@ -102,10 +102,28 @@ const toolbar = (text) => /\/\/deploy-preview-\d+--/.test(BASE) && /app\.netlify
     await m.focus('.menu-btn'); await m.keyboard.press('Enter');
     const after = await m.isVisible(link);
     await m.screenshot({ path: `${out}/menu-open-375.png` });
-    await m.keyboard.press('Escape');
+    const at = () => m.evaluate(() => { const a = document.activeElement; return a.className || a.tagName; });
+    if ((await at()) !== 'menu-close') fail('Opening the drawer does not move the focus to its Close button');
+    for (let i = 0; i < 25; i++) { await m.keyboard.press('Tab'); if (await m.evaluate(() => document.activeElement !== document.body && !document.activeElement.closest('#site-nav'))) fail('Tab leaves the open drawer'); }
+    if (!(await m.evaluate(() => getComputedStyle(document.documentElement).overflowY === 'hidden'))) fail('The page behind the drawer still scrolls');
+    await m.keyboard.press('Escape'); await m.waitForTimeout(400);
     const closed = !(await m.isVisible(link));
     if (before || !after || !closed) fail('Mobile menu keyboard behaviour wrong');
-    console.log('Keyboard: skip link first, 20 tab stops with visible focus, mobile menu opens and closes');
+    if ((await at()) !== 'menu-btn' || (await m.evaluate(() => document.querySelector('main').inert))) fail('Closing the drawer does not give the page and the focus back');
+    // Header: slimmer after scrolling, and section links stop below it
+    for (const [w, h, big, small] of [[1440, 900, 79, 64], [390, 844, 68, 60]]) {
+      const s = await open({ viewport: { width: w, height: h }, reducedMotion: 'reduce' }); await s.goto(BASE + '/prosthetics/bionic-hands/');
+      const bar = () => s.evaluate(() => { const r = document.querySelector('.header-bar').getBoundingClientRect(); return [r.top, Math.round(r.height)].join(); });
+      if ((await bar()) !== `0,${big}`) fail(`Header @${w} starts at ${await bar()}`);
+      await s.evaluate(() => scrollTo(0, 1500)); await s.waitForTimeout(150);
+      if ((await bar()) !== `0,${small}`) fail(`Header @${w} is ${await bar()} after scrolling`);
+      for (const a of ['/contact/?path=facility&category=upper-limb&model=X#inquiry', '/prosthetics/bionic-hands/#hero-arm', '/prosthetics/elbows-and-arms/#control-systems']) {
+        await s.goto(BASE + a); await s.waitForTimeout(250);
+        const top = await s.evaluate(() => document.querySelector(location.hash).getBoundingClientRect().top);
+        if (top < small || top > h / 2) fail(`${a} @${w} stops at ${top}, behind the header or too low`);
+      }
+    }
+    console.log('Keyboard: skip link first, 20 tab stops with visible focus, drawer keeps the focus and gives it back, section links stop below the header');
   };
 
   // 3b. Mega menu: hover, arrow button, Escape, one open at a time, phone accordion
@@ -131,37 +149,50 @@ const toolbar = (text) => /\/\/deploy-preview-\d+--/.test(BASE) && /app\.netlify
     if (await panel(0)) fail('Menu does not close when the mouse leaves');
     const m = await open({ viewport: { width: 375, height: 800 }, hasTouch: true, isMobile: true }); await m.goto(BASE + '/');
     await m.tap('.menu-btn'); await m.tap('.mega-btn >> nth=0');
+    await m.waitForTimeout(350);
     if (!(await m.isVisible('.mega a[href="/prosthetics/bionic-hands/"]'))) fail('Phone menu section does not open');
     await m.tap('.mega a[href="/prosthetics/bionic-hands/"]'); await m.waitForURL('**/prosthetics/bionic-hands/');
     console.log(`Menus: ${count} panels open by mouse, keyboard and touch, and close with Escape`);
   };
 
-  // 3c. Home film: plays muted, loops, can be paused, and gives way to a still picture for reduced motion
+  // 3c. Home page: buttons above the fold, moving band, phone bar, gentle rise, and what happens with less motion or no JavaScript
   const motion = async () => {
+    const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
     const p = await open(); await p.goto(BASE + '/');
-    await p.waitForSelector('.hero-stage.playing', { timeout: 15000 }).catch(() => fail('Home film did not start'));
-    await p.waitForTimeout(600);
-    const st = () => p.evaluate(() => [...document.querySelectorAll('.hero-stage video')].map((v) => ({ paused: v.paused, muted: v.muted, t: v.currentTime, src: v.currentSrc })));
-    const a = await st();
-    if (a.length !== 1 || a[0].paused || !a[0].muted || !/revo3-desktop/.test(a[0].src)) fail(`Home film is not playing as expected: ${JSON.stringify(a)}`);
-    await p.click('.hero-toggle');
-    if (!(await st())[0].paused || !/Play/.test(await p.textContent('.hero-toggle'))) fail('Pause button does not work');
-    await p.click('.hero-toggle');
-    if ((await st())[0].paused) fail('Play button does not work');
-    // A browser or phone may stop the video by itself. It has to start again.
-    await p.evaluate(() => document.querySelector('.hero-stage video').pause()); await p.waitForTimeout(700);
-    if ((await st())[0].paused) fail('Film does not restart after the browser stops it');
-    // Quick scrolling away and back
-    await p.evaluate(async () => { for (let i = 0; i < 6; i++) { scrollTo(0, i % 2 ? 0 : 4000); await new Promise((r) => setTimeout(r, 30)); } scrollTo(0, 0); }); await p.waitForTimeout(700);
-    if ((await st())[0].paused) fail('Film stays stopped after scrolling away and back');
-    // The end of the loop leads straight into its start
-    await p.evaluate(() => { const v = document.querySelector('.hero-stage video'); v.currentTime = v.duration - 0.4; }); await p.waitForTimeout(1500);
-    const end = (await st())[0]; if (end.paused || end.t > 3) fail(`Film does not loop: ${JSON.stringify(end)}`);
-    const m = await open({ viewport: { width: 390, height: 844 } }); await m.goto(BASE + '/'); await m.waitForSelector('.hero-stage.playing', { timeout: 15000 }).catch(() => fail('Home film did not start on a phone'));
-    if (!/revo3-phone/.test(await m.evaluate(() => document.querySelector('.hero-stage video').currentSrc))) fail('Phone gets the desktop film');
+    const band = (q) => q.evaluate(() => ({ moves: document.querySelector('.marquee').classList.contains('moves'), x: document.querySelector('.marquee-track').getBoundingClientRect().x, names: document.querySelectorAll('.marquee-run:not([aria-hidden]) li').length, scrolls: getComputedStyle(document.querySelector('.marquee')).overflowX }));
+    const a = await band(p); await p.waitForTimeout(500); const b = await band(p);
+    if (!a.moves || b.x >= a.x || a.names !== 23) fail(`Maker band: ${JSON.stringify([a, b])}`);
+    await p.click('.marquee-toggle'); await p.mouse.move(10, 10); const c = await band(p); await p.waitForTimeout(400); const d = await band(p);
+    if (c.x !== d.x || !/^Play/.test(await p.textContent('.marquee-toggle'))) fail('Pause does not stop the maker band');
+    // Sections start hidden only below the first screen, and every one of them ends up visible
+    if (!(await p.locator('.rise').count())) fail('No section is waiting to rise');
+    for (let y = 0; y < await p.evaluate(() => document.body.scrollHeight); y += 600) { await p.evaluate((v) => scrollTo({ top: v, behavior: 'instant' }), y); await p.waitForTimeout(60); }
+    await p.waitForTimeout(900);
+    if (await p.locator('.rise').count()) fail('A section stays hidden after scrolling past it');
+    const m = await open(phone); await m.goto(BASE + '/');
+    for (const s of ['.hero .btn-primary', '.hero .btn-secondary']) if ((await m.locator(s).boundingBox()).y + 52 > 844) fail(`${s} is below the fold on a 390x844 phone`);
+    const bar = async (q, y) => { await q.evaluate((v) => scrollTo({ top: v < 0 ? document.body.scrollHeight : v, behavior: 'instant' }), y); await q.waitForTimeout(450); return q.isVisible('.action-bar'); };
+    if ((await bar(m, 0)) || !(await bar(m, 2500)) || (await bar(m, -1))) fail('Phone bar should show between the hero and the closing section only');
+    await m.goto(BASE + '/contact/'); if (await m.locator('.action-bar').count()) fail('Phone bar is on the contact page');
     const q = await open({ reducedMotion: 'reduce' }); await q.goto(BASE + '/');
-    if ((await q.locator('video').count()) || !(await q.isVisible('.hero-still'))) fail('Reduced motion still loads the film');
-    console.log('Film: starts muted, loops, pauses, restarts after interruptions, and is replaced by a still picture for reduced motion');
+    const e = await band(q);
+    if (e.moves || e.scrolls !== 'auto' || (await q.isVisible('.marquee-toggle')) || (await q.locator('.rise').count())) fail(`Reduced motion still moves something: ${JSON.stringify(e)}`);
+    const n = await open({ ...phone, javaScriptEnabled: false }); await n.goto(BASE + '/');
+    if (!(await n.isVisible('#site-nav a[href="/contact/"]')) || (await n.isVisible('.action-bar')) || !(await n.isVisible('#lineup-h'))) fail('Home page is incomplete without JavaScript');
+    // Pictures sit in frames of their own shape, so nothing is cut off
+    for (const [size, name] of [[{}, 'desktop'], [phone, 'phone']]) {
+      const z = await open({ ...size, reducedMotion: 'reduce' });
+      for (const path of ['/', '/prosthetics/bionic-hands/', '/prosthetics/', '/guides/', '/medical-robotics/', '/transport/']) {
+        await z.goto(BASE + path);
+        const cut = await z.evaluate(() => [...document.querySelectorAll('main .ratio-43 img, main .frame img, main .tile img, main .row-img img, main .type-row img, main .flagship img, main .page-hero-fig img')].filter((i) => {
+          const r = i.getBoundingClientRect(), have = r.width / r.height, want = i.width && i.getAttribute('width') / i.getAttribute('height');
+          if (getComputedStyle(i).objectFit !== 'contain') return Math.abs(have / want - 1) > 0.03;
+          const f = i.closest('.frame')?.getBoundingClientRect(); return f && (r.bottom > f.bottom + 1 || r.right > f.right + 1);
+        }).map((i) => i.currentSrc || i.src));
+        if (cut.length) fail(`Cropped on ${name} ${path}: ${[...new Set(cut)].join(', ')}`);
+      }
+    }
+    console.log('Home page: buttons above the fold, band of 23 makers moves and pauses, phone bar comes and goes, sections rise once, nothing cropped');
   };
 
   // 4. Form. Runs the real endpoint code in this process, with a stand-in for Formspree. No inquiry ever leaves this machine.

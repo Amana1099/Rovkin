@@ -1,87 +1,87 @@
 {
  "/": {
-  "date": "2026-12-24",
-  "print": "945e40c183e8"
+  "date": "2026-12-28",
+  "print": "71d14a3ed1a8"
  },
  "/prosthetics/": {
-  "date": "2026-12-25",
-  "print": "ea3b270a0684"
+  "date": "2026-12-28",
+  "print": "0ca3f4cb9c12"
  },
  "/prosthetics/upper-limb/": {
-  "date": "2026-12-24",
-  "print": "9e304009f05b"
+  "date": "2026-12-28",
+  "print": "49b04647aca5"
  },
  "/prosthetics/lower-limb/": {
-  "date": "2026-12-24",
-  "print": "653584b68001"
+  "date": "2026-12-28",
+  "print": "5a65c96e9d7c"
  },
  "/prosthetics/bionic-hands/": {
-  "date": "2026-12-24",
-  "print": "9445fa939de6"
+  "date": "2026-12-28",
+  "print": "e49425da6b36"
  },
  "/prosthetics/electric-hooks/": {
-  "date": "2026-12-24",
-  "print": "095e51f2d556"
+  "date": "2026-12-28",
+  "print": "96de285d8789"
  },
  "/prosthetics/elbows-and-arms/": {
-  "date": "2026-12-27",
-  "print": "e73e457039a1"
+  "date": "2026-12-28",
+  "print": "c742d300b6aa"
  },
  "/prosthetics/partial-hand-and-fingers/": {
-  "date": "2026-12-24",
-  "print": "19434c10fed1"
+  "date": "2026-12-28",
+  "print": "7d404c7a6784"
  },
  "/prosthetics/microprocessor-knees/": {
-  "date": "2026-12-24",
-  "print": "c1d784c3e7b9"
+  "date": "2026-12-28",
+  "print": "b4152c60c803"
  },
  "/prosthetics/ankles-and-feet/": {
-  "date": "2026-12-24",
-  "print": "0e46465fba2f"
+  "date": "2026-12-28",
+  "print": "a5baf5cd1220"
  },
  "/prosthetics/liners-and-suspension/": {
-  "date": "2026-12-24",
-  "print": "b98c348be4dd"
+  "date": "2026-12-28",
+  "print": "79d0e3db1b5b"
  },
  "/rehabilitation-robotics/gait-and-exoskeletons/": {
-  "date": "2026-12-24",
-  "print": "6e1306eea0b9"
+  "date": "2026-12-28",
+  "print": "108b98e8ebbd"
  },
  "/rehabilitation-robotics/hand-and-arm-therapy/": {
-  "date": "2026-12-24",
-  "print": "cea772b6d8e3"
+  "date": "2026-12-28",
+  "print": "d63850ee0070"
  },
  "/medical-humanoids/robotic-hands/": {
-  "date": "2026-12-24",
-  "print": "d0890ade7d59"
+  "date": "2026-12-28",
+  "print": "d88c8adc48bc"
  },
  "/transport/": {
-  "date": "2026-12-24",
-  "print": "c169f7e99956"
+  "date": "2026-12-28",
+  "print": "a3ed53e37524"
  },
  "/medical-robotics/": {
   "date": "2026-12-24",
   "print": "e0b93dd83735"
  },
  "/assistive-robotic-arms/": {
-  "date": "2026-12-24",
-  "print": "0412e4416c75"
+  "date": "2026-12-28",
+  "print": "b85bfc9ef855"
  },
  "/patient-transfer/": {
-  "date": "2026-12-24",
-  "print": "1cc8465d071a"
+  "date": "2026-12-28",
+  "print": "8dac0fb1c8c6"
  },
  "/hospital-logistics/": {
-  "date": "2026-12-24",
-  "print": "acff0ffdcdd4"
+  "date": "2026-12-28",
+  "print": "dc0ea92ed9d5"
  },
  "/rehabilitation-robotics/": {
-  "date": "2026-12-24",
-  "print": "8b7e60422312"
+  "date": "2026-12-28",
+  "print": "3ab96e954aa2"
  },
  "/medical-humanoids/": {
-  "date": "2026-12-24",
-  "print": "c177cd8b750b"
+  "date": "2026-12-28",
+  "print": "d144380fb8ed"
  },
  "/services/": {
   "date": "2026-12-25",
@@ -108,16 +108,16 @@
   "print": "1b60a586aac8"
  },
  "/guides/microprocessor-vs-powered-vs-mechanical-knees/": {
-  "date": "2026-12-24",
-  "print": "12f4fe06cfa0"
+  "date": "2026-12-28",
+  "print": "b16370102456"
  },
  "/guides/myoelectric-vs-body-powered/": {
   "date": "2026-12-24",
   "print": "12748bd2e98d"
  },
  "/guides/prosthetic-k-levels/": {
-  "date": "2026-12-24",
-  "print": "7a171682b54c"
+  "date": "2026-12-28",
+  "print": "bd12bba744b3"
  },
  "/guides/fda-registered-cleared-approved/": {
   "date": "2026-12-24",
@@ -144,24 +144,24 @@
   "print": "ff88d4ff72de"
  },
  "/compliance/": {
-  "date": "2026-12-25",
-  "print": "ac2ef0e0ffba"
+  "date": "2026-12-28",
+  "print": "050a8f6c4ce8"
  },
  "/manufacturers/": {
-  "date": "2026-12-24",
-  "print": "014a18cf358f"
+  "date": "2026-12-28",
+  "print": "11c6faf64b16"
  },
  "/technology-guide/": {
-  "date": "2026-12-25",
-  "print": "dcb25dfc3765"
+  "date": "2026-12-28",
+  "print": "df1fdebbdc65"
  },
  "/about/": {
   "date": "2026-12-24",
   "print": "2b9242a0a1e1"
  },
  "/contact/": {
-  "date": "2026-12-25",
-  "print": "720188971e31"
+  "date": "2026-12-28",
+  "print": "b13878fd9947"
  },
  "/privacy/": {
   "date": "2026-12-25",

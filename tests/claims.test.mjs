@@ -4,7 +4,12 @@ import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
 import { credentials, checkCredentials, recordTypes, lookups } from '../src/content/credentials.mjs';
 import { kinds, partners, checkPartners } from '../src/content/guide.mjs';
-import { models, checkModels } from '../src/content/models.mjs';
+import { models, checkModels, countModels, countMakers, allGroups, prostheticGroups } from '../src/content/models.mjs';
+import { manufacturers, showcase, manufacturerOf, checkManufacturers } from '../src/content/manufacturers.mjs';
+import { heroPhoto, moments } from '../src/content/moments.mjs';
+import { types } from '../src/content/types.mjs';
+import { categories } from '../src/content/categories.mjs';
+import { showcaseBand } from '../src/partials.mjs';
 import { documents, docPath } from '../src/content/documents.mjs';
 import { guides } from '../src/content/guides.mjs';
 import { site } from '../src/site.mjs';
@@ -43,11 +48,12 @@ test('claims gate stops a partner label without a signed agreement', () => {
   assert.equal(checkPartners([{ maker: 'A', since: '2027-01-15', agreementOnFile: true }]).length, 0);
   assert.match(checkPartners([{ maker: 'A', since: '2027-01-15' }]).join(), /signed agreement/);
 });
-test('claims gate stops a model photo without permission, a wrong row and a superlative', () => {
+test('claims gate stops a model photo with no word on permission, a wrong row and a superlative', () => {
   const item = { id: 'x', name: 'X', maker: 'M', kind: 'myo', cells: ['1'], text: 'A hand.', url: 'https://example.com' };
   const run = (change) => checkModels({ g: { cols: ['Size'], items: [{ ...item, ...change }] } }).join();
   assert.equal(run({}), '');
   assert.equal(run({ photo: { src: '/assets/img/x.jpg', alt: 'X', credit: 'M', permissionOnFile: true } }), '');
+  assert.equal(run({ photo: { src: '/assets/img/x.jpg', alt: 'X', credit: 'M', permissionOnFile: false } }), '', 'a photo may wait for permission; media.mjs keeps it off the site');
   assert.notEqual(run({ photo: { src: '/assets/img/x.jpg', alt: 'X', credit: 'M' } }), '');
   assert.notEqual(run({ cells: [] }), '');
   assert.notEqual(run({ kind: 'magic' }), '');
@@ -175,4 +181,63 @@ test('the menu is set up before the page is drawn, so it does not jump', async (
     assert.ok(at > 0 && at < h.indexOf('<link rel="stylesheet"') && at < h.indexOf('<body'), p.out);
   }
   assert.ok((await readFile(new URL('../src/assets/js/start.js', import.meta.url), 'utf8')).length < 1000, 'keep start.js tiny: it holds up the first paint');
+});
+
+// ---- Prosthetic catalog and home page
+const htmlOf = (path) => pages.find((p) => p.path === path).render();
+const catalogPages = [...Object.values(types), ...categories].filter((x) => x.models);
+
+test('the 23 prosthetic makers and the catalog match, and every place that lists or counts them agrees', () => {
+  assert.deepEqual(checkManufacturers(manufacturers, showcase), []);
+  assert.equal(manufacturers.length, 23);
+  const used = new Set(prostheticGroups.flatMap((k) => [...models[k].items, ...(models[k].ranges || [])]).map((m) => manufacturerOf(m.maker)?.slug || `missing: ${m.maker}`));
+  assert.deepEqual([...used].sort(), manufacturers.map((m) => m.slug).sort());
+  assert.equal(countMakers(...prostheticGroups), 23);
+  const home = htmlOf('/'), makers = htmlOf('/manufacturers/'), directory = htmlOf('/technology-guide/');
+  for (const m of manufacturers) {
+    assert.ok(text(home).includes(m.name) && text(makers).includes(m.name), m.name);
+    assert.ok(makers.includes(`href="/technology-guide/#maker-${m.slug}"`) && directory.includes(`<tr id="maker-${m.slug}">`), m.slug);
+  }
+  const rows = directory.match(/<table class="[^"]*guide-table[\s\S]*?<\/table>/)[0].match(/<th scope="row"/g).length;
+  assert.equal(rows, countMakers(...allGroups));
+  assert.ok(text(directory).includes(`${rows} manufacturers and the ${countModels(...allGroups)} models`));
+  assert.ok(text(makers).includes(`${countModels(...allGroups)} models from ${rows} makers`));
+  assert.ok(text(makers).includes('23 prosthetic manufacturers in our catalog'));
+});
+test('the maker band is built from settings, so a private label line can take its place later', () => {
+  const band = showcaseBand({ mode: 'privateLabel', privateLabel: { title: 'Our line', caption: 'Made for clinics', link: null, items: [{ slug: 'a', name: 'Model A' }] } });
+  assert.match(band, /Our line[\s\S]*Model A[\s\S]*Made for clinics/);
+  assert.match(checkManufacturers(manufacturers, { ...showcase, mode: 'privateLabel' }).join(), /showcase is empty/);
+});
+test('every catalog page says that a listing is not a partnership, and never says "Ask the maker" in a table', () => {
+  for (const t of catalogPages) {
+    const h = htmlOf(t.path);
+    assert.ok(text(h).includes('Models are listed for reference. A listing isn’t a partnership, and it doesn’t mean Rovkin can supply every model to every facility. Product names belong to their owners.'), t.path);
+    assert.ok(!/<td[^>]*>[^<]*Ask the maker/.test(h), t.path);
+    for (const m of [...models[t.models].items, ...(t.extra ? models[t.extra].items : [])]) assert.equal(h.split(`<li id="${m.id}">`)[1].split('</li>')[0].match(/>Ask about it</g).length, 1, m.id);
+  }
+});
+test('products on hold and dead maker links stay off the site', () => {
+  for (const p of pages) assert.ok(!/qingling|intelligent bionic ankle|waterproof-bionic-arm-for-veterans|college-park\.com\/espire|\/en\/robotic-arms\/iarm/i.test(p.render()), p.out);
+  assert.ok(!models.knees.items.some((m) => m.maker === 'Trulife'), 'Trulife makes mechanical knees');
+});
+test('a maker photo or logo is public only with written permission on file', () => {
+  const shown = pages.map((p) => p.render()).join('');
+  for (const m of allGroups.flatMap((k) => models[k].items)) if (m.photo && !m.photo.permissionOnFile) assert.ok(!shown.includes(m.photo.src), m.photo.src);
+  for (const m of manufacturers) if (!m.logoPermissionOnFile) assert.ok(!shown.includes(`/assets/img/logos/${m.slug}.`), m.slug);
+  assert.ok(!/placeholder bio/i.test(shown), 'the placeholder text for Sam is for private previews only');
+});
+test('home page scenes exist, are not credited to a maker, and say they are illustrative', async () => {
+  const h = htmlOf('/');
+  assert.equal(moments.length, 4);
+  for (const m of [heroPhoto, ...moments]) {
+    for (const f of [m.src, m.small]) await access(new URL(`../src${f}`, import.meta.url));
+    assert.ok(h.includes(m.src) && h.includes(m.alt.replace(/'/g, '&#39;')), m.src);
+    assert.ok(!manufacturers.some((x) => m.alt.includes(x.name)), m.alt);
+  }
+  assert.match(text(h), /Scenes are illustrative\. The people shown aren’t Rovkin patients\./);
+});
+test('buttons that open a facility inquiry all carry the same label', () => {
+  for (const p of pages) for (const [, href, label] of p.render().matchAll(/<a class="btn[^"]*" href="(\/contact\/\?path=facility[^"]*)">([^<]*)</g))
+    assert.ok(['Request a facility consultation', 'Request consultation'].includes(label), `${p.out}: "${label}" → ${href}`);
 });
