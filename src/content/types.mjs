@@ -1,5 +1,13 @@
 // Product type pages. Each one shows the models in models.mjs[`models`] and lives under a hub.
-// `category` is the value preselected on the inquiry form.
+// `category` is the value preselected on the inquiry form. `extra` adds a second group of models as its own subsection.
+// Counts in the text come from models.mjs, so they can't drift from what the page shows.
+import { countModels, countMakers } from './models.mjs';
+
+const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+const word = (n) => WORDS[n] || String(n);
+const count = (key) => word(countModels(key));
+const Count = (key) => count(key).replace(/^./, (c) => c.toUpperCase());
+const makers = (key) => word(countMakers(key));
 
 export const types = {
   hands: {
@@ -7,9 +15,9 @@ export const types = {
     alt: 'Illustration of a white and graphite bionic hand seen from the back, with an orange ring at the wrist',
     short: 'Fingers that move individually, controlled by muscle signals.',
     title: 'Bionic Hands Compared: Models & Specs | Rovkin Robotics',
-    description: 'Twelve bionic hands side by side: size, weight, grips and water rating from each maker’s own pages, plus what a prosthetic clinic should check before ordering.',
+    description: `${Count('hands')} bionic hands side by side: size, weight, grips and water rating from each maker’s own pages, plus what a prosthetic clinic should check first.`,
     h1: 'Bionic hands',
-    lead: 'Published sizes, weights, grips and water ratings for twelve hands from seven makers, for licensed clinics narrowing a shortlist.',
+    lead: `Published sizes, weights, grips and water ratings for ${count('hands')} hands from ${makers('hands')} makers, for licensed clinics narrowing a shortlist.`,
     define: ['What is a bionic hand?', 'A bionic hand is a hand prosthesis with motors in it. Sensors on the skin read signals from the muscles that remain in the arm, and the hand opens, closes or changes grip in response. Clinicians call it a myoelectric hand. When the fingers move individually, it is also called multi-articulating.'],
     checks: [
       ['Hand size', 'Not every model comes in every size. Match the hand to the other side first, because it can rule out half the list.'],
@@ -20,7 +28,7 @@ export const types = {
     faq: [
       ['How much does a bionic hand cost?', 'There is no single price. The total includes the hand, wrist, socket, sensors, batteries, fitting and training, and makers quote licensed clinics, not the public. We request itemized pricing for the exact configuration your clinic specifies.'],
       ['Which bionic hand is best?', 'No one hand is best for everyone. Hand size, daily tasks, exposure to water, muscle signals and payer rules all matter. We compare the published figures, and the prosthetist decides with the patient.'],
-      ['Are bionic hands waterproof?', 'Some are sealed. TASKA publishes IP67 for its CX and HandGen2, Open Bionics lists IPX7 for the Hero PRO, and PSYONIC lists IP64 for the Ability Hand, which covers splashes and not submersion. The original Hero Arm is splash-proof only.'],
+      ['Are bionic hands waterproof?', 'Some are sealed. TASKA publishes IP67 for its CX and HandGen2, Open Bionics lists IPX7 for the Hero PRO, and PSYONIC lists IP64 for the Ability Hand, which covers splashes and not submersion. COVVI lists IP44, with its glove on. The original Hero Arm is splash-proof only.'],
       ['Can a bionic hand feel?', 'Not in the way a natural hand does. A few models give feedback. The Ability Hand, for example, turns fingertip pressure into a vibration on the arm.'],
     ],
     related: ['hooks', 'elbows', 'partial'], guide: 'myoelectric-vs-body-powered',
@@ -48,7 +56,7 @@ export const types = {
     related: ['hands', 'elbows', 'partial'], guide: 'myoelectric-vs-body-powered',
   },
   elbows: {
-    path: '/prosthetics/elbows-and-arms/', nav: 'Elbows and full arms', hub: 'upper', models: 'elbows', category: 'upper-limb', img: 'elbow',
+    path: '/prosthetics/elbows-and-arms/', nav: 'Elbows and full arms', hub: 'upper', models: 'elbows', extra: 'control', category: 'upper-limb', img: 'elbow',
     alt: 'Illustration of a powered prosthetic arm with a carbon-fiber socket, a white elbow joint and a bionic hand',
     short: 'Powered elbows, modular arms and pattern-recognition control.',
     title: 'Robotic Prosthetic Arms & Powered Elbows | Rovkin Robotics',
@@ -66,7 +74,7 @@ export const types = {
       ['What is a powered prosthetic elbow?', 'It uses a motor to bend and straighten a prosthetic arm, so the user can place the hand without a cable and harness doing the lifting. It is used after limb loss above the elbow or at the shoulder.'],
       ['Is this the same as a robotic arm on a wheelchair?', 'No. A prosthetic arm is worn by someone with limb loss. A <a href="/assistive-robotic-arms/">wheelchair-mounted robotic arm</a> is attached to the chair, for people who have limited use of their own arms.'],
       ['Can a powered elbow work with another maker’s hand?', 'Often. It depends on the wrist connector, voltage and control system. We ask both makers to confirm the pairing in writing before anything is ordered.'],
-      ['What is pattern recognition?', 'It is a control method that reads several muscles together and learns the pattern for each movement. The user thinks about closing the hand or bending the elbow, and the system matches the pattern. Coapt’s Complete Control is one example.'],
+      ['What is pattern recognition?', 'It is a control method that reads several muscles together and learns the pattern for each movement. The user thinks about closing the hand or bending the elbow, and the system matches the pattern. Coapt’s Complete Control is one example. It is on this page under <a href="#control-systems">Myoelectric Control Systems</a>, next to IBT’s Glide.'],
       ['Are powered elbows waterproof?', 'Don’t assume so. Fillauer’s guide says the Utah Arm 3+ elbow is not water resistant, and Mobius Bionics describes protection from light rain and fine dust only.'],
     ],
     related: ['hands', 'hooks', 'liners'], guide: 'myoelectric-vs-body-powered', next: 'sourcing-prosthetics-from-several-makers',
@@ -87,7 +95,7 @@ export const types = {
       ['More than one digit', 'Devices can sometimes be combined on one hand. Ask the maker to review the layout.'],
     ],
     faq: [
-      ['Do prosthetic fingers need batteries?', 'Most don’t. The PIPDriver, MCPDriver and ThumbDriver are moved by the user’s own joints. The i-Digits Quantum is powered and does need charging.'],
+      ['Do prosthetic fingers need batteries?', 'Most don’t. The PIPDriver, MCPDriver and ThumbDriver are moved by the user’s own joints. Point Designs’ fingers are set by hand and lock in steps. The i-Digits Quantum is powered and does need charging.'],
       ['What is the difference between a PIPDriver and an MCPDriver?', 'Where the finger was lost. The PIPDriver suits loss in the middle or end segment and moves from the middle joint. The MCPDriver suits loss in the first segment and moves from the knuckle.'],
       ['Can you order for a patient directly?', 'No. These are fitted by licensed clinicians. Your prosthetist or hand therapist can contact us about supply.'],
     ],
@@ -96,11 +104,11 @@ export const types = {
   knees: {
     path: '/prosthetics/microprocessor-knees/', nav: 'Microprocessor and powered knees', hub: 'lower', models: 'knees', category: 'lower-limb', img: 'knee',
     alt: 'Illustration of a white and graphite microprocessor knee between a carbon-fiber socket and a steel pylon',
-    short: 'Nine knees compared by weight limit, water and battery.',
+    short: `${Count('knees')} knees compared by weight limit, water and battery.`,
     title: 'Microprocessor & Powered Knees Compared | Rovkin Robotics',
-    description: 'Nine microprocessor and powered prosthetic knees compared by weight limit, water rating, battery life and activity level, from the makers’ published pages.',
+    description: `${Count('knees')} microprocessor and powered prosthetic knees compared by weight limit, water rating, battery life and activity level, from the makers’ own pages.`,
     h1: 'Microprocessor and powered knees',
-    lead: 'Weight limit, water rating, battery life and activity level for nine knees from five makers, so a clinic can shorten the list before calling anyone.',
+    lead: `Weight limit, water rating, battery life and activity level for ${count('knees')} knees from ${makers('knees')} makers, so a clinic can shorten the list before calling anyone.`,
     define: ['What is a microprocessor knee?', 'A microprocessor knee is a prosthetic knee with sensors and a small computer that adjust how easily the joint bends, many times a second. That helps it react to slopes, changes of speed and stumbles. It does not push the leg forward. A powered knee adds a motor that does.'],
     checks: [
       ['Weight limit and activity level', 'Read these together. Some knees have a lower limit for high-impact users.'],
@@ -112,8 +120,8 @@ export const types = {
     faq: [
       ['Does Medicare cover microprocessor knees for K2 patients?', 'It can. The Lower Limb Prostheses policy (LCD L33787) added coverage for functional level 2 from September 1, 2024, when all listed criteria are met. Read the <a href="https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?LCDId=33787" rel="noopener">current policy at CMS</a> before relying on this, because policies change.'],
       ['What is the difference between a microprocessor knee and a powered knee?', 'A microprocessor knee controls resistance. A powered knee also has a motor that bends and straightens the joint. Powered knees weigh more and need more charging.'],
-      ['Which microprocessor knees can get wet?', 'Published ratings differ. Navii and Genium X4 are listed as IP68, QUATTRO and Kneuro as IP67, Orion3 as IP55, Power Knee as IP54 and Rheo Knee XC as IP34. Salt and chlorinated water have separate rules, so read the user guide.'],
-      ['How long does the battery last?', 'Makers publish about 25 hours for the Power Knee with two batteries, about 2 days for C-Leg 4, 2 to 3 days for QUATTRO, about 70 hours for Navii and about 5 days for Genium X4 and Kneuro. Real use varies.'],
+      ['Which microprocessor knees can get wet?', 'Published ratings differ. Navii, Genium X4 and Icon are listed as IP68, QUATTRO, Kneuro and Plié 3 as IP67, Orion3 as IP55, Power Knee as IP54, Allux 2 as IP44 and Rheo Knee XC as IP34. Salt and chlorinated water have separate rules, so read the user guide.'],
+      ['How long does the battery last?', 'Makers publish about 25 hours for the Power Knee with two batteries, 24 hours for each of the Plié 3’s two batteries, about 2 days for C-Leg 4, 2 to 3 days for QUATTRO, about 70 hours for Navii, at least 3 days for Icon, about 4 days for Allux 2 and about 5 days for Genium X4 and Kneuro. Real use varies.'],
     ],
     related: ['feet', 'liners'], guide: 'microprocessor-vs-powered-vs-mechanical-knees',
   },
@@ -124,7 +132,7 @@ export const types = {
     title: 'Prosthetic Feet & Ankles: Models & Limits | Rovkin Robotics',
     description: 'Powered, microprocessor, hydraulic and carbon-fiber prosthetic feet compared by weight limit, activity level and size range from the makers’ published pages.',
     h1: 'Prosthetic ankles and feet',
-    lead: 'Eight feet in four families: powered, microprocessor, hydraulic and carbon fiber. Each adds something, and each adds weight, height or charging.',
+    lead: `${Count('feet')} feet in four families: powered, microprocessor, hydraulic and carbon fiber. Each adds something, and each adds weight, height or charging.`,
     define: ['What are the types of prosthetic feet?', 'There are four broad families. Carbon-fiber feet store and return energy like a spring. Hydraulic ankles let the foot flex with the ground. Microprocessor ankles adjust that movement by sensor. Powered ankles add a motor that helps push off. The first two need no charging.'],
     checks: [
       ['Build height', 'Ankles with electronics or hydraulics are taller. Measure clearance before looking at anything else.'],
@@ -134,7 +142,7 @@ export const types = {
     ],
     faq: [
       ['What does a microprocessor ankle do?', 'It senses slope and walking phase and changes the ankle’s angle or resistance. The aim is better toe clearance and steadier footing on ramps and stairs. It needs charging.'],
-      ['Which prosthetic feet have the highest weight limit?', 'On this page, WillowWood lists 365 lb (166 kg) for META Core. Ottobock lists 330 lb for Taleo, and Blatchford lists 330 lb for AvalonK2.'],
+      ['Which prosthetic feet have the highest weight limit?', 'On this page, WillowWood lists 365 lb (166 kg) for META Core and Trulife lists 350 lb (160 kg) for the Solas SLS49. Ottobock’s Taleo, Blatchford’s AvalonK2 and the largest category of Lindhe’s Xtend Foot Fri are listed at 330 lb.'],
       ['Can a prosthetic foot be used with any shoe?', 'No. The foot is aligned for a particular heel height. A few models, such as the Proprio Foot, let the user adjust for heels up to 2 inches.'],
     ],
     related: ['knees', 'liners'], guide: 'prosthetic-k-levels',
@@ -157,6 +165,7 @@ export const types = {
     faq: [
       ['What is the difference between silicone and gel liners?', 'Silicone holds its shape and tends to last longer. Gel, or TPE, is softer and can be warmed and reshaped. The clinician picks the material to suit the limb and activity.'],
       ['How often are liners replaced?', 'It depends on the material, use and payer rules. Ask the maker for its replacement guidance and build it into the reorder schedule.'],
+      ['What is elevated vacuum suspension?', 'A pump draws air out of the space between the liner and the socket, which holds the prosthesis on. Some pumps run on a battery. Anclote’s is worked by hand.'],
       ['Are there liners for arms?', 'Yes. Össur’s Iceross Upper-X Locking, for example, is made for limb loss above or below the elbow.'],
     ],
     related: ['knees', 'feet', 'elbows'], guide: 'prosthetic-k-levels',
@@ -229,3 +238,7 @@ export const types = {
     related: ['hands'], relatedPaths: ['/medical-humanoids/', '/assistive-robotic-arms/'], guide: 'hospital-robot-pilot-plan',
   },
 };
+
+/** All model groups on a type page, and how many models they hold. */
+export const groupsOf = (t) => [t.models, ...(t.extra ? [t.extra] : [])];
+export const typeCount = (t) => countModels(...groupsOf(t));
