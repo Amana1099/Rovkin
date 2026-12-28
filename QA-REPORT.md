@@ -26,7 +26,7 @@ Results are from `npm test`, `tests/browser-check.cjs` (local build and Netlify 
 | Netlify preview: old addresses return 301 to the right pages, unknown addresses return 404, security headers present, form endpoint validates | Pass |
 | Copy scan: no "FDA approved", partner, dealer, guarantee or superlative claims, and no industrial or warehouse content | Pass |
 
-BrainCo and BrainRobotics figures were read on the makers' own pages on 2026-12-24. Other product figures were taken from the manufacturers' pages as shown in search results that day. A figure that differed between a maker's pages was left out.
+BrainCo figures were read on the maker's own pages on 2026-12-24. Other product figures were taken from the manufacturers' pages as shown in search results that day. A figure that differed between a maker's pages was left out.
 
 ## Not tested here (see LAUNCH-CHECKLIST.md)
 

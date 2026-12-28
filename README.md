@@ -12,7 +12,7 @@ src/nav.mjs                     Mega menu: groups, links and pictures
 src/content/categories.mjs      Prosthetics and robotics categories
 src/content/types.mjs           Product type pages (bionic hands, knees, gait trainers…)
 src/content/models.mjs          The models on those pages, with the makers' published figures
-src/content/manufacturers.mjs   The 23 prosthetic makers, and the band that shows them on the home page
+src/content/manufacturers.mjs   The prosthetic makers, and the band that shows them on the home page
 src/content/moments.mjs         The home page scenes: pictures, captions and links
 src/media.mjs                   Decides which maker photos and logos may be shown
 src/content/services.mjs        Service pages

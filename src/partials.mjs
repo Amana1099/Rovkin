@@ -119,13 +119,12 @@ export const articleJsonLd = ({ path, h1, description, updated, image }) => ({
   mainEntityOfPage: `${site.origin}${path}`,
 });
 
-/** keys: one model group, or a list of them when a page shows more than one. */
-export const modelsJsonLd = (path, keys, name) => ({
+export const modelsJsonLd = (path, key, name) => ({
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name,
-  numberOfItems: [keys].flat().flatMap((k) => models[k].items).length,
-  itemListElement: [keys].flat().flatMap((k) => models[k].items).map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: `${m.maker} ${m.name}`, url: `${site.origin}${path}#${m.id}` })),
+  numberOfItems: models[key].items.length,
+  itemListElement: models[key].items.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: `${m.maker} ${m.name}`, url: `${site.origin}${path}#${m.id}` })),
 });
 
 const imageUrl = (name) => `${site.origin}/assets/img/${name ? `${name}-${(SHAPES[name] || [1360])[0]}.jpg` : 'og-image.jpg'}`;
@@ -400,22 +399,19 @@ const checkedText = (key) => {
 const DISCLAIMER = '<p class="fine">Models are listed for reference. A listing isn’t a partnership, and it doesn’t mean Rovkin can supply every model to every facility. Product names belong to their owners.</p>';
 export { DISCLAIMER };
 
-/** Comparison table plus one short entry per model. `extra` is a second group with its own heading, such as control systems. */
-export function modelSections({ key, category, name, extra = null }) {
+/** "12 models compared", or "1 model listed" when there is nothing to compare it with. */
+export const countLabel = (n) => (n === 1 ? '1 model listed' : `${n} models compared`);
+
+/** Comparison table plus one short entry per model. */
+export function modelSections({ key, category, name }) {
   const n = models[key].items.length;
   return `<section class="section models" id="models" aria-labelledby="models-h">
   <div class="wrap">
-    <h2 id="models-h">${n} models compared</h2>
+    <h2 id="models-h">${countLabel(n)}</h2>
     <p class="section-lead">Figures come from each maker’s own pages, ${checkedText(key)}. Confirm them with the maker before you order.</p>
     ${compareTable(key, name)}
     ${modelList(key, category)}${rangeList(key, category)}
-    ${extra ? `<div class="subgroup" id="${extra.id}">
-      <h2 id="${extra.id}-h">${extra.title}</h2>
-      <p class="section-lead">${extra.lead}</p>
-      ${compareTable(extra.key, extra.title)}
-      ${modelList(extra.key, category)}
-    </div>
-    ` : ''}${DISCLAIMER}
+    ${DISCLAIMER}
   </div>
 </section>`;
 }
