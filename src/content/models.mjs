@@ -314,7 +314,7 @@ export const models = {
       },
       {
         id: 'allux-2', name: 'Allux 2', maker: 'PROTEOR USA', kind: 'mpk', checked: NEW,
-        cells: ['275 lb (125 kg)', 'IP44', 'About 4 days, or 5,000 steps', null],
+        cells: ['275 lb (220 lb at K4)', 'IP44', 'About 4 days, or 5,000 steps', 'K2 to K4'],
         text: 'Hydraulic knee with four pivot points. The linkage shortens the leg during swing, which adds toe clearance. A back-up battery is included. It isn’t in PROTEOR USA’s current knee collection, so ask about U.S. supply first.',
         url: 'https://us.proteor.com/knees/allux-2/',
       },
