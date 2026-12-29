@@ -13,7 +13,8 @@ This repository is public. Keep unreleased work, open questions, agreements and 
 
 - **Address:** 1501 Belvedere Rd, Ste 500-198, West Palm Beach, FL 33406. No "W".
 - Only makers and models already in `src/content/` appear. Never add a maker without the owner's OK.
-- Show only real products, with real specs from the maker's own pages. Leave out any spec that isn't published. Never change a performance figure.
+- Show only real products, with real specs from the maker's official data sheet first, then the maker's own pages. Leave out any spec that isn't published. Never change a performance figure.
+- **Product pictures:** Rovkin Robotics' own pictures of each real device, on the pages and in the PDFs. Never publish a maker's stock photo. It may stand in only on a private preview.
 - PDFs and spec sheets are Rovkin-branded and keep the maker and model names.
 - The home page film runs without a caption. Keep the Pause video button.
 - Follow the photo permission and compliance rules in README.md.
