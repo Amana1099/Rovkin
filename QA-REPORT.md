@@ -31,7 +31,7 @@ BrainCo figures were read on the maker's own pages on 2026-12-24. Other product 
 ## Not tested here (see LAUNCH-CHECKLIST.md)
 
 - Real delivery through Formspree. The form's address isn't set yet, so the tests use a stand-in and the live site says that sending isn't available.
-- Links to manufacturers' sites, except BrainCo and BrainRobotics. They were listed, not opened, because this build environment blocks those sites.
+- Links to manufacturers' sites, except BrainCo. They were listed, not opened, because this build environment blocks those sites.
 - Search rankings and AI assistant answers. Both depend on indexing after launch.
 - Netlify's own rate limit
 - The custom domain and its certificate

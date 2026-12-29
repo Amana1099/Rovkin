@@ -164,18 +164,34 @@ const toolbar = (text) => /\/\/deploy-preview-\d+--/.test(BASE) && /app\.netlify
     if (!a.moves || b.x >= a.x || a.names !== 12) fail(`Maker band: ${JSON.stringify([a, b])}`);
     await p.click('.marquee-toggle'); await p.mouse.move(10, 10); const c = await band(p); await p.waitForTimeout(400); const d = await band(p);
     if (c.x !== d.x || !/^Play/.test(await p.textContent('.marquee-toggle'))) fail('Pause does not stop the maker band');
+    // The film: starts muted, can be paused, starts again after the browser stops it, and loops
+    const film = (q) => q.evaluate(() => { const v = document.querySelector('.hero-stage video'); return v && { paused: v.paused, muted: v.muted, t: v.currentTime, src: v.currentSrc }; });
+    const plays = (q, where) => q.waitForSelector('.hero-stage.playing', { timeout: 15000 }).catch(() => fail(`Home film did not start on ${where}`));
+    await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await plays(p, 'a computer');
+    const f1 = await film(p);
+    if (!f1 || f1.paused || !f1.muted || !/revo3-desktop/.test(f1.src)) fail(`Home film is not playing as expected: ${JSON.stringify(f1)}`);
+    await p.click('.hero-toggle'); if (!(await film(p)).paused || !/Play/.test(await p.textContent('.hero-toggle'))) fail('Pause button does not stop the film');
+    await p.click('.hero-toggle'); if ((await film(p)).paused) fail('Play button does not start the film');
+    await p.evaluate(() => document.querySelector('.hero-stage video').pause()); await p.waitForTimeout(700);
+    if ((await film(p)).paused) fail('Film does not restart after the browser stops it');
+    await p.evaluate(() => { const v = document.querySelector('.hero-stage video'); v.currentTime = v.duration - 0.4; }); await p.waitForTimeout(1500);
+    const f2 = await film(p); if (f2.paused || f2.t > 3) fail(`Film does not loop: ${JSON.stringify(f2)}`);
     // Sections start hidden only below the first screen, and every one of them ends up visible
     if (!(await p.locator('.rise').count())) fail('No section is waiting to rise');
     for (let y = 0; y < await p.evaluate(() => document.body.scrollHeight); y += 600) { await p.evaluate((v) => scrollTo({ top: v, behavior: 'instant' }), y); await p.waitForTimeout(60); }
     await p.waitForTimeout(900);
     if (await p.locator('.rise').count()) fail('A section stays hidden after scrolling past it');
-    const m = await open(phone); await m.goto(BASE + '/');
+    const m = await open(phone); await m.goto(BASE + '/'); await plays(m, 'a phone');
+    if (!/revo3-phone/.test((await film(m)).src)) fail('Phone gets the desktop film');
+    await m.tap('.hero-toggle'); if (!(await film(m)).paused) fail('Pause button does not work on a phone');
+    await m.tap('.hero-toggle'); if ((await film(m)).paused) fail('Play button does not work on a phone');
     for (const s of ['.hero .btn-primary', '.hero .btn-secondary']) if ((await m.locator(s).boundingBox()).y + 52 > 844) fail(`${s} is below the fold on a 390x844 phone`);
     const bar = async (q, y) => { await q.evaluate((v) => scrollTo({ top: v < 0 ? document.body.scrollHeight : v, behavior: 'instant' }), y); await q.waitForTimeout(450); return q.isVisible('.action-bar'); };
     if ((await bar(m, 0)) || !(await bar(m, 2500)) || (await bar(m, -1))) fail('Phone bar should show between the hero and the closing section only');
     await m.goto(BASE + '/contact/'); if (await m.locator('.action-bar').count()) fail('Phone bar is on the contact page');
     const q = await open({ reducedMotion: 'reduce' }); await q.goto(BASE + '/');
     const e = await band(q);
+    if ((await q.locator('video').count()) || !(await q.isVisible('.hero-still'))) fail('Reduced motion still loads the film');
     if (e.moves || e.scrolls !== 'auto' || (await q.isVisible('.marquee-toggle')) || (await q.locator('.rise').count())) fail(`Reduced motion still moves something: ${JSON.stringify(e)}`);
     const n = await open({ ...phone, javaScriptEnabled: false }); await n.goto(BASE + '/');
     if (!(await n.isVisible('#site-nav a[href="/contact/"]')) || (await n.isVisible('.action-bar')) || !(await n.isVisible('#lineup-h'))) fail('Home page is incomplete without JavaScript');
