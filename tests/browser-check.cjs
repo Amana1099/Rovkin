@@ -4,6 +4,7 @@ const { chromium } = require('playwright');
 const { mkdirSync } = require('node:fs');
 const BASE = process.env.BASE || 'http://localhost:8888';
 const origin = 'https://rovkinrobotics.com'; // the official address, on every build
+const indexNowKey = require('node:fs').readFileSync(require('node:path').join(__dirname, '../src/site.mjs'), 'utf8').match(/indexNowKey: '(\w+)'/)[1];
 let pages = []; // read from the sitemap, plus the four pages that are not in it
 const widths = [375, 768, 1440];
 const out = 'test-output';
@@ -23,7 +24,7 @@ const toolbar = (text) => /\/\/deploy-preview-\d+--/.test(BASE) && /app\.netlify
     const robots = await p.evaluate(() => fetch('/robots.txt').then((r) => r.text()));
     if (!robots.includes(`Sitemap: ${origin}/sitemap.xml`)) fail('robots.txt points to the wrong sitemap');
     pages = [...locs.map((u) => new URL(u).pathname), '/contact/sent/', '/contact/not-sent/', '/contact/not-confirmed/', '/404.html'];
-    for (const f of ['/robots.txt', '/llms.txt']) if ((await p.evaluate((u) => fetch(u).then((r) => r.status), f)) !== 200) fail(`Missing ${f}`);
+    for (const f of ['/robots.txt', '/llms.txt', `/${indexNowKey}.txt`]) if ((await p.evaluate((u) => fetch(u).then((r) => r.status), f)) !== 200) fail(`Missing ${f}`);
     await p.close();
   }
   const open = async (opts = {}) => (await browser.newContext({ viewport: { width: 1440, height: 900 }, ...opts })).newPage();

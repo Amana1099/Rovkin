@@ -8,7 +8,7 @@ export const guides = [
   {
     slug: 'microprocessor-vs-powered-vs-mechanical-knees', updated, img: 'knee', alt: 'Illustration of a white and graphite microprocessor knee on a steel pylon', category: 'lower-limb',
     nav: 'Microprocessor, powered or mechanical knee?',
-    title: 'Microprocessor vs Powered vs Mechanical Knees | Rovkin Robotics',
+    title: 'Microprocessor, Powered & Mechanical Knees | Rovkin Robotics',
     description: 'What separates microprocessor, powered and mechanical prosthetic knees, who each tends to suit, and the questions a clinic should ask before ordering one.',
     h1: 'Microprocessor, powered or mechanical knee?',
     answer: 'A microprocessor knee uses sensors to adjust resistance while the person walks. A powered knee also has a motor that moves the joint. A mechanical knee has neither, so there is nothing to charge. The right choice depends on activity level, weight, daily routine and payer rules, and it is made by the prosthetist with the patient.',
@@ -47,7 +47,7 @@ export const guides = [
   {
     slug: 'myoelectric-vs-body-powered', updated, img: 'hook', alt: 'Illustration of an electric two-finger gripper on a carbon-fiber forearm', category: 'upper-limb',
     nav: 'Myoelectric or body-powered arm?',
-    title: 'Myoelectric vs Body-Powered Prosthetic Arms | Rovkin Robotics',
+    title: 'Myoelectric vs Body-Powered Prosthetics | Rovkin Robotics',
     description: 'How myoelectric and body-powered prosthetic arms differ in control, grip, durability, upkeep and training, what the research says, and how to choose.',
     h1: 'Myoelectric or body-powered arm?',
     answer: 'A myoelectric arm uses motors controlled by muscle signals. A body-powered arm uses a cable and harness moved by the shoulders. Research has not shown one to be better overall. Myoelectric arms tend to look more natural and suit light work. Body-powered arms tend to be tougher, simpler to maintain and quicker to learn.',

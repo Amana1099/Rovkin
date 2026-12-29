@@ -138,7 +138,7 @@ test('titles, descriptions and headings are unique and a sensible length', () =>
   for (const p of pages.filter((x) => x.path)) {
     const h = p.render();
     const t = h.match(/<title>(.*?)<\/title>/)[1].replace(/&amp;/g, '&'), d = h.match(/name="description" content="(.*?)"/)[1].replace(/&amp;/g, '&');
-    assert.ok(t.length <= 65, `${p.path} title is ${t.length}`); assert.ok(d.length >= 70 && d.length <= 165, `${p.path} description is ${d.length}`);
+    assert.ok(t.length <= 60, `${p.path} title is ${t.length}`); assert.ok(d.length >= 70 && d.length <= 160, `${p.path} description is ${d.length}`);
     assert.ok(!seen.t.has(t) && !seen.d.has(d), `${p.path} repeats a title or description`); seen.t.add(t); seen.d.add(d);
     assert.equal(h.match(/<h1/g).length, 1, p.path);
   }

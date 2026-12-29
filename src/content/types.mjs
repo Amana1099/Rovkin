@@ -37,7 +37,7 @@ export const types = {
     path: '/prosthetics/electric-hooks/', nav: 'Electric hooks and grippers', hub: 'upper', models: 'hooks', category: 'upper-limb', img: 'hook',
     alt: 'Illustration of an electric two-finger gripper with dark steel jaws on a carbon-fiber forearm',
     short: 'Strong, simple grip for work and tools.',
-    title: 'Electric Hooks & Grippers for Prosthetic Arms | Rovkin Robotics',
+    title: 'Electric Prosthetic Hooks & Grippers | Rovkin Robotics',
     description: 'Electric hooks and grippers for prosthetic arms compared by grip force, opening and weight, with what to confirm before a clinic orders.',
     h1: 'Electric hooks and grippers',
     lead: 'When the job is gripping hard and seeing what you grip, a two-finger device often does it better than a hand.',

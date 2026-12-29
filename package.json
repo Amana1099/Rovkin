@@ -12,6 +12,7 @@
     "build:preview": "node scripts/build.mjs --preview",
     "documents": "node scripts/documents.mjs",
     "dates": "node scripts/page-dates.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "start": "npm run build && node scripts/serve.mjs",
     "test": "node --test tests/*.test.mjs"
   },

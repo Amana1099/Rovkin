@@ -7,6 +7,7 @@ export const site = {
   name: 'Rovkin Robotics',
   legalName: 'Rovkin Robotics LLC',
   origin: 'https://rovkinrobotics.com',
+  indexNowKey: '421417c6f64406e06326bfb224f6b7ff', // public by design: search engines read it at /<key>.txt to confirm our IndexNow submissions
   updated: '2026-12-24', // date the content was last reviewed. Each page's own date is in content/page-dates.json (npm run dates)
   contactName: 'Sam',
   phoneDisplay: '561.704.8210',
