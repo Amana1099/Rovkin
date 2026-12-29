@@ -76,7 +76,7 @@ const lineupCard = (m) => `<li class="lineup-card">
 const home = () =>
   layout({
     path: '/',
-    title: 'Medical Robotics & Limb Prosthetics Sourcing | Rovkin Robotics',
+    title: 'Medical Robotics & Limb Prosthetics | Rovkin Robotics',
     description:
       'Rovkin Robotics sources advanced limb prosthetics and medical robotics for clinics, hospitals and rehabilitation centers. Based in West Palm Beach, Florida.',
     body: `
@@ -392,7 +392,7 @@ const transport = () => {
   return layout({
     path: '/transport/',
     img: 'delivery',
-    title: 'Hospital Transport: Patient Transfer & Robots | Rovkin Robotics',
+    title: 'Patient Transfer & Hospital Robots | Rovkin Robotics',
     description:
       'Two kinds of hospital transport equipment: powered systems that move patients between surfaces, and self-driving robots that carry supplies. Compare both here.',
     jsonLd: [breadcrumbJsonLd(crumbs), faqJsonLd(questions)],
@@ -481,7 +481,7 @@ const servicesHub = () => {
     path: '/services/',
     title: 'Sourcing, Training & Service Coordination | Rovkin Robotics',
     description:
-      'Needs assessment, sourcing, demonstrations, training, delivery and warranty coordination for medical robotics and prosthetics. What we do and what it depends on.',
+      'Needs assessment, sourcing, demonstrations, training, delivery and warranty coordination for medical robotics and prosthetics, and what each step depends on.',
     jsonLd: [breadcrumbJsonLd(crumbs), serviceJsonLd({ path: '/services/', nav: 'Medical robotics', description: 'Needs assessment, sourcing, demonstration, training and service coordination for medical robotics and prosthetics.' })],
     body: `
 ${pageHero({
@@ -571,7 +571,7 @@ const guidesHub = () => {
   return layout({
     path: '/guides/',
     img: 'knee',
-    title: 'Buying Guides: Prosthetics & Medical Robotics | Rovkin Robotics',
+    title: 'Prosthetics & Medical Robot Buying Guides | Rovkin Robotics',
     description:
       'Plain-language guides for clinics and hospitals: prosthetic knees, myoelectric arms, K-levels, FDA terms, patient transfer equipment and robot pilots.',
     jsonLd: [breadcrumbJsonLd(crumbs)],
@@ -894,7 +894,7 @@ const about = () => {
     path: '/about/',
     title: 'About Rovkin Robotics | Medical Robotics & Prosthetics',
     description:
-      'Rovkin Robotics is a West Palm Beach company that sources and coordinates medical robotics and limb prosthetics for clinics, hospitals and rehabilitation centers.',
+      'Rovkin Robotics in West Palm Beach sources and coordinates medical robotics and limb prosthetics for clinics, hospitals and rehabilitation centers.',
     jsonLd: [breadcrumbJsonLd(crumbs)],
     body: `
 ${pageHero({

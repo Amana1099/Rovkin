@@ -1,27 +1,27 @@
 {
  "/": {
   "date": "2026-12-29",
-  "print": "b2e1a9713339"
+  "print": "eb8ce041239c"
  },
  "/prosthetics/": {
   "date": "2026-12-28",
   "print": "803f3a156f0b"
  },
  "/prosthetics/upper-limb/": {
-  "date": "2026-12-28",
-  "print": "9582103f06f2"
+  "date": "2026-12-29",
+  "print": "ef6327e03be6"
  },
  "/prosthetics/lower-limb/": {
-  "date": "2026-12-28",
-  "print": "b1f8e797aa16"
+  "date": "2026-12-29",
+  "print": "ef7a6980d0dd"
  },
  "/prosthetics/bionic-hands/": {
   "date": "2026-12-28",
   "print": "737a49ead0e9"
  },
  "/prosthetics/electric-hooks/": {
-  "date": "2026-12-28",
-  "print": "27f60b5c9d9f"
+  "date": "2026-12-29",
+  "print": "35a2dd010780"
  },
  "/prosthetics/elbows-and-arms/": {
   "date": "2026-12-28",
@@ -56,16 +56,16 @@
   "print": "d88c8adc48bc"
  },
  "/transport/": {
-  "date": "2026-12-28",
-  "print": "50a1c5785722"
+  "date": "2026-12-29",
+  "print": "8cdb213572ff"
  },
  "/medical-robotics/": {
   "date": "2026-12-24",
   "print": "e0b93dd83735"
  },
  "/assistive-robotic-arms/": {
-  "date": "2026-12-28",
-  "print": "b85bfc9ef855"
+  "date": "2026-12-29",
+  "print": "5fdd3ed6467f"
  },
  "/patient-transfer/": {
   "date": "2026-12-28",
@@ -84,8 +84,8 @@
   "print": "d144380fb8ed"
  },
  "/services/": {
-  "date": "2026-12-25",
-  "print": "e12439766003"
+  "date": "2026-12-29",
+  "print": "bf7beff42d23"
  },
  "/services/sourcing-and-quotes/": {
   "date": "2026-12-27",
@@ -104,16 +104,16 @@
   "print": "a87b9a7bf7f3"
  },
  "/guides/": {
-  "date": "2026-12-27",
-  "print": "1b60a586aac8"
+  "date": "2026-12-29",
+  "print": "ade5b919638f"
  },
  "/guides/microprocessor-vs-powered-vs-mechanical-knees/": {
-  "date": "2026-12-28",
-  "print": "7f4266257f49"
+  "date": "2026-12-29",
+  "print": "47642d5f6e21"
  },
  "/guides/myoelectric-vs-body-powered/": {
-  "date": "2026-12-28",
-  "print": "c547e2946db6"
+  "date": "2026-12-29",
+  "print": "ca81fa65d6b2"
  },
  "/guides/prosthetic-k-levels/": {
   "date": "2026-12-28",
@@ -156,8 +156,8 @@
   "print": "4ab0d66a70eb"
  },
  "/about/": {
-  "date": "2026-12-24",
-  "print": "2b9242a0a1e1"
+  "date": "2026-12-29",
+  "print": "1156e3f02076"
  },
  "/contact/": {
   "date": "2026-12-29",

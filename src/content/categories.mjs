@@ -30,7 +30,7 @@ export const prosthetics = {
     typesTitle: 'Browse by device',
     path: '/prosthetics/upper-limb/',
     nav: 'Upper-limb prosthetics',
-    title: 'Upper-Limb Prosthetics Sourcing for Clinics | Rovkin Robotics',
+    title: 'Upper-Limb Prosthetics for Clinics | Rovkin Robotics',
     description:
       'Bionic hands, powered elbows and wrists, and partial-hand devices, sourced for licensed prosthetic clinics. Compare control types and what each maker requires.',
     h1: 'Hands, arms and fingers',
@@ -64,7 +64,7 @@ export const prosthetics = {
     typesTitle: 'Browse by device',
     path: '/prosthetics/lower-limb/',
     nav: 'Lower-limb prosthetics',
-    title: 'Lower-Limb Prosthetics Sourcing for Clinics | Rovkin Robotics',
+    title: 'Lower-Limb Prosthetics for Clinics | Rovkin Robotics',
     description:
       'Microprocessor and powered knees, ankles, feet, liners and connecting components, sourced for licensed prosthetic clinics in South Florida and across the US.',
     h1: 'Knees, ankles and feet',
@@ -108,7 +108,7 @@ export const categories = [
     operator: 'Run by the person using the wheelchair',
     title: 'Wheelchair-Mounted Robotic Arms | Rovkin Robotics',
     description:
-      'Assistive robotic arms that mount on a power wheelchair and run from its controls. How they work, what to check, and how Rovkin coordinates evaluation and purchase.',
+      'Assistive robotic arms that mount on a power wheelchair and run from its controls. How they work, what to check, and how Rovkin Robotics coordinates purchase.',
     h1: 'Assistive robotic arms',
     lead: 'A wheelchair-mounted arm lets someone with limited arm movement pick up a cup, press a lift button or open a door. It is an assistive device, not a replacement limb.',
     img: 'arm',

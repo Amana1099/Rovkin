@@ -118,5 +118,6 @@ ${urls.map((p) => `  <url><loc>${site.origin}${p.path}</loc>${lastmod(p)}<priori
 const agents = ['*', 'Googlebot', 'Bingbot', 'Google-Extended', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'Claude-SearchBot', 'Claude-User', 'ClaudeBot', 'PerplexityBot', 'Applebot-Extended'];
 await writeFile(join(out, 'robots.txt'), `${agents.map((a) => `User-agent: ${a}`).join('\n')}\nAllow: /\nDisallow: /api/\n\nSitemap: ${site.origin}/sitemap.xml\n`);
 await writeFile(join(out, 'llms.txt'), llmsTxt());
+await writeFile(join(out, `${site.indexNowKey}.txt`), site.indexNowKey);
 
 console.log(`Built ${pages.length} pages → ${relative(root, out)}/`);

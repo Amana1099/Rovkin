@@ -136,4 +136,5 @@ The home page film is `src/assets/video/life-back-*.mp4`, with a still picture f
 - Every page has its own title, description, canonical address and structured data. Questions and answers in the structured data must match the visible page, and a test compares them.
 - The official address is `https://rovkinrobotics.com`, set once in `src/site.mjs`. Canonicals, the sitemap, `robots.txt`, `llms.txt`, social tags and structured data all use it, on previews too. `netlify.toml` permanently redirects `www` and the old `rovkin-robotics.netlify.app` address to it, keeping the path and query. Tests fail if another address slips in.
 - `robots.txt` allows search engines and AI assistants. `llms.txt` gives assistants a plain-text map.
+- IndexNow tells Bing and other search engines about new and changed pages. The key file is written to the site root on every build. After a release is live, run `npm run indexnow`. Google doesn't use IndexNow.
 - Steps outside this repository (Search Console, Bing, business profiles) are in `LAUNCH-CHECKLIST.md`.
