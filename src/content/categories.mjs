@@ -141,7 +141,7 @@ export const categories = [
     define: ['What is powered patient transfer equipment?', 'It is equipment that moves a lying patient sideways from one surface to another, such as from a bed to a stretcher, using a motor and not staff muscle. Some systems slide a powered surface under the patient. Others grip the sheet and pull. Trained staff control every move.'],
     path: '/patient-transfer/',
     nav: 'Patient transfer',
-    short: 'Powered platforms and pull devices that move a patient sideways between bed, stretcher and imaging table.',
+    short: 'Powered platforms that move a patient sideways between bed, stretcher and imaging table.',
     operator: 'Run by trained care staff',
     title: 'Robotic Patient Transfer Equipment | Rovkin Robotics',
     description:

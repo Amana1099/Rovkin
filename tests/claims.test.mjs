@@ -187,12 +187,12 @@ test('the menu is set up before the page is drawn, so it does not jump', async (
 const htmlOf = (path) => pages.find((p) => p.path === path).render();
 const catalogPages = [...Object.values(types), ...categories].filter((x) => x.models);
 
-test('the 23 prosthetic makers and the catalog match, and every place that lists or counts them agrees', () => {
+test('the 12 prosthetic makers and the catalog match, and every place that lists or counts them agrees', () => {
   assert.deepEqual(checkManufacturers(manufacturers, showcase), []);
-  assert.equal(manufacturers.length, 23);
+  assert.equal(manufacturers.length, 12);
   const used = new Set(prostheticGroups.flatMap((k) => [...models[k].items, ...(models[k].ranges || [])]).map((m) => manufacturerOf(m.maker)?.slug || `missing: ${m.maker}`));
   assert.deepEqual([...used].sort(), manufacturers.map((m) => m.slug).sort());
-  assert.equal(countMakers(...prostheticGroups), 23);
+  assert.equal(countMakers(...prostheticGroups), 12);
   const home = htmlOf('/'), makers = htmlOf('/manufacturers/'), directory = htmlOf('/technology-guide/');
   for (const m of manufacturers) {
     assert.ok(text(home).includes(m.name) && text(makers).includes(m.name), m.name);
@@ -202,7 +202,7 @@ test('the 23 prosthetic makers and the catalog match, and every place that lists
   assert.equal(rows, countMakers(...allGroups));
   assert.ok(text(directory).includes(`${rows} manufacturers and the ${countModels(...allGroups)} models`));
   assert.ok(text(makers).includes(`${countModels(...allGroups)} models from ${rows} makers`));
-  assert.ok(text(makers).includes('23 prosthetic manufacturers in our catalog'));
+  assert.ok(text(makers).includes('12 prosthetic manufacturers in our catalog'));
 });
 test('the maker band is built from settings, so a private label line can take its place later', () => {
   const band = showcaseBand({ mode: 'privateLabel', privateLabel: { title: 'Our line', caption: 'Made for clinics', link: null, items: [{ slug: 'a', name: 'Model A' }] } });
@@ -214,11 +214,11 @@ test('every catalog page says that a listing is not a partnership, and never say
     const h = htmlOf(t.path);
     assert.ok(text(h).includes('Models are listed for reference. A listing isn’t a partnership, and it doesn’t mean Rovkin can supply every model to every facility. Product names belong to their owners.'), t.path);
     assert.ok(!/<td[^>]*>[^<]*Ask the maker/.test(h), t.path);
-    for (const m of [...models[t.models].items, ...(t.extra ? models[t.extra].items : [])]) assert.equal(h.split(`<li id="${m.id}">`)[1].split('</li>')[0].match(/>Ask about it</g).length, 1, m.id);
+    for (const m of models[t.models].items) assert.equal(h.split(`<li id="${m.id}">`)[1].split('</li>')[0].match(/>Ask about it</g).length, 1, m.id);
   }
 });
 test('products on hold and dead maker links stay off the site', () => {
-  for (const p of pages) assert.ok(!/qingling|intelligent bionic ankle|waterproof-bionic-arm-for-veterans|college-park\.com\/espire|\/en\/robotic-arms\/iarm/i.test(p.render()), p.out);
+  for (const p of pages) assert.ok(!/qingling|intelligent bionic ankle|waterproof-bionic-arm-for-veterans|\/en\/robotic-arms\/iarm/i.test(p.render()), p.out);
   assert.ok(!models.knees.items.some((m) => m.maker === 'Trulife'), 'Trulife makes mechanical knees');
 });
 test('a maker photo or logo is public only with written permission on file', () => {

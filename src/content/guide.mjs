@@ -9,7 +9,6 @@ export const kinds = {
   mpk: 'Microprocessor-controlled',
   powered: 'Powered',
   mech: 'Mechanical',
-  control: 'Control system',
   part: 'Component',
   auto: 'Autonomous vehicle',
   robotic: 'Robotic',

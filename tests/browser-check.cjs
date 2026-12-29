@@ -117,7 +117,7 @@ const toolbar = (text) => /\/\/deploy-preview-\d+--/.test(BASE) && /app\.netlify
       if ((await bar()) !== `0,${big}`) fail(`Header @${w} starts at ${await bar()}`);
       await s.evaluate(() => scrollTo(0, 1500)); await s.waitForTimeout(150);
       if ((await bar()) !== `0,${small}`) fail(`Header @${w} is ${await bar()} after scrolling`);
-      for (const a of ['/contact/?path=facility&category=upper-limb&model=X#inquiry', '/prosthetics/bionic-hands/#hero-arm', '/prosthetics/elbows-and-arms/#control-systems']) {
+      for (const a of ['/contact/?path=facility&category=upper-limb&model=X#inquiry', '/prosthetics/bionic-hands/#hero-arm', '/prosthetics/elbows-and-arms/#espire']) {
         await s.goto(BASE + a); await s.waitForTimeout(250);
         const top = await s.evaluate(() => document.querySelector(location.hash).getBoundingClientRect().top);
         if (top < small || top > h / 2) fail(`${a} @${w} stops at ${top}, behind the header or too low`);
@@ -161,7 +161,7 @@ const toolbar = (text) => /\/\/deploy-preview-\d+--/.test(BASE) && /app\.netlify
     const p = await open(); await p.goto(BASE + '/');
     const band = (q) => q.evaluate(() => ({ moves: document.querySelector('.marquee').classList.contains('moves'), x: document.querySelector('.marquee-track').getBoundingClientRect().x, names: document.querySelectorAll('.marquee-run:not([aria-hidden]) li').length, scrolls: getComputedStyle(document.querySelector('.marquee')).overflowX }));
     const a = await band(p); await p.waitForTimeout(500); const b = await band(p);
-    if (!a.moves || b.x >= a.x || a.names !== 23) fail(`Maker band: ${JSON.stringify([a, b])}`);
+    if (!a.moves || b.x >= a.x || a.names !== 12) fail(`Maker band: ${JSON.stringify([a, b])}`);
     await p.click('.marquee-toggle'); await p.mouse.move(10, 10); const c = await band(p); await p.waitForTimeout(400); const d = await band(p);
     if (c.x !== d.x || !/^Play/.test(await p.textContent('.marquee-toggle'))) fail('Pause does not stop the maker band');
     // Sections start hidden only below the first screen, and every one of them ends up visible
@@ -192,7 +192,7 @@ const toolbar = (text) => /\/\/deploy-preview-\d+--/.test(BASE) && /app\.netlify
         if (cut.length) fail(`Cropped on ${name} ${path}: ${[...new Set(cut)].join(', ')}`);
       }
     }
-    console.log('Home page: buttons above the fold, band of 23 makers moves and pauses, phone bar comes and goes, sections rise once, nothing cropped');
+    console.log('Home page: buttons above the fold, band of 12 makers moves and pauses, phone bar comes and goes, sections rise once, nothing cropped');
   };
 
   // 4. Form. Runs the real endpoint code in this process, with a stand-in for Formspree. No inquiry ever leaves this machine.

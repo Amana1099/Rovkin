@@ -13,25 +13,14 @@ export const manufacturers = [
   m('ossur', 'Össur', 'https://www.ossur.com/'),
   m('ottobock', 'Ottobock', 'https://www.ottobock.com/'),
   m('blatchford', 'Blatchford', 'https://www.blatchfordmobility.com/'),
-  m('fillauer', 'Fillauer', 'https://fillauer.com/'),
   m('proteor-usa', 'PROTEOR USA', 'https://us.proteor.com/'),
-  m('willowwood', 'WillowWood', 'https://willowwood.com/'),
-  m('brainco', 'BrainCo / BrainRobotics', 'https://www.brainrobotics.com/', ['BrainCo', 'BrainRobotics']),
-  m('coapt', 'Coapt', 'https://coaptengineering.com/'),
-  m('mobius-bionics', 'Mobius Bionics', 'https://mobiusbionics.com/'),
+  m('brainco', 'BrainCo', 'https://www.brainco.tech/'),
   m('naked-prosthetics', 'Naked Prosthetics', 'https://www.ossur.com/'),
   m('open-bionics', 'Open Bionics', 'https://openbionics.com/'),
-  m('psyonic', 'PSYONIC', 'https://www.psyonic.io/'),
   m('steeper', 'Steeper', 'https://www.steepergroup.com/'),
   m('taska', 'TASKA Prosthetics', 'https://www.taskaprosthetics.com/'),
   m('covvi', 'COVVI', 'https://www.covvi.com/'),
-  m('point-designs', 'Point Designs', 'https://pointdesigns.com/'),
-  m('ibt', 'Infinite Biomedical Technologies', 'https://www.i-biomed.com/', undefined, { mark: 'Infinite Biomedical Technologies (IBT)' }),
-  m('college-park', 'College Park Industries', 'https://www.college-park.com/'),
   m('lindhe-xtend', 'Lindhe Xtend', 'https://www.lindhextend.com/'),
-  m('alps-south', 'ALPS South', 'https://easyliner.com/'),
-  m('anclote', 'Anclote Manufacturing', 'https://anclote.net/'),
-  m('stg-usa', 'ST&G USA', 'https://www.stngco.com/'),
   m('trulife', 'Trulife', 'https://trulife.com/'),
 ];
 
@@ -46,7 +35,7 @@ export const showcase = {
   privateLabel: { title: '', caption: '', link: null, items: [] },
 };
 
-/** The short maker name used across the site: "Steeper, formerly College Park" becomes "Steeper". */
+/** The short maker name used across the site: "Naked Prosthetics, an Össur line" becomes "Naked Prosthetics". */
 export const makerBase = (maker) => maker.split(/ \(|, /)[0];
 const byMaker = new Map(manufacturers.flatMap((x) => x.makers.map((name) => [name, x])));
 /** The catalog entry for a model's maker, or undefined for companies outside prosthetics. */

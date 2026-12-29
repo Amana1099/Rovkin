@@ -1,51 +1,51 @@
 {
  "/": {
   "date": "2026-12-28",
-  "print": "71d14a3ed1a8"
+  "print": "916464b665c7"
  },
  "/prosthetics/": {
   "date": "2026-12-28",
-  "print": "0ca3f4cb9c12"
+  "print": "803f3a156f0b"
  },
  "/prosthetics/upper-limb/": {
   "date": "2026-12-28",
-  "print": "49b04647aca5"
+  "print": "9582103f06f2"
  },
  "/prosthetics/lower-limb/": {
   "date": "2026-12-28",
-  "print": "5a65c96e9d7c"
+  "print": "b1f8e797aa16"
  },
  "/prosthetics/bionic-hands/": {
   "date": "2026-12-28",
-  "print": "e49425da6b36"
+  "print": "737a49ead0e9"
  },
  "/prosthetics/electric-hooks/": {
   "date": "2026-12-28",
-  "print": "96de285d8789"
+  "print": "27f60b5c9d9f"
  },
  "/prosthetics/elbows-and-arms/": {
   "date": "2026-12-28",
-  "print": "c742d300b6aa"
+  "print": "d0b469644854"
  },
  "/prosthetics/partial-hand-and-fingers/": {
   "date": "2026-12-28",
-  "print": "7d404c7a6784"
+  "print": "8becdd2ef429"
  },
  "/prosthetics/microprocessor-knees/": {
   "date": "2026-12-28",
-  "print": "80e331bdfe6b"
+  "print": "add05d953329"
  },
  "/prosthetics/ankles-and-feet/": {
   "date": "2026-12-28",
-  "print": "a5baf5cd1220"
+  "print": "84424d25db92"
  },
  "/prosthetics/liners-and-suspension/": {
   "date": "2026-12-28",
-  "print": "79d0e3db1b5b"
+  "print": "53776e919957"
  },
  "/rehabilitation-robotics/gait-and-exoskeletons/": {
   "date": "2026-12-28",
-  "print": "108b98e8ebbd"
+  "print": "916050c5a05e"
  },
  "/rehabilitation-robotics/hand-and-arm-therapy/": {
   "date": "2026-12-28",
@@ -57,7 +57,7 @@
  },
  "/transport/": {
   "date": "2026-12-28",
-  "print": "a3ed53e37524"
+  "print": "50a1c5785722"
  },
  "/medical-robotics/": {
   "date": "2026-12-24",
@@ -69,15 +69,15 @@
  },
  "/patient-transfer/": {
   "date": "2026-12-28",
-  "print": "8dac0fb1c8c6"
+  "print": "1bebf75b3e2c"
  },
  "/hospital-logistics/": {
   "date": "2026-12-28",
-  "print": "dc0ea92ed9d5"
+  "print": "12cd4e5c3211"
  },
  "/rehabilitation-robotics/": {
   "date": "2026-12-28",
-  "print": "3ab96e954aa2"
+  "print": "198107d9ee74"
  },
  "/medical-humanoids/": {
   "date": "2026-12-28",
@@ -109,31 +109,31 @@
  },
  "/guides/microprocessor-vs-powered-vs-mechanical-knees/": {
   "date": "2026-12-28",
-  "print": "b16370102456"
+  "print": "7f4266257f49"
  },
  "/guides/myoelectric-vs-body-powered/": {
-  "date": "2026-12-24",
-  "print": "12748bd2e98d"
+  "date": "2026-12-28",
+  "print": "c547e2946db6"
  },
  "/guides/prosthetic-k-levels/": {
   "date": "2026-12-28",
-  "print": "bd12bba744b3"
+  "print": "24ca65547fd3"
  },
  "/guides/fda-registered-cleared-approved/": {
   "date": "2026-12-24",
   "print": "76aed98d7735"
  },
  "/guides/patient-transfer-equipment-evaluation/": {
-  "date": "2026-12-24",
-  "print": "b63f13c3f447"
+  "date": "2026-12-28",
+  "print": "4aca6ea473c3"
  },
  "/guides/hospital-robot-pilot-plan/": {
   "date": "2026-12-24",
   "print": "7a91d7465a7b"
  },
  "/guides/sourcing-prosthetics-from-several-makers/": {
-  "date": "2026-12-27",
-  "print": "a0004e025b0b"
+  "date": "2026-12-28",
+  "print": "63b1ac334e3d"
  },
  "/faq/": {
   "date": "2026-12-24",
@@ -149,11 +149,11 @@
  },
  "/manufacturers/": {
   "date": "2026-12-28",
-  "print": "11c6faf64b16"
+  "print": "4cafc926a2a8"
  },
  "/technology-guide/": {
   "date": "2026-12-28",
-  "print": "df1fdebbdc65"
+  "print": "4ab0d66a70eb"
  },
  "/about/": {
   "date": "2026-12-24",

@@ -67,13 +67,6 @@ export const models = {
         photo: photo('ottobock-michelangelo', 'Ottobock Michelangelo hand', 'Ottobock'),
       },
       {
-        id: 'ability-hand', name: 'Ability Hand', maker: 'PSYONIC', kind: 'myo',
-        cells: [null, '490 g', '32 (19 preset)', 'IP64'],
-        text: 'Fingertip pressure sensors trigger a vibration on the user’s arm, so grip can be felt as well as seen.',
-        url: 'https://www.psyonic.io/ability-hand',
-        photo: photo('psyonic-ability-hand', 'PSYONIC Ability Hand', 'PSYONIC'),
-      },
-      {
         id: 'taska-cx', name: 'TASKA CX', maker: 'TASKA Prosthetics', kind: 'myo',
         cells: ['Small, medium', 'From 430 g', null, 'IP67'],
         text: 'The smaller of TASKA’s two hands. Whether the wrist is also sealed depends on the connection the clinic chooses.',
@@ -123,12 +116,6 @@ export const models = {
     cols: ['Grip force', 'Opening', 'Weight', 'Water rating'],
     items: [
       {
-        id: 'mc-etd2', name: 'MC ETD2', maker: 'Fillauer (Motion Control)', kind: 'myo',
-        cells: [null, null, null, 'IPX7'],
-        text: 'Electric split hook with an onboard processor, offered with flexion and powered-flexion wrists. The maker warns that the quick-disconnect wrist itself is not water resistant.',
-        url: 'https://fillauer.com/product/etd2-with-multi-flex-wrist/',
-      },
-      {
         id: 'axonhook', name: 'AxonHook', maker: 'Ottobock', kind: 'myo',
         cells: ['110 N', '130 mm', '440 g', null],
         text: 'Two-finger gripper for the Axon-Bus system. A user can switch between it and the Michelangelo hand in one step.',
@@ -148,47 +135,16 @@ export const models = {
     cols: ['Level of limb loss', 'Published lift', 'Weight', 'Water'],
     items: [
       {
-        id: 'utah-arm', name: 'Utah Arm 3+', maker: 'Fillauer (Motion Control)', kind: 'myo',
-        cells: ['Above the elbow', null, null, 'Not water resistant'],
-        text: 'Myoelectric elbow with microprocessor control, sold to trained O&P professionals. Fillauer’s user guide says to keep the elbow away from moisture.',
-        url: 'https://fillauer.com/product/utah-arm-3-package/',
-      },
-      {
         id: 'dynamicarm-plus', name: 'DynamicArm Plus', maker: 'Ottobock', kind: 'myo',
         cells: ['Above the elbow or higher', 'Up to 11 lb (5 kg)', null, null],
         text: 'Electrically driven elbow that works with Ottobock’s hands and grippers.',
         url: 'https://www.ottobock.com/en-us/product/12K110N-60898',
       },
       {
-        id: 'luke-arm', name: 'LUKE arm', maker: 'Mobius Bionics', kind: 'powered',
-        cells: ['Below elbow, above elbow, shoulder', null, '1.4, 3.4 or 4.7 kg', 'Light rain and fine dust'],
-        text: 'Modular arm in three configurations. The shoulder version has ten powered joints.',
-        url: 'https://mobiusbionics.com/luke-arm/',
-      },
-      {
-        id: 'espire', name: 'Espire Elbow (Pro and Hybrid)', maker: 'Steeper, formerly College Park', kind: 'powered',
+        id: 'espire', name: 'Espire Elbow (Pro and Hybrid)', maker: 'Steeper', kind: 'powered',
         cells: ['Above the elbow', '10 lb (4.5 kg) active lift', null, null],
         text: 'Powered elbow with a published overall load limit of 25 lb (11.3 kg). Steeper took over the line in 2020, so confirm who supports existing units.',
         url: 'https://www.steepergroup.com/prosthetics/upper-limb-prosthetics/espire%E2%84%A2-elbow/',
-      },
-    ],
-  },
-
-  // ------------------------------------------------------------ Control systems, shown on the elbows page
-  control: {
-    cols: ['How it reads the muscles', 'Electrodes', 'Works with'],
-    items: [
-      {
-        id: 'coapt', name: 'Complete Control Gen2', maker: 'Coapt', kind: 'control', checked: NEW,
-        cells: ['Pattern recognition', '8 pairs, plus one reference', 'Hands, wrists and elbows from other makers'],
-        text: 'Reads the pattern of several muscles at once and drives hands, wrists and elbows from other makers. Coapt says exact electrode placement matters less than with single-site control.',
-        url: 'https://coaptengineering.com/technology',
-      },
-      {
-        id: 'ibt-glide', name: 'Glide', maker: 'Infinite Biomedical Technologies', kind: 'control', checked: NEW,
-        cells: ['Directional control', '2 to 8', 'Hands, wrists and elbows on its compatibility list'],
-        text: 'Directional myoelectric control. IBT publishes a compatibility list, with some power systems and wrists left out, so check it against the hand and wrist you plan to use.',
-        url: 'https://www.i-biomed.com/glide',
       },
     ],
   },
@@ -220,30 +176,6 @@ export const models = {
         cells: ['At or near the knuckle', 'Positioned by the user, no motor', 'Index to small finger'],
         text: 'A finger that locks in stepped positions and releases with a latch. It can be combined with the three Driver devices.',
         url: 'https://www.ossur.com/en-au/prosthetics/upper-limb/griplock-finger',
-      },
-      {
-        id: 'point-digit', name: 'Point Digit', maker: 'Point Designs', kind: 'mech', checked: NEW,
-        cells: ['At or near the knuckle', 'Set by the user, 7 to 11 locking positions, no motor', 'Index to small finger'],
-        text: 'Titanium finger with a ratchet that locks as it bends and a spring that straightens it again. A smaller version, the Point Digit mini, is also listed.',
-        url: 'https://pointdesigns.com/product/point-digit/',
-      },
-      {
-        id: 'point-thumb', name: 'Point Thumb', maker: 'Point Designs', kind: 'mech', checked: NEW,
-        cells: ['Thumb, at or near the knuckle', 'Set by the user, 11 locking positions, no motor', 'Thumb'],
-        text: 'Titanium thumb with the same kind of ratchet. A separate version for bone-anchored implants has its own instructions and limits.',
-        url: 'https://pointdesigns.com/product/point-thumb/',
-      },
-      {
-        id: 'point-partial', name: 'Point Partial', maker: 'Point Designs', kind: 'mech', checked: NEW,
-        cells: ['At or near the middle joint of a finger', 'Set by the user, 7 locking positions, no motor', 'Fingers'],
-        text: 'Shorter titanium finger for someone who keeps more of the finger than the Point Digit is made for.',
-        url: 'https://pointdesigns.com/product/point-partial/',
-      },
-      {
-        id: 'point-pivot-plus', name: 'Point Pivot+', maker: 'Point Designs', kind: 'mech', checked: NEW,
-        cells: ['Thumb, at or near its base', 'Set by the user, 19 side-to-side and 3 rotation positions', 'Thumb'],
-        text: 'A titanium mounting accessory, not a thumb by itself. It lets a prosthetic thumb swing and turn to meet the fingers.',
-        url: 'https://pointdesigns.com/product/point-pivot-plus/',
       },
       {
         id: 'i-digits-quantum', name: 'i-Digits Quantum', maker: 'Össur', kind: 'myo',
@@ -283,12 +215,6 @@ export const models = {
         url: 'https://www.ossur.com/en-us/prosthetics/knees/navii',
       },
       {
-        id: 'kneuro', name: 'Kneuro', maker: 'BrainRobotics', kind: 'mpk',
-        cells: ['330 lb (150 kg)', 'IP67, fresh water', 'About 5 days', 'K2 to K4'],
-        text: 'Hydraulic knee from Austin, Texas, with a published unit weight of 3.53 lb (1.6 kg). It charges by USB-C, and the maker lists step-over-step stair climbing.',
-        url: 'https://www.brainrobotics.com/kneuro',
-      },
-      {
         id: 'power-knee', name: 'Power Knee', maker: 'Össur', kind: 'powered',
         cells: ['256 lb (116 kg)', 'IP54, fresh water', 'About 25 hours across 2 batteries', 'K2, K3'],
         text: 'The one motor-driven knee on this list. It lifts and swings the leg instead of only controlling resistance.',
@@ -323,12 +249,6 @@ export const models = {
         cells: ['275 lb (220 lb for high activity)', 'IP67, fresh water', '24 hours each, 2 included', 'K2 to K4'],
         text: 'Comes with two interchangeable batteries. The maker says to keep it out of salt and chlorinated water.',
         url: 'https://us.proteor.com/knees/plie-3/',
-      },
-      {
-        id: 'cp-icon', name: 'Icon', maker: 'College Park Industries', kind: 'mpk', checked: NEW,
-        cells: ['330 lb (150 kg)', 'IP68, fresh water', 'At least 3 days, normal use', 'K2 to K4'],
-        text: 'Microprocessor knee that the clinician sets up in the maker’s Stride Studio app. The user guide allows fresh water to 2 meters for an hour.',
-        url: 'https://www.college-park.com/icon',
       },
     ],
   },
@@ -374,30 +294,6 @@ export const models = {
         url: 'https://www.ottobock.com/en-us/product/1C50-61073',
       },
       {
-        id: 'meta-core', name: 'META Core', maker: 'WillowWood', kind: 'mech',
-        cells: ['Composite springs', '365 lb (166 kg)', null, null],
-        text: 'One of a family of META feet. It has the highest published weight limit on this page.',
-        url: 'https://willowwood.com/product/meta-core/',
-      },
-      {
-        id: 'allpro-xts', name: 'AllPro XTS', maker: 'Fillauer', kind: 'mech',
-        cells: ['Composite springs', '275 lb (125 kg)', 'K3, K4', null],
-        text: 'For moderate to very high activity, from daily walking to sport.',
-        url: 'https://media.fillauer.com/website-content/2025/03/M094-All-Languages.pdf',
-      },
-      {
-        id: 'cp-soleus', name: 'Soleus', maker: 'College Park Industries', kind: 'mech', checked: NEW,
-        cells: ['Composite springs', '220 to 275 lb, by foot size', 'Moderate to high impact', '21 to 30 cm'],
-        text: 'Linked composite springs that respond in three stages, with about 10 mm of vertical give. The limit is 220 lb up to 24 cm, 250 lb at 25 and 26 cm, and 275 lb from 27 cm.',
-        url: 'https://www.college-park.com/soleus',
-      },
-      {
-        id: 'cp-odyssey-k3', name: 'Odyssey K3', maker: 'College Park Industries', kind: 'mech', checked: NEW,
-        cells: ['Hydraulic ankle, no electronics', '275 lb (125 kg)', 'K3, low to moderate impact', '21 to 30 cm'],
-        text: 'A curved hydraulic ankle over a carbon-fiber base. The ankle moves 9° down and 3° up.',
-        url: 'https://www.college-park.com/lower-limb/prosthetic-feet/odysseyk3',
-      },
-      {
         id: 'xtend-foot-fri', name: 'Xtend Foot Fri', maker: 'Lindhe Xtend', kind: 'mech', checked: NEW,
         cells: ['Glass and carbon fiber', '130 to 330 lb, by category', 'Not for running', '23 to 29 cm'],
         text: 'Made for uneven ground. The limit includes anything the person carries, and the foot is set for a 10 mm heel.',
@@ -418,7 +314,6 @@ export const models = {
     ],
     ranges: [
       { id: 'proteor-feet', name: 'Foot portfolio', maker: 'PROTEOR USA', text: 'The full range of feet, including the RUSH family and children’s sizes.', url: 'https://us.proteor.com/feet/' },
-      { id: 'stg-feet', name: 'Feet catalog', maker: 'ST&G USA', text: 'The full range of feet, including the ToeFlex and Dynamic Step.', url: 'https://stngco.com/prosthetics/foot/' },
     ],
   },
 
@@ -445,34 +340,10 @@ export const models = {
         url: 'https://www.ossur.com/en-gb/prosthetics/liners/iceross-upper-x-locking',
       },
       {
-        id: 'alpha-silicone', name: 'ALPHA Silicone', maker: 'WillowWood', kind: 'part',
-        cells: ['Platinum-cured silicone', null, null],
-        text: 'Silicone with vitamin E and skin conditioners added.',
-        url: 'https://willowwood.com/product-category/products/liners/alpha-silicone/',
-      },
-      {
-        id: 'alpha-hybrid', name: 'ALPHA Hybrid', maker: 'WillowWood', kind: 'part',
-        cells: ['Gel reinforced with aramid fiber', null, null],
-        text: 'Part of WillowWood’s gel (TPE) family, which also includes Classic, Duo, Basic and SmartTemp.',
-        url: 'https://willowwood.com/product/alpha-hybrid-akl/',
-      },
-      {
         id: 'skeo', name: 'Skeo and Skeo Unique', maker: 'Ottobock', kind: 'part',
         cells: ['Silicone', 'Above and below knee', 'Several systems, by model'],
         text: 'Skeo Unique is made to order from a scan or cast. Ottobock also makes Caleo (TPE) and Uneo (polyurethane) liners.',
         url: 'https://shop.ottobock.us/Prosthetics/Lower-Limb-Prosthetics/Socket-Technologies-Liners/Liners/c/1601',
-      },
-      {
-        id: 'alps-superior-performance', name: 'Superior Performance Liner', maker: 'ALPS South', kind: 'part', checked: NEW,
-        cells: ['Gel (GripGel)', 'Below and above knee', 'Locking pin, or cushion'],
-        text: 'Even thickness of 3 mm or 6 mm, with extra gel at the end of the limb. ALPS lists other gels under the same name, so say which one you want.',
-        url: 'https://easyliner.com/prosthetic-liners/superior-performance-liner/',
-      },
-      {
-        id: 'alps-easyliner', name: 'EasyLiner', maker: 'ALPS South', kind: 'part', checked: NEW,
-        cells: ['Gel (EasyGel)', 'Below and above knee', 'Locking pin, or cushion'],
-        text: 'Comes in 3, 6 and 9 mm, and in a version that goes from 3 to 6 mm. The locking version has a reinforced end to limit stretch.',
-        url: 'https://easyliner.com/prosthetic-liners/',
       },
       {
         id: 'xtend-connect', name: 'Prosthetic Quick Change Adapter (Xtend Connect)', maker: 'Lindhe Xtend', kind: 'part', checked: NEW,
@@ -480,10 +351,6 @@ export const models = {
         text: 'Lets the user take the prosthesis apart to change feet or trousers, or to pack it. Rated to 330 lb (150 kg), or 220 lb (100 kg) for intensive sport.',
         url: 'https://www.lindhextend.com/en/products/prosthetic-quick-change-adapter',
       },
-    ],
-    ranges: [
-      { id: 'anclote-vacuum', name: 'Elevated Vacuum & Suspension Components', maker: 'Anclote Manufacturing', text: 'A hand-operated vacuum pump that needs no battery, with the plates and cushions that go with it.', url: 'https://anclote.net/' },
-      { id: 'stg-suspension', name: 'Suspension Systems & Liners', maker: 'ST&G USA', text: 'Silicone liners for above and below the knee, with locks, valves and sleeves.', url: 'https://www.stngco.com/' },
     ],
   },
 
@@ -497,12 +364,6 @@ export const models = {
         text: 'Rolls into place beside the bed and completes the move at the press of a button. The maker says it is working to raise the weight limit. First US hospital site announced in 2026.',
         url: 'https://www.ableinnovations.com/alta-platform',
       },
-      {
-        id: 'simpull', name: 'SimPull', maker: 'The Patient Company', kind: 'powered',
-        cells: ['500 lb', 'Pulls the sheet under the patient', 'One or two, depending on the source'],
-        text: 'Works with sheets the hospital already uses. The maker’s own materials describe both one-person and two-person use, so agree the staffing rule with your safe-handling lead.',
-        url: 'https://thepatientcompany.com/simpull',
-      },
     ],
   },
 
@@ -515,18 +376,6 @@ export const models = {
         cells: ['Medications, specimens', '164 L in 4 compartments', 'PIN, plus optional fingerprint', '10 hours'],
         text: 'Steel cabinet with four compartments that lock separately, so one run can serve several units.',
         url: 'https://aethon.com/zena-rx/',
-      },
-      {
-        id: 'relayrx', name: 'RelayRx', maker: 'Relay Robotics', kind: 'auto',
-        cells: ['Medications, specimens', '41 L (10 gal) bin', 'Staff badge', null],
-        text: 'Compact robot with one lockable bin. It rides elevators on its own once they have been connected.',
-        url: 'https://relayrobotics.com/relay-delivery-robots-for-hospitals',
-      },
-      {
-        id: 'moxi', name: 'Moxi', maker: 'Diligent Robotics, a Serve Robotics company', kind: 'auto',
-        cells: ['Pickups and drop-offs', null, null, null],
-        text: 'Has an arm, so it can press elevator buttons and open doors. Used for medications, lab samples and supplies.',
-        url: 'https://www.diligentrobots.com/moxi',
       },
       {
         id: 't3', name: 'T3 and T3XL', maker: 'ST Engineering Aethon', kind: 'auto',
@@ -558,24 +407,6 @@ export const models = {
         cells: ['Clinic, over ground', '1.35 to 2 m', '135 kg (297 lb)', 'Gait and balance training'],
         text: 'Mobile body-weight support that follows the patient, so therapy isn’t tied to a treadmill or ceiling track.',
         url: 'https://www.hocoma.com/us/solutions/andago/technical-data-sheet/',
-      },
-      {
-        id: 'eksonr', name: 'EksoNR', maker: 'Ekso Bionics', kind: 'robotic',
-        cells: ['Clinic', '5′0″ to 6′4″', '220 lb', 'Stroke, brain injury, MS, some spinal cord injuries'],
-        text: 'Wearable exoskeleton for walking practice with a therapist beside the patient.',
-        url: 'https://eksobionics.com/eksonr/',
-      },
-      {
-        id: 'indego-therapy', name: 'Ekso Indego Therapy', maker: 'Ekso Bionics', kind: 'robotic',
-        cells: ['Clinic', '5′1″ to 6′3″', '250 lb', 'Stroke, spinal cord injury'],
-        text: 'Modular exoskeleton weighing 39 lb assembled. Femur length and hip width limits also apply.',
-        url: 'https://eksobionics.com/ekso-indego-therapy/',
-      },
-      {
-        id: 'indego-personal', name: 'Ekso Indego Personal', maker: 'Ekso Bionics', kind: 'robotic',
-        cells: ['Home and community', '5′1″ to 6′3″', '250 lb', 'Spinal cord injury, T3 to L5'],
-        text: 'Personal version of the Indego. Eligibility is decided case by case.',
-        url: 'https://eksobionics.com/ekso-indego-personal/',
       },
       {
         id: 'rewalk-7', name: 'ReWalk 7', maker: 'Lifeward', kind: 'robotic',
@@ -693,7 +524,7 @@ export const models = {
 export const countModels = (...keys) => keys.reduce((n, k) => n + models[k].items.length, 0);
 export const countMakers = (...keys) => new Set(keys.flatMap((k) => [...models[k].items, ...(models[k].ranges || [])].map((m) => manufacturerOf(m.maker)?.name || makerBase(m.maker)))).size;
 export const allGroups = Object.keys(models);
-export const prostheticGroups = ['hands', 'hooks', 'elbows', 'control', 'partial', 'knees', 'feet', 'liners'];
+export const prostheticGroups = ['hands', 'hooks', 'elbows', 'partial', 'knees', 'feet', 'liners'];
 
 /** Build gate: complete entries only, and no maker photo without a clear answer on permission. */
 const CLAIM = /\b(?:best|leading|FDA|cleared|approved)\b/i;

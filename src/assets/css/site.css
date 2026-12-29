@@ -222,14 +222,14 @@ h2 + .section-lead { margin-top: 18px; }
 .marquee { overflow-x: auto; margin-block: 18px 12px; scrollbar-width: thin; }
 .marquee:focus-visible { outline-offset: -3px; }
 .marquee-track { display: flex; width: max-content; }
-.marquee-run { list-style: none; display: flex; align-items: center; }
+.marquee-run { list-style: none; display: flex; align-items: center; justify-content: space-around; min-width: 100vw; } /* never narrower than the screen, so the loop has no gap */
 .marquee-run[aria-hidden] { display: none; }
 .mark { display: flex; align-items: center; color: var(--ink); font: 600 clamp(19px, 1.6vw, 23px)/1.2 var(--head); letter-spacing: -0.02em; white-space: nowrap; }
 .mark img { width: auto; height: 34px; }
 .marquee .mark { padding: 12px clamp(20px, 2.4vw, 36px); border-right: 1px solid var(--line); }
 .marquee.moves { overflow: hidden; }
 .marquee.moves .marquee-run[aria-hidden] { display: flex; }
-.marquee.moves .marquee-track { animation: slide 80s linear infinite; }
+.marquee.moves .marquee-track { animation: slide 45s linear infinite; }
 .marquee.moves:hover .marquee-track, .marquee.moves:focus .marquee-track, .marquee.paused .marquee-track { animation-play-state: paused; }
 .marquee-toggle { min-height: 36px; padding: 5px 14px; font: 500 14px var(--body); color: var(--ink); background: none; border: 1px solid #6B7C88; border-radius: 7px; cursor: pointer; }
 .marquee-toggle:hover { background: var(--ink); color: var(--white); }
@@ -264,6 +264,10 @@ h2 + .section-lead { margin-top: 18px; }
 .lineup-card h3 { font-size: 20px; }
 .lineup-card .by { margin-bottom: 8px; }
 .lineup-card .model-links { margin-top: auto; font-size: 16px; }
+.lineup-all { display: flex; }
+.lineup-all a { flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 8px; padding: clamp(18px, 2vw, 26px); border-radius: 8px; background: var(--ink); color: var(--white); font: 600 20px/1.3 var(--head); text-decoration: none; }
+.lineup-all .n { margin-bottom: auto; font-size: clamp(44px, 5vw, 68px); line-height: 1; color: var(--signal); }
+.lineup-all a:hover { background: var(--teal); }
 .quick-h { margin: clamp(40px, 4.4vw, 60px) 0 14px; }
 .quick { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
 .quick a { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 9px 16px; border: 1px solid #A9B8C1; border-radius: 8px; background: var(--white); color: var(--ink); font-weight: 600; text-decoration: none; }
@@ -462,8 +466,9 @@ h2 + .tiles, .section-lead + .tiles { margin-top: clamp(28px, 3vw, 40px); }
 .model-list.ranges { margin-top: 20px; }
 .model-list.ranges li { border-top: 1px solid var(--line); }
 .model-list h4 { margin: 0; font: 600 19px/1.25 var(--head); letter-spacing: -0.015em; }
-.subgroup { margin-top: var(--space); }
-.subgroup .model-list { margin-top: clamp(32px, 3.6vw, 48px); }
+/* A lone last entry takes the whole row, so no half of the grid stays empty. */
+.model-list:not(.cards) > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.model-list:not(.cards) > li:last-child:nth-child(odd) > p { max-width: 72ch; }
 @media (max-width: 1000px) { .model-list.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* Keeps names level when only some of the cards have a photo credit. */
 @media (min-width: 561px) { .model-list figure:not(:has(figcaption))::after { content: '\00a0'; display: block; font-size: 14px; margin-top: 6px; } }

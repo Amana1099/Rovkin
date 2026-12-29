@@ -2,11 +2,11 @@ import { site, tel, mailto } from './site.mjs';
 import {
   layout, pageHero, btn, more, pic, table, checks, faq, contactBand, inquiryUrl, inquiryForm, esc, longDate, imageUrl,
   recordsTable, rolesTable, publishedCredentials, modelSections, definition, CONSULT, isTall,
-  modelFrame, askUrl, showcaseBand, makerRoster, makerName, scene, samBand, samPortrait, samBio, DISCLAIMER,
+  modelFrame, askUrl, showcaseBand, makerRoster, makerName, scene, samBand, samPortrait, samBio, DISCLAIMER, countLabel,
   breadcrumbJsonLd, serviceJsonLd, faqJsonLd, articleJsonLd, modelsJsonLd,
 } from './partials.mjs';
 import { prosthetics, categories, byKey } from './content/categories.mjs';
-import { types, groupsOf, typeCount } from './content/types.mjs';
+import { types, typeCount, word } from './content/types.mjs';
 import { models, checkedOn, countModels, countMakers, allGroups } from './content/models.mjs';
 import { manufacturers as prostheticMakers, manufacturerOf, showcase } from './content/manufacturers.mjs';
 import { heroPhoto, moments } from './content/moments.mjs';
@@ -31,7 +31,7 @@ const tile = (c, { cls = '', note = c.operator || '' } = {}) => `<a class="tile$
         ${pic(c.img, '', { cls: isTall(c.img) ? 'tall' : '', sizes: cls.includes('wide') ? '(max-width: 760px) 100vw, 50vw' : '(max-width: 620px) 100vw, 34vw' })}
         <div class="tile-body"><h3>${c.nav}</h3><p>${c.short}</p>${note ? `<p class="op">${note}</p>` : ''}</div>
       </a>`;
-const typeTile = (k) => tile(types[k], { note: `${typeCount(types[k])} models compared` });
+const typeTile = (k) => tile(types[k], { note: countLabel(typeCount(types[k])) });
 const typeTiles = (keys, title, lead = '') => `
 <section class="section" aria-labelledby="browse">
   <div class="wrap">
@@ -57,9 +57,11 @@ const hubs = {
 };
 
 // ---------------------------------------------------------------- HOME
-// The eight models on the home page, in this order. Names, makers and photos come from models.mjs.
-const LINEUP = ['brainco-bionic-hand', 'covvi-hand', 'i-limb-quantum', 'bebionic', 'ability-hand', 'taska-handgen2', 'hero-arm', 'michelangelo'];
+// The models on the home page, in this order. Names, makers and photos come from models.mjs.
+// A link to the full list closes the grid, so an odd number leaves no empty space.
+const LINEUP = ['brainco-bionic-hand', 'covvi-hand', 'i-limb-quantum', 'bebionic', 'taska-handgen2', 'hero-arm', 'michelangelo'];
 const lineup = LINEUP.map((id) => models.hands.items.find((m) => m.id === id));
+const lineupWord = word(lineup.length).replace(/^./, (c) => c.toUpperCase());
 
 const momentCard = (m) => `<li><a class="moment" href="${m.link[0]}">
         <div class="ratio-43">${scene(m, { sizes: '(max-width: 620px) 100vw, 50vw' })}</div>
@@ -110,10 +112,11 @@ ${showcaseBand(showcase)}
   <div class="wrap">
     <div class="head-row">
       <h2 id="lineup-h">Featured Prosthetic Lineup</h2>
-      <p class="section-lead">Eight of the ${countModels('hands')} bionic hands we compare, by size, weight, grips and water rating. ${more(types.hands.path, 'Compare all of them')}</p>
+      <p class="section-lead">${lineupWord} of the ${countModels('hands')} bionic hands we compare, by size, weight, grips and water rating.</p>
     </div>
     <ul class="lineup">
       ${lineup.map(lineupCard).join('\n      ')}
+      <li class="lineup-all"><a href="${types.hands.path}"><span class="n">${countModels('hands')}</span> <span>bionic hands, compared side by side</span><span aria-hidden="true">→</span></a></li>
     </ul>
     <h3 class="quick-h">Every prosthetic category</h3>
     <ul class="quick">${[...prosthetics.upper.types, ...prosthetics.lower.types].map((k) => `<li><a href="${types[k].path}">${types[k].nav} <span>${typeCount(types[k])}<span class="visually-hidden"> models</span></span></a></li>`).join('')}</ul>
@@ -219,7 +222,7 @@ function solution(c, { crumbs, section }) {
     updated: c.models ? checkedOn : site.updated,
     jsonLd: [breadcrumbJsonLd(crumbs), serviceJsonLd(c), ...(c.models ? [modelsJsonLd(c.path, c.models, c.nav)] : []), faqJsonLd(c.faq)],
     body: `
-${pageHero({ h1: c.h1, lead: c.lead, img: c.img, alt: c.alt, portrait: c.portrait, crumbs, actions: `${btn(consult(c.key), CONSULT)}${c.models ? btn('#models', 'Compare models', 'secondary') : btn(tel, `Call ${site.phoneDisplay}`, 'secondary')}` })}
+${pageHero({ h1: c.h1, lead: c.lead, img: c.img, alt: c.alt, portrait: c.portrait, crumbs, actions: `${btn(consult(c.key), CONSULT)}${c.models ? btn('#models', models[c.models].items.length === 1 ? 'See the model' : 'Compare models', 'secondary') : btn(tel, `Call ${site.phoneDisplay}`, 'secondary')}` })}
 ${c.define ? definition(c.define) : ''}
 ${c.types?.length === 1 ? typeRow(types[c.types[0]], c.typesTitle) : c.types ? typeTiles(c.types, c.typesTitle, 'Each page lists the models, with the figures their makers publish.') : ''}
 ${c.models ? modelSections({ key: c.models, category: c.key, name: c.nav }) : ''}
@@ -278,11 +281,11 @@ function typePage(t) {
     title: t.title,
     description: t.description,
     updated: checkedOn,
-    jsonLd: [breadcrumbJsonLd(crumbs), modelsJsonLd(t.path, groupsOf(t), t.nav), faqJsonLd(t.faq)],
+    jsonLd: [breadcrumbJsonLd(crumbs), modelsJsonLd(t.path, t.models, t.nav), faqJsonLd(t.faq)],
     body: `
 ${pageHero({ h1: t.h1, lead: t.lead, img: t.img, alt: t.alt, crumbs, actions: `${btn('#models', 'Compare models')}${btn(consult(t.category), CONSULT, 'secondary')}` })}
 ${definition(t.define)}
-${modelSections({ key: t.models, category: t.category, name: t.nav, extra: t.extra && { key: t.extra, id: 'control-systems', title: 'Myoelectric Control Systems', lead: 'These read the muscle signals and tell the hand, wrist or elbow what to do. They work across makers, so compare them side by side, then check the parts you plan to use.' } })}
+${modelSections({ key: t.models, category: t.category, name: t.nav })}
 <section class="section tint" aria-labelledby="checks">
   <div class="wrap">
     <h2 id="checks">What to check before ordering</h2>
@@ -400,7 +403,7 @@ ${pageHero({
   <div class="wrap">
     <h2 id="browse">Choose what you need to move</h2>
     <div class="tiles pairs">
-      ${items.map((c) => tile(c, { note: `${models[c.models].items.length} models compared. ${c.operator}.` })).join('\n      ')}
+      ${items.map((c) => tile(c, { note: `${countLabel(models[c.models].items.length)}. ${c.operator}.` })).join('\n      ')}
     </div>
   </div>
 </section>
@@ -815,7 +818,7 @@ ${contactBand({ title: 'Start with a short call', text: 'Tell us what you make, 
 };
 
 // ---------------------------------------------------------------- MAKER DIRECTORY (built from models.mjs)
-const pageFor = (key) => [...Object.values(types), ...categories].find((x) => x.models === key || x.extra === key);
+const pageFor = (key) => [...Object.values(types), ...categories].find((x) => x.models === key);
 const homes = { Fourier: 'https://www.fftai.com/' }; // makers whose model page sits on a support site
 const directory = () => {
   const makers = new Map();
@@ -868,7 +871,6 @@ ${pageHero({
       <div><dt>${kinds.mpk}</dt><dd>Sensors and a processor adjust resistance. Most don’t drive movement.</dd></div>
       <div><dt>${kinds.powered}</dt><dd>A motor adds movement.</dd></div>
       <div><dt>${kinds.mech}</dt><dd>Moved by the body, springs or fluid. Nothing to charge.</dd></div>
-      <div><dt>${kinds.control}</dt><dd>Reads muscle signals and steers hands, wrists or elbows from other makers.</dd></div>
       <div><dt>${kinds.robotic}</dt><dd>Motors, sensors and software work together to do a task, with a person in charge.</dd></div>
       <div><dt>${kinds.auto}</dt><dd>Finds its own way along corridors after staff assign a trip.</dd></div>
       <div><dt>${kinds.pilot}</dt><dd>Early technology. Suitable for supervised trials only.</dd></div>
