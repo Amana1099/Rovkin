@@ -129,7 +129,7 @@ The pictures in `src/assets/img/homepage/` are illustrative scenes supplied by t
 
 **The band of makers on the home page** is set in `showcase` in `src/content/manufacturers.mjs`. Changing `mode` to `privateLabel` shows a private label line in its place.
 
-The home page film is `src/assets/video/life-back-*.mp4`, with a still picture for each. It was supplied by the site owner and is computer-generated. Keep the caption that says so. The site owner states that BrainCo has given permission to use its pictures and films. Use other manufacturers' photos or logos only with written permission.
+The home page film is `src/assets/video/life-back-*.mp4`, with a still picture for each. It was supplied by the site owner, who asked for it to run without a caption. The site owner states that BrainCo has given permission to use its pictures and films. Use other manufacturers' photos or logos only with written permission.
 
 ## Search engines and AI assistants
 

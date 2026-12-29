@@ -96,7 +96,7 @@ const home = () =>
     </div>
     <p class="hero-third">Make medical devices? ${more(partner, 'Discuss a distribution partnership')}</p>
   </div></div>
-  <p class="hero-note"><button class="hero-toggle" type="button" hidden>Pause video</button> <span>The people, devices and scenes in this video are computer-generated.</span></p>
+  <p class="hero-note"><button class="hero-toggle" type="button" hidden>Pause video</button></p>
 </section>
 
 ${showcaseBand(showcase)}

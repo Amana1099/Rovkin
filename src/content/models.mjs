@@ -28,7 +28,7 @@ export const models = {
         id: 'brainco-bionic-hand', name: 'Intelligent Bionic Hand', maker: 'BrainCo', kind: 'myo',
         cells: [null, '530 g', '18 gestures shown', null],
         text: 'Worn prosthetic hand with ten moving joints. It reads nerve and muscle signals from the arm, and each finger can move on its own. The maker’s page is in Chinese, so ask us to confirm U.S. availability and regulatory status first.',
-        url: 'https://www.brainco-hz.com/#/product/brain-robotics',
+        url: 'https://www.brainco-hz.com/',
         photo: { src: '/assets/img/models/brainco-bionic-hand.webp', alt: 'Black BrainCo prosthetic hand and forearm socket with thumb and index finger touching', credit: 'BrainCo', permissionOnFile: true },
       },
       {
