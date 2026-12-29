@@ -188,13 +188,14 @@ h2 + .section-lead { margin-top: 18px; }
 /* Home hero: the film fills the right side and fades into the dark side under the text */
 .hero { --stage: #070B10; position: relative; isolation: isolate; overflow: hidden; background: var(--stage); }
 .hero-stage { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 72%; }
-.hero-stage img, .hero-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.hero-stage img, .hero-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 80% 42%; }
 .hero-stage::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(7, 11, 16, .94) 0, rgba(7, 11, 16, .8) 52px, transparent 120px), linear-gradient(90deg, var(--stage) 0%, rgba(7, 11, 16, .94) 16%, rgba(7, 11, 16, .72) 30%, rgba(7, 11, 16, .2) 46%, transparent 58%); }
 .hero-stage.playing .hero-still { visibility: hidden; }
 .hero-row { display: flex; align-items: center; min-height: clamp(560px, calc(100svh - 79px - 150px), 760px); padding-block: 48px 72px; }
 .hero-copy { width: min(100%, 560px); }
 .hero h1 { font-size: clamp(40px, 4.4vw, 62px); max-width: 10em; }
 .hero .lead { color: #E3EBF0; margin: 20px 0 28px; max-width: 40ch; }
+.hero .btn-secondary:not(:hover) { background: rgba(7, 11, 16, .6); } /* stays readable over any scene of the film */
 .hero-third { margin: 22px 0 0; font-size: 16px; color: #C3CFD8; }
 .hero-note { position: absolute; inset: auto 0 14px; margin: 0 auto; width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); padding-inline: var(--gutter); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 14px; color: #C3CFD8; }
 .hero .hero-note a { color: inherit; }
@@ -202,8 +203,10 @@ h2 + .section-lead { margin-top: 18px; }
 .hero-toggle { min-height: 36px; padding: 5px 14px; font: 500 14px var(--body); color: var(--white); background: rgba(7, 11, 16, .7); border: 1px solid rgba(255, 255, 255, .5); border-radius: 7px; cursor: pointer; }
 .hero-toggle:hover { background: var(--white); color: var(--ink); }
 .hero-toggle[hidden] { display: none; }
+/* On narrower screens the text covers the left of the picture, so the people move to the right. */
+@media (max-width: 1240px) { .hero-stage img, .hero-stage video { object-position: 40% 42%; } }
 @media (max-width: 1000px) {
-  .hero-row { min-height: 520px; padding-bottom: 96px; }
+  .hero-row { min-height: 520px; padding-bottom: 112px; }
   .hero-copy { width: min(100%, 440px); }
   .hero-stage { width: 78%; }
   .hero-stage::after { background: linear-gradient(0deg, rgba(7, 11, 16, .94) 0, rgba(7, 11, 16, .85) 76px, transparent 150px), linear-gradient(90deg, var(--stage) 0%, rgba(7, 11, 16, .94) 26%, rgba(7, 11, 16, .8) 46%, rgba(7, 11, 16, .2) 68%, transparent 82%); }
