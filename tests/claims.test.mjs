@@ -6,7 +6,7 @@ import { credentials, checkCredentials, recordTypes, lookups } from '../src/cont
 import { kinds, partners, checkPartners } from '../src/content/guide.mjs';
 import { models, checkModels, countModels, countMakers, allGroups, prostheticGroups } from '../src/content/models.mjs';
 import { manufacturers, showcase, manufacturerOf, checkManufacturers } from '../src/content/manufacturers.mjs';
-import { heroPhoto, moments } from '../src/content/moments.mjs';
+import { moments } from '../src/content/moments.mjs';
 import { types } from '../src/content/types.mjs';
 import { categories } from '../src/content/categories.mjs';
 import { showcaseBand } from '../src/partials.mjs';
@@ -230,7 +230,7 @@ test('a maker photo or logo is public only with written permission on file', () 
 test('home page scenes exist, are not credited to a maker, and say they are illustrative', async () => {
   const h = htmlOf('/');
   assert.equal(moments.length, 4);
-  for (const m of [heroPhoto, ...moments]) {
+  for (const m of moments) {
     for (const f of [m.src, m.small]) await access(new URL(`../src${f}`, import.meta.url));
     assert.ok(h.includes(m.src) && h.includes(m.alt.replace(/'/g, '&#39;')), m.src);
     assert.ok(!manufacturers.some((x) => m.alt.includes(x.name)), m.alt);

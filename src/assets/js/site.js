@@ -133,6 +133,55 @@
     });
   }
 
+  // ---- Home page film: plays without sound and repeats until paused.
+  // The still picture stays for reduced motion, data saver, or when the browser refuses to autoplay.
+  var stage = document.querySelector('[data-hero]');
+  if (stage) {
+    var toggleBtn = document.querySelector('.hero-toggle');
+    var saver = navigator.connection && navigator.connection.saveData;
+    var startHero = function () {
+      var small = window.matchMedia('(max-width: 760px)').matches;
+      var film = document.createElement('video');
+      film.muted = true; film.defaultMuted = true; film.playsInline = true; film.loop = true; film.preload = 'auto';
+      film.setAttribute('playsinline', ''); film.setAttribute('aria-hidden', 'true'); film.tabIndex = -1;
+      film.width = small ? 720 : 1600; film.height = small ? 720 : 900;
+      film.src = '/assets/video/revo3-' + (small ? 'phone' : 'desktop') + '.mp4';
+      var paused = false, seen = true;
+      stage.appendChild(film);
+      // The film only rests when someone pauses it, or when nobody can see it.
+      var keepGoing = function () {
+        if (paused || !seen || document.hidden) return;
+        if (film.ended) film.currentTime = 0;
+        if (film.paused) film.play().catch(function () { return null; });
+      };
+      film.addEventListener('playing', function () {
+        stage.classList.add('playing');
+        toggleBtn.hidden = false;
+      });
+      // Phones and browsers can stop a video on their own, for example after switching apps.
+      film.addEventListener('pause', function () { setTimeout(keepGoing, 250); });
+      film.addEventListener('ended', keepGoing);
+      document.addEventListener('visibilitychange', keepGoing);
+      window.addEventListener('pageshow', keepGoing);
+      // If autoplay is refused, the still picture stays until the first touch or click.
+      window.addEventListener('pointerup', keepGoing);
+      toggleBtn.addEventListener('click', function () {
+        paused = !paused;
+        if (paused) film.pause(); else keepGoing();
+        toggleBtn.textContent = paused ? 'Play video' : 'Pause video';
+      });
+      // Don't spend battery on a film nobody can see.
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (e) {
+          seen = e[e.length - 1].isIntersecting;
+          if (seen) keepGoing(); else film.pause();
+        }).observe(stage);
+      }
+      keepGoing();
+    };
+    if (!calm.matches && !saver) startHero();
+  }
+
   var y = document.querySelector('[data-year]');
   if (y) y.textContent = String(new Date().getFullYear());
 
