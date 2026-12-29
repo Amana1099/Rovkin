@@ -15,7 +15,7 @@ Results are from `npm test`, `tests/browser-check.cjs` (local build and Netlify 
 | Accessibility: axe-core WCAG 2.2 AA and best-practice rules, 42 pages at 390 and 1440 px, with a menu and all questions open | 0 violations |
 | Menus: open by mouse, keyboard and touch, one at a time, stay on screen, close with Escape and return focus | Pass |
 | Home film: starts muted, loops from end to start, pauses and plays, restarts after the browser stops it and after quick scrolling, phones get the phone version, and reduced motion gets a still picture | Pass |
-| Text over the home film: lowest contrast in 17 moments of the film at six widths from 1010 to 2560 px | 5.7 to 1 (large heading), 10.9 to 1 (other text) |
+| Text over the home film: lowest contrast at 15 to 30 moments of the film, at six widths from 390 to 1920 px (2026-12-29) | 17.3 to 1 (large heading), 5.8 to 1 (other text) |
 | Keyboard: skip link first, visible focus on every stop, mobile menu opens with Enter and closes with Escape | Pass |
 | Form: category and model name carried over from the link, only the relevant fields shown, errors listed, focus moves to the first error | Pass |
 | Form: a message with a patient name and date of birth is refused in the browser and on the server, and never forwarded | Pass |

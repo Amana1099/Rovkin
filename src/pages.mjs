@@ -83,8 +83,8 @@ const home = () =>
 <section class="hero on-dark" aria-labelledby="hero-h">
   <div class="hero-stage" data-hero>
     <picture>
-      <source media="(max-width: 760px)" srcset="/assets/video/revo3-phone.webp" width="720" height="720">
-      <img class="hero-still" src="/assets/video/revo3-desktop.webp" width="1600" height="900" fetchpriority="high" alt="BrainCo Revo 3 robotic hand with its fingers raised, lit from behind">
+      <source media="(max-width: 760px)" srcset="/assets/video/life-back-phone.webp" width="960" height="720">
+      <img class="hero-still" src="/assets/video/life-back-desktop.webp" width="1920" height="1080" fetchpriority="high" alt="A father with a black prosthetic hand pours coffee at a kitchen table while his daughter smiles up at him">
     </picture>
   </div>
   <div class="wrap hero-row"><div class="hero-copy">
@@ -96,7 +96,7 @@ const home = () =>
     </div>
     <p class="hero-third">Make medical devices? ${more(partner, 'Discuss a distribution partnership')}</p>
   </div></div>
-  <p class="hero-note"><button class="hero-toggle" type="button" hidden>Pause video</button> <span>On screen: <a href="/medical-humanoids/robotic-hands/#revo-3">BrainCo Revo 3</a>, a hand for robots, not a prosthesis. The cup and fruit scenes are computer-generated.</span></p>
+  <p class="hero-note"><button class="hero-toggle" type="button" hidden>Pause video</button> <span>The people, devices and scenes in this video are computer-generated.</span></p>
 </section>
 
 ${showcaseBand(showcase)}

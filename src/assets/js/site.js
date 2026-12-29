@@ -144,8 +144,9 @@
       var film = document.createElement('video');
       film.muted = true; film.defaultMuted = true; film.playsInline = true; film.loop = true; film.preload = 'auto';
       film.setAttribute('playsinline', ''); film.setAttribute('aria-hidden', 'true'); film.tabIndex = -1;
-      film.width = small ? 720 : 1600; film.height = small ? 720 : 900;
-      film.src = '/assets/video/revo3-' + (small ? 'phone' : 'desktop') + '.mp4';
+      film.width = small ? 960 : 1920; film.height = small ? 720 : 1080;
+      film.poster = '/assets/video/life-back-' + (small ? 'phone' : 'desktop') + '.webp';
+      film.src = '/assets/video/life-back-' + (small ? 'phone' : 'desktop') + '.mp4';
       var paused = false, seen = true;
       stage.appendChild(film);
       // The film only rests when someone pauses it, or when nobody can see it.
