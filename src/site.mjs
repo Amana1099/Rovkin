@@ -13,7 +13,7 @@ export const site = {
   phoneE164: '+15617048210',
   email: 'sam@rovkinrobotics.com',
   address: {
-    street: '1501 W Belvedere Rd, Ste 500-198',
+    street: '1501 Belvedere Rd, Ste 500-198',
     city: 'West Palm Beach',
     region: 'FL',
     postal: '33406',
