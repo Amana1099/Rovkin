@@ -1,0 +1,19 @@
+# Rovkin Robotics website
+
+Standing rules from the site owner, December 29, 2026. If an older note in this repository disagrees, these win. How the site is built and tested is in README.md.
+
+This repository is public. Keep unreleased work, open questions, agreements and private notes out of it, including commit messages. Before starting, read the private rules for this site in the operations record (`config/standing-rules`).
+
+## All of the owner's sites
+
+- Nothing goes live without the owner's OK, except changes the owner has explicitly approved. Merging to `main` publishes the site.
+- Product images must show the real products. No generic or invented products.
+
+## This site
+
+- **Address:** 1501 Belvedere Rd, Ste 500-198, West Palm Beach, FL 33406. No "W".
+- Only makers and models already in `src/content/` appear. Never add a maker without the owner's OK.
+- Show only real products, with real specs from the maker's own pages. Leave out any spec that isn't published. Never change a performance figure.
+- PDFs and spec sheets are Rovkin-branded and keep the maker and model names.
+- The home page film runs without a caption. Keep the Pause video button.
+- Follow the photo permission and compliance rules in README.md.
