@@ -8,6 +8,7 @@ This repository is public. Keep unreleased work, open questions, agreements and 
 
 - Nothing goes live without the owner's OK, except changes the owner has explicitly approved. Merging to `main` publishes the site.
 - Product images must show the real products. No generic or invented products.
+- **SEO, GEO and AEO:** always aim for 10/10, with nationwide coverage (December 31, 2026). Before a site or page goes live, check unique titles and meta descriptions, schema (Organization, Product, FAQPage, BreadcrumbList, and Service or LocalBusiness with areaServed = United States), sitemap.xml, robots.txt, canonicals, image alt text, Open Graph, fast Core Web Vitals, FAQ answers written for AI assistants, and nationwide service wording that is not tied to one city. Report the score after the check. LocalBusiness only where a real address is confirmed. FAQ answers use only published facts.
 
 ## This site
 
