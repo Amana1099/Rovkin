@@ -9,6 +9,7 @@ This repository is public. Keep unreleased work, open questions, agreements and 
 - Nothing goes live without the owner's OK, except changes the owner has explicitly approved. Merging to `main` publishes the site.
 - Product images must show the real products. No generic or invented products.
 - **Outdoor pump photo, never use it** (December 31, 2026): the picture of outdoor pump enclosures on red steel frames, seen from above, is off every site for good. Never add it here, under any name.
+- **One picture, one place** (December 31, 2026): never use the same image more than once on this site. Each picture appears in exactly one place. Crops and resized copies of the same photo count as the same picture. Never fill a spot by reusing another picture from the site: ask for a new one.
 - **SEO, GEO and AEO:** always aim for 10/10, with nationwide coverage (December 31, 2026). Before a site or page goes live, check unique titles and meta descriptions, schema (Organization, Product, FAQPage, BreadcrumbList, and Service or LocalBusiness with areaServed = United States), sitemap.xml, robots.txt, canonicals, image alt text, Open Graph, fast Core Web Vitals, FAQ answers written for AI assistants, and nationwide service wording that is not tied to one city. Report the score after the check. LocalBusiness only where a real address is confirmed. FAQ answers use only published facts.
 
 ## This site
