@@ -17,6 +17,7 @@ This repository is public. Keep unreleased work, open questions, agreements and 
 ## This site
 
 - **Address:** 1501 Belvedere Rd, Ste 500-198, West Palm Beach, FL 33406. No "W". It is the company's office. The business data for search engines uses exactly this address, and only the phone number and hours already on the contact page. No map coordinates.
+- **Territory for manufacturers** (January 1, 2027): nationwide, across the United States. Never "South Florida" or "South Florida first" as the territory, on any page, in any PDF or in the data for search engines. The West Palm Beach office address stays as it is. This is settled.
 - Only makers and models already in `src/content/` appear. Never add a maker without the owner's OK.
 - Show only real products, with real specs from the maker's official data sheet first, then the maker's own pages. Leave out any spec that isn't published. Never change a performance figure.
 - **Product pictures:** Rovkin Robotics' own branded pictures, in one consistent look, on the pages and in the PDFs. Each one shows the exact real product: check it against the maker's own photos before using it. Never publish a maker's stock photo. This covers every maker, BrainCo included, with no exceptions, and a photo permission noted in README.md doesn't change it. A maker's photo may stand in only on a private preview.
