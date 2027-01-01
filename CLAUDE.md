@@ -6,7 +6,9 @@ This repository is public. Keep unreleased work, open questions, agreements and 
 
 ## All of the owner's sites
 
-- Nothing goes live without the owner's OK, except changes the owner has explicitly approved. Merging to `main` publishes the site.
+- **Going live** (December 31, 2026): changes to this site go live without asking the owner, once QA passes. Order: build, private preview, QA pass, live, live check. Merging to `main` publishes the site, so merge only after the QA pass. Anything the owner is reviewing waits for the owner: check the private rules first.
+- **Emails and money** (December 31, 2026): routine emails are fine to send. Spend nothing without the owner's OK.
+- **Work self-sufficiently** (December 31, 2026): decide anything the known rules cover, and ask the owner only what truly needs the owner.
 - Product images must show the real products. No generic or invented products.
 - **Outdoor pump photo, never use it** (December 31, 2026): the picture of outdoor pump enclosures on red steel frames, seen from above, is off every site for good. Never add it here, under any name.
 - **One picture, one place** (December 31, 2026): never use the same image more than once on this site. Each picture appears in exactly one place. Crops and resized copies of the same photo count as the same picture. Never fill a spot by reusing another picture from the site: ask for a new one.
