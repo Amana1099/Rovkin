@@ -204,7 +204,7 @@ ${faq('faq', 'Questions we hear most', [...faqs[0].items.slice(0, 2), faqs[0].it
   <div class="wrap split">
     <h2 id="mk-h">For manufacturers</h2>
     <div>
-      <p class="section-lead">We’re building a focused medical line: prosthetics first, then assistive, transfer, logistics and rehabilitation robotics. If you want careful representation with South Florida clinics and hospitals, we’d like to talk.</p>
+      <p class="section-lead">We’re building a focused medical line: prosthetics first, then assistive, transfer, logistics and rehabilitation robotics. If you want careful representation with clinics and hospitals across the United States, we’d like to talk.</p>
       <div class="actions">${btn(partner, 'Discuss a distribution partnership')}${btn('/manufacturers/', 'How we work with makers', 'secondary')}</div>
     </div>
   </div>
@@ -735,12 +735,12 @@ const manufacturers = () => {
     path: '/manufacturers/',
     title: 'Medical Device Distribution Partnerships | Rovkin Robotics',
     description:
-      'For makers of prosthetics and medical robotics: how Rovkin Robotics represents products to clinics and hospitals in South Florida, and what we need to begin.',
+      'For makers of prosthetics and medical robotics: how Rovkin Robotics represents products to clinics and hospitals nationwide, and what we need to begin.',
     jsonLd: [breadcrumbJsonLd(crumbs)],
     body: `
 ${pageHero({
   h1: 'Your devices, presented the way you’d present them',
-  lead: 'Rovkin is building a focused medical line, starting with limb prosthetics. We’re looking for manufacturers who want accurate, careful representation in South Florida.',
+  lead: 'Rovkin is building a focused medical line, starting with limb prosthetics. We’re looking for manufacturers who want accurate, careful representation across the United States.',
   crumbs,
   actions: `${btn(partner, 'Discuss a distribution partnership')}${btn(tel, `Call ${site.phoneDisplay}`, 'secondary')}`,
 })}
@@ -760,7 +760,7 @@ ${pageHero({
     ${checks([
       ['Products', 'Limb prosthetics first. Then assistive arms, patient transfer, hospital logistics and rehabilitation robotics.'],
       ['Customers', 'O&P clinics, hospitals, rehabilitation centers, orthopedic and therapy practices, veterans’ care, and senior living.'],
-      ['Territory', 'South Florida first, from our office in West Palm Beach. Institutional inquiries from across the US.'],
+      ['Territory', 'Nationwide, across the United States. Our office is in West Palm Beach, Florida.'],
       ['Buying model', 'Quote-based and tied to real facility requests. No open checkout for patient-specific devices.'],
     ])}
   </div>
@@ -774,7 +774,7 @@ ${pageHero({
       rows: [
         ['Referral', 'Introduces qualified clinics and facilities. You sell, contract and support directly.', 'Makers that sell only to licensed practitioners'],
         ['Dealer or reseller', 'Quotes and coordinates orders on your terms and price rules.', 'Facility equipment and components'],
-        ['Territory distribution', 'Represents a product line in an agreed area, with shared goals.', 'Makers entering Florida or the US'],
+        ['Territory distribution', 'Represents a product line across the United States, with shared goals.', 'Makers entering the US market'],
         ['Demonstrations and pilots', 'Finds sites, prepares the evaluation and gathers feedback.', 'New products that need reference sites'],
       ],
     })}
