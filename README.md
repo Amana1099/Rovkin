@@ -26,6 +26,7 @@ src/assets/                     CSS, JS, logos, illustrations, the home page sce
 scripts/build.mjs               Builds dist/ (pages, favicon, sitemap.xml, robots.txt, llms.txt, fonts)
 scripts/documents.mjs           Makes the PDFs (npm run documents, needs Playwright)
 scripts/page-dates.mjs          Records when each page last changed (npm run dates)
+scripts/pictures.mjs            Compares all pictures and records them in src/content/pictures.json (npm run pictures, needs Playwright)
 scripts/serve.mjs               Local preview server that also runs the form function
 netlify/functions/inquiry.mjs   POST /api/inquiry: validation, rate limit, spam checks, email
 netlify/lib/inquiry-core.mjs    Validation, patient-data guard and email formatting (unit tested)
@@ -121,7 +122,7 @@ photo: { src: '/assets/img/models/example.jpg', alt: 'What the photo shows', cre
 
 **Change a PDF:** edit `src/content/documents.mjs`, run `npm run documents`, and commit the new files in `src/assets/docs/`.
 
-**One picture, one place:** each picture shows in one spot on the whole site. A card, the page it opens, the menu and a PDF are separate places, and a crop or another size is the same picture. Link cards, menu cards and rows are therefore text only, and a page without a picture of its own has a text top. `npm test` fails if a picture is used twice, so keep a picture's name when you save another size of it (`knee-680`, `knee-1360`). A page shares the picture at its top; every other page shares the plain brand card, `og-image.jpg`, which has no photo on it.
+**One picture, one place:** each picture shows in one spot on the whole site. A card, the page it opens, the menu and a PDF are separate places, and a crop or another size is the same picture. Link cards, menu cards and rows are therefore text only, and a page without a picture of its own has a text top. `npm test` fails if a picture is used twice, so keep a picture's name when you save another size of it (`knee-680`, `knee-1360`). After adding or changing a picture, run `npm run pictures`. It compares the new picture with all the others by what they show and finds copies, crops and mirrored copies under any name. `npm test` fails until that's done. It can miss a crop narrower than about a third of the picture, and two crops that only partly overlap, so look at new pictures side by side too. A page shares the picture at its top; every other page shares the plain brand card, `og-image.jpg`, which has no photo on it.
 
 Illustrations in `src/assets/img/` are original 3D renders made for this site and don't show any manufacturer's product, with two exceptions: `revo3-*` and everything in `src/assets/img/models/` are BrainCo's own pictures.
 
