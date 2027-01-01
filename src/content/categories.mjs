@@ -66,7 +66,7 @@ export const prosthetics = {
     nav: 'Lower-limb prosthetics',
     title: 'Lower-Limb Prosthetics for Clinics | Rovkin Robotics',
     description:
-      'Microprocessor and powered knees, ankles, feet, liners and connecting components, sourced for licensed prosthetic clinics in South Florida and across the US.',
+      'Microprocessor and powered knees, ankles, feet, liners and connecting components, sourced for licensed prosthetic clinics across the United States.',
     h1: 'Knees, ankles and feet',
     lead: 'We help licensed prosthetic clinics source complete lower-limb systems and the parts between them, matched to what each maker says will work together.',
     img: 'leg',
@@ -148,6 +148,7 @@ export const categories = [
       'Powered lateral transfer equipment for moving patients between bed, stretcher and imaging table. What to check on compatibility, staffing, cleaning and safety.',
     h1: 'Patient transfer equipment',
     lead: 'Powered equipment can take over the pulling when staff move a patient sideways from one surface to another. Care staff stay in control of every transfer.',
+    opening: 'Lifting, moving and repositioning patients by hand can injure the staff who do it. Powered equipment can take over the pulling when staff move a patient sideways. Care staff still control every transfer, and no product removes the risk. Start with <a href="/guides/patient-transfer-equipment-evaluation/">how to evaluate it</a>.',
     img: 'transfer',
     alt: 'Illustration of a powered transfer platform bridging a hospital bed and a stretcher, with a control screen on a stand',
     rowsTitle: 'Main types',

@@ -225,7 +225,7 @@ export const guides = [
     ],
     faq: [
       ['Can one company supply prosthetics from every maker?', 'Not always. Some makers sell only to clinics that hold an account, or only through their own channels. A sourcing company can still compare the options and tell you which ones to order direct.'],
-      ['Can Rovkin help a Florida clinic compare bionic hands and robotic arms?', 'Yes. We are based in West Palm Beach, serve South Florida first and take inquiries from clinics across the United States. Start with our <a href="/prosthetics/bionic-hands/">bionic hand</a> and <a href="/prosthetics/elbows-and-arms/">robotic prosthetic arm</a> comparisons.'],
+      ['Can Rovkin help a Florida clinic compare bionic hands and robotic arms?', 'Yes. We are based in West Palm Beach, Florida, and take inquiries from clinics across the United States. Start with our <a href="/prosthetics/bionic-hands/">bionic hand</a> and <a href="/prosthetics/elbows-and-arms/">robotic prosthetic arm</a> comparisons.'],
       ['Should we ask for a trial before buying?', 'Ask every maker, because terms differ. Find out how long the trial lasts, who does the setup, what it costs and what happens if the device comes back damaged.'],
     ],
     sources: [
