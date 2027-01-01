@@ -1,67 +1,67 @@
 {
  "/": {
   "date": "2027-01-01",
-  "print": "e86a16d0f602"
+  "print": "4aaa9c5d3fce"
  },
  "/prosthetics/": {
-  "date": "2026-12-28",
-  "print": "803f3a156f0b"
+  "date": "2027-01-01",
+  "print": "96e21e82a61a"
  },
  "/prosthetics/upper-limb/": {
-  "date": "2026-12-29",
-  "print": "ef6327e03be6"
+  "date": "2027-01-01",
+  "print": "e9e5359b8441"
  },
  "/prosthetics/lower-limb/": {
   "date": "2027-01-01",
-  "print": "e58d65537c67"
+  "print": "3a966176e234"
  },
  "/prosthetics/bionic-hands/": {
   "date": "2027-01-01",
-  "print": "964ffacc1294"
+  "print": "ae927b1a082c"
  },
  "/prosthetics/electric-hooks/": {
-  "date": "2026-12-29",
-  "print": "35a2dd010780"
+  "date": "2027-01-01",
+  "print": "d4b14b63ddf1"
  },
  "/prosthetics/elbows-and-arms/": {
-  "date": "2026-12-28",
-  "print": "d0b469644854"
+  "date": "2027-01-01",
+  "print": "a0c8a699ea64"
  },
  "/prosthetics/partial-hand-and-fingers/": {
-  "date": "2026-12-28",
-  "print": "8becdd2ef429"
+  "date": "2027-01-01",
+  "print": "ea554696568c"
  },
  "/prosthetics/microprocessor-knees/": {
-  "date": "2026-12-28",
-  "print": "add05d953329"
+  "date": "2027-01-01",
+  "print": "8418e85e1483"
  },
  "/prosthetics/ankles-and-feet/": {
-  "date": "2026-12-28",
-  "print": "84424d25db92"
+  "date": "2027-01-01",
+  "print": "dc4847c0c5a9"
  },
  "/prosthetics/liners-and-suspension/": {
-  "date": "2026-12-28",
-  "print": "53776e919957"
+  "date": "2027-01-01",
+  "print": "cd4a13492fe8"
  },
  "/rehabilitation-robotics/gait-and-exoskeletons/": {
-  "date": "2026-12-28",
-  "print": "916050c5a05e"
+  "date": "2027-01-01",
+  "print": "6fada0bf2f4a"
  },
  "/rehabilitation-robotics/hand-and-arm-therapy/": {
-  "date": "2026-12-28",
-  "print": "d63850ee0070"
+  "date": "2027-01-01",
+  "print": "a34283b2ea76"
  },
  "/medical-humanoids/robotic-hands/": {
-  "date": "2026-12-28",
-  "print": "d88c8adc48bc"
+  "date": "2027-01-01",
+  "print": "7bf180030a51"
  },
  "/transport/": {
-  "date": "2026-12-29",
-  "print": "8cdb213572ff"
+  "date": "2027-01-01",
+  "print": "59beab626953"
  },
  "/medical-robotics/": {
-  "date": "2026-12-24",
-  "print": "e0b93dd83735"
+  "date": "2027-01-01",
+  "print": "494fbd140b2a"
  },
  "/assistive-robotic-arms/": {
   "date": "2026-12-29",
@@ -76,16 +76,16 @@
   "print": "12cd4e5c3211"
  },
  "/rehabilitation-robotics/": {
-  "date": "2026-12-28",
-  "print": "198107d9ee74"
+  "date": "2027-01-01",
+  "print": "b084d941a776"
  },
  "/medical-humanoids/": {
-  "date": "2026-12-28",
-  "print": "d144380fb8ed"
+  "date": "2027-01-01",
+  "print": "1373c32a50f4"
  },
  "/services/": {
-  "date": "2026-12-29",
-  "print": "bf7beff42d23"
+  "date": "2027-01-01",
+  "print": "b2e4d4045078"
  },
  "/services/sourcing-and-quotes/": {
   "date": "2026-12-27",
@@ -104,36 +104,36 @@
   "print": "a87b9a7bf7f3"
  },
  "/guides/": {
-  "date": "2026-12-29",
-  "print": "ade5b919638f"
+  "date": "2027-01-01",
+  "print": "b29a079e2045"
  },
  "/guides/microprocessor-vs-powered-vs-mechanical-knees/": {
-  "date": "2026-12-29",
-  "print": "47642d5f6e21"
+  "date": "2027-01-01",
+  "print": "be239ae11add"
  },
  "/guides/myoelectric-vs-body-powered/": {
-  "date": "2026-12-29",
-  "print": "ca81fa65d6b2"
+  "date": "2027-01-01",
+  "print": "8526e0137d6f"
  },
  "/guides/prosthetic-k-levels/": {
-  "date": "2026-12-28",
-  "print": "24ca65547fd3"
+  "date": "2027-01-01",
+  "print": "5de76ab6803a"
  },
  "/guides/fda-registered-cleared-approved/": {
-  "date": "2026-12-24",
-  "print": "76aed98d7735"
+  "date": "2027-01-01",
+  "print": "5f353764d5d4"
  },
  "/guides/patient-transfer-equipment-evaluation/": {
-  "date": "2026-12-28",
-  "print": "4aca6ea473c3"
+  "date": "2027-01-01",
+  "print": "1264d8dfb247"
  },
  "/guides/hospital-robot-pilot-plan/": {
-  "date": "2026-12-24",
-  "print": "7a91d7465a7b"
+  "date": "2027-01-01",
+  "print": "c3356455acaf"
  },
  "/guides/sourcing-prosthetics-from-several-makers/": {
   "date": "2027-01-01",
-  "print": "13324282d8d1"
+  "print": "c32a88ac0c9e"
  },
  "/faq/": {
   "date": "2027-01-01",

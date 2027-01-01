@@ -6,7 +6,7 @@ const updated = '2026-12-24';
 
 export const guides = [
   {
-    slug: 'microprocessor-vs-powered-vs-mechanical-knees', updated, img: 'knee', alt: 'Illustration of a white and graphite microprocessor knee on a steel pylon', category: 'lower-limb',
+    slug: 'microprocessor-vs-powered-vs-mechanical-knees', updated, category: 'lower-limb',
     nav: 'Microprocessor, powered or mechanical knee?',
     title: 'Microprocessor, Powered & Mechanical Knees | Rovkin Robotics',
     description: 'What separates microprocessor, powered and mechanical prosthetic knees, who each tends to suit, and the questions a clinic should ask before ordering one.',
@@ -45,7 +45,7 @@ export const guides = [
     see: ['/prosthetics/microprocessor-knees/', '/prosthetics/ankles-and-feet/'],
   },
   {
-    slug: 'myoelectric-vs-body-powered', updated, img: 'hook', alt: 'Illustration of an electric two-finger gripper on a carbon-fiber forearm', category: 'upper-limb',
+    slug: 'myoelectric-vs-body-powered', updated, category: 'upper-limb',
     nav: 'Myoelectric or body-powered arm?',
     title: 'Myoelectric vs Body-Powered Prosthetics | Rovkin Robotics',
     description: 'How myoelectric and body-powered prosthetic arms differ in control, grip, durability, upkeep and training, what the research says, and how to choose.',
@@ -80,7 +80,7 @@ export const guides = [
     see: ['/prosthetics/bionic-hands/', '/prosthetics/electric-hooks/', '/prosthetics/elbows-and-arms/'],
   },
   {
-    slug: 'prosthetic-k-levels', updated, img: 'leg', alt: 'Illustration of a prosthetic leg with a carbon-fiber socket, a white knee unit and a carbon-fiber foot', category: 'lower-limb',
+    slug: 'prosthetic-k-levels', updated, category: 'lower-limb',
     nav: 'K-levels explained',
     title: 'Prosthetic K-Levels K0 to K4 Explained | Rovkin Robotics',
     description: 'What prosthetic K-levels K0, K1, K2, K3 and K4 mean, who assigns them, and how the level affects which knee and foot Medicare will consider covering.',
@@ -109,7 +109,7 @@ export const guides = [
     see: ['/prosthetics/microprocessor-knees/', '/prosthetics/ankles-and-feet/'],
   },
   {
-    slug: 'fda-registered-cleared-approved', updated, img: 'liner', alt: 'Illustration of two prosthetic liners next to a steel lock and coupler', category: '',
+    slug: 'fda-registered-cleared-approved', updated, category: '',
     nav: 'FDA registered, cleared or approved?',
     title: 'FDA Registered vs Cleared vs Approved | Rovkin Robotics',
     description: 'What FDA registered, listed, cleared, granted, approved and exempt mean for medical devices, how prosthetic parts are classified, and how to check a claim.',
@@ -145,7 +145,7 @@ export const guides = [
     see: ['/compliance/', '/manufacturers/'],
   },
   {
-    slug: 'patient-transfer-equipment-evaluation', updated, img: 'transfer', alt: 'Illustration of a powered transfer platform bridging a hospital bed and a stretcher', category: 'patient-transfer',
+    slug: 'patient-transfer-equipment-evaluation', updated, category: 'patient-transfer',
     nav: 'Evaluating patient transfer equipment',
     title: 'How to Evaluate Patient Transfer Equipment | Rovkin Robotics',
     description: 'A step-by-step way for hospitals to evaluate powered patient transfer equipment: surfaces, weight limits, staffing, cleaning, power loss and a fair trial.',
@@ -173,7 +173,7 @@ export const guides = [
     doc: 'equipment-evaluation-scorecard',
   },
   {
-    slug: 'hospital-robot-pilot-plan', updated, img: 'delivery', alt: 'Illustration of a white hospital delivery robot next to a teal specimen case', category: 'logistics',
+    slug: 'hospital-robot-pilot-plan', updated, category: 'logistics',
     nav: 'Planning a hospital robot pilot',
     title: 'How to Plan a Hospital Robot Pilot | Rovkin Robotics',
     description: 'How to plan a delivery robot or humanoid pilot in a hospital: pick one task, set a baseline, clear IT and safety review, and agree when to stop.',
@@ -198,7 +198,7 @@ export const guides = [
     doc: 'robot-pilot-plan',
   },
   {
-    slug: 'sourcing-prosthetics-from-several-makers', feature: true, updated: '2026-12-26', img: 'foot', alt: 'Illustration of a carbon-fiber prosthetic foot with a dark ankle unit and a steel pylon', category: 'prosthetics',
+    slug: 'sourcing-prosthetics-from-several-makers', feature: true, updated: '2026-12-26', category: 'prosthetics',
     nav: 'Sourcing from several makers',
     title: 'Sourcing Prosthetics From Several Makers | Rovkin Robotics',
     description: 'How a prosthetic clinic can source bionic hands, robotic arms, knees and feet from several makers: accounts, training, compatibility, warranty and quotes.',

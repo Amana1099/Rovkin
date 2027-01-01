@@ -12,6 +12,8 @@ export const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 export const longDate = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+/** Keeps words like "K-levels" on one line. */
+const whole = (html) => html.replace(/\b[A-Z]-[a-z]+/g, '<span class="whole">$&</span>');
 const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
 
 // ---------- Structured data. Everything here must also be visible on the page.
@@ -146,7 +148,7 @@ function header(path, section, cta) {
                 .join('')}</ul></div>`
             )
             .join('\n          ')}
-          <a class="mega-feature" href="${n.feature.href}">${pic(n.feature.img, '', { sizes: '320px' })}<span><small>${esc(n.feature.kicker)}</small>${esc(n.feature.label)}</span></a>
+          <a class="mega-feature" href="${n.feature.href}"><small>${esc(n.feature.kicker)}</small><span>${whole(esc(n.feature.label))}</span><span class="go" aria-hidden="true">→</span></a>
         </div>
       </div>`;
   const logo = '<a class="brand" href="/"><img src="/assets/img/logo-ink.svg" width="470" height="100" alt="Rovkin Robotics home"></a>';
@@ -199,7 +201,7 @@ export function layout({ path, title, description, body, jsonLd = [], section = 
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${image}">
-<meta property="og:image:alt" content="${img ? `${PHOTO_BY[img] ? `${PHOTO_BY[img]} photo` : 'Original illustration'} for ${esc(title.split(' | ')[0])}` : 'Rovkin Robotics, with an illustration of a bionic hand'}">
+<meta property="og:image:alt" content="${img ? `${PHOTO_BY[img] ? `${PHOTO_BY[img]} photo` : 'Original illustration'} for ${esc(title.split(' | ')[0])}` : 'Rovkin Robotics: medical robotics and advanced limb prosthetics'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -285,14 +287,12 @@ export const inquiryUrl = (params) => `/contact/?${new URLSearchParams(params).t
 /** Pictures that are a maker's own photo, used with their permission. Every other picture is our illustration. */
 const PHOTO_BY = { revo3: 'BrainCo' };
 const SHAPES = { hero: [1920, 1080, 960], leg: [1080, 1350, 540] };
-/** Responsive image from src/assets/img/<name>-<width>.{webp,jpg}. */
+/** Responsive image from src/assets/img/<name>-<width>.{webp,jpg}. Each picture belongs to one place: `npm test` fails if it is used twice. */
 export function pic(name, alt, { sizes = '100vw', cls = '', eager = false } = {}) {
   const [w, h, small] = SHAPES[name] || [1360, 1020, 680];
   const set = (ext) => `/assets/img/${name}-${small}.${ext} ${small}w, /assets/img/${name}-${w}.${ext} ${w}w`;
   return `<picture${cls ? ` class="${cls}"` : ''}><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}"><img src="/assets/img/${name}-${w}.jpg" width="${w}" height="${h}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></picture>`;
 }
-/** True for upright art, which a wide frame has to show whole instead of cropping. */
-export const isTall = (name) => { const [w, h] = SHAPES[name] || [4, 3]; return h > w; };
 
 const crumbNav = (crumbs) =>
   crumbs.length > 1
@@ -304,7 +304,7 @@ export function pageHero({ h1, lead, actions = '', img = '', alt = '', portrait 
   <div class="wrap page-hero-row">
     <div class="page-hero-copy">
       ${crumbNav(crumbs)}
-      <h1>${h1}</h1>
+      <h1>${whole(h1)}</h1>
       <p class="lead">${lead}</p>
       ${byline ? `<p class="byline">${byline}</p>` : ''}
       ${actions ? `<div class="actions">${actions}</div>` : ''}
@@ -440,11 +440,11 @@ export const makerRoster = (list) => `<ul class="roster">${list.map((x) => `<li>
 export const makerName = (maker) => manufacturerOf(maker)?.name || makerBase(maker);
 
 // ---------- Everyday scenes and Sam's card
-/** Editorial picture with its small version, or one of our illustrations if the file is missing. */
+/** Editorial picture in a 4:3 frame with its small version, or nothing if the file is missing. */
 export function scene(m, { sizes, eager = false }) {
-  if (!hasFile(m.src)) return pic(m.fallback, '', { sizes, eager });
+  if (!hasFile(m.src)) return '';
   const [w, h, sw] = m.wide ? [1920, 1080, 960] : [1200, 900, 680];
-  return `<picture><img src="${m.src}"${hasFile(m.small) ? ` srcset="${m.small} ${sw}w, ${m.src} ${w}w" sizes="${sizes}"` : ''} width="${w}" height="${h}" alt="${esc(m.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></picture>`;
+  return `<div class="ratio-43"><picture><img src="${m.src}"${hasFile(m.small) ? ` srcset="${m.small} ${sw}w, ${m.src} ${w}w" sizes="${sizes}"` : ''} width="${w}" height="${h}" alt="${esc(m.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></picture></div>`;
 }
 
 /** Closing band with Sam's card, for the home page. Replaces contactBand there. */

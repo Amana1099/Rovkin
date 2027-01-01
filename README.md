@@ -8,7 +8,7 @@ Source for **[rovkinrobotics.com](https://rovkinrobotics.com)**, the official pr
 src/site.mjs                    Business facts (phone, email, address). Edit here and every page updates.
 src/pages.mjs                   Copy and structure for every page
 src/partials.mjs                Header, footer, tables, inquiry form, structured data
-src/nav.mjs                     Mega menu: groups, links and pictures
+src/nav.mjs                     Mega menu: groups and links
 src/content/categories.mjs      Prosthetics and robotics categories
 src/content/types.mjs           Product type pages (bionic hands, knees, gait trainers…)
 src/content/models.mjs          The models on those pages, with the makers' published figures
@@ -120,6 +120,8 @@ photo: { src: '/assets/img/models/example.jpg', alt: 'What the photo shows', cre
 ```
 
 **Change a PDF:** edit `src/content/documents.mjs`, run `npm run documents`, and commit the new files in `src/assets/docs/`.
+
+**One picture, one place:** each picture shows in one spot on the whole site. A card, the page it opens, the menu and a PDF are separate places, and a crop or another size is the same picture. Link cards, menu cards and rows are therefore text only, and a page without a picture of its own has a text top. `npm test` fails if a picture is used twice, so keep a picture's name when you save another size of it (`knee-680`, `knee-1360`). A page shares the picture at its top; every other page shares the plain brand card, `og-image.jpg`, which has no photo on it.
 
 Illustrations in `src/assets/img/` are original 3D renders made for this site and don't show any manufacturer's product, with two exceptions: `revo3-*` and everything in `src/assets/img/models/` are BrainCo's own pictures.
 

@@ -201,7 +201,7 @@ const toolbar = (text) => /\/\/deploy-preview-\d+--/.test(BASE) && /app\.netlify
       const z = await open({ ...size, reducedMotion: 'reduce' });
       for (const path of ['/', '/prosthetics/bionic-hands/', '/prosthetics/', '/guides/', '/medical-robotics/', '/transport/']) {
         await z.goto(BASE + path);
-        const cut = await z.evaluate(() => [...document.querySelectorAll('main .ratio-43 img, main .frame img, main .tile img, main .row-img img, main .type-row img, main .flagship img, main .page-hero-fig img')].filter((i) => {
+        const cut = await z.evaluate(() => [...document.querySelectorAll('main .ratio-43 img, main .frame img, main .page-hero-fig img')].filter((i) => {
           const r = i.getBoundingClientRect(), have = r.width / r.height, want = i.width && i.getAttribute('width') / i.getAttribute('height');
           if (getComputedStyle(i).objectFit !== 'contain') return Math.abs(have / want - 1) > 0.03;
           const f = i.closest('.frame')?.getBoundingClientRect(); return f && (r.bottom > f.bottom + 1 || r.right > f.right + 1);

@@ -4,7 +4,7 @@ import { site } from '../site.mjs';
 
 export const documents = [
   {
-    slug: 'equipment-evaluation-scorecard', onePage: true, title: 'Equipment evaluation scorecard', for: 'Clinical, biomedical and procurement teams', img: 'transfer',
+    slug: 'equipment-evaluation-scorecard', onePage: true, title: 'Equipment evaluation scorecard', for: 'Clinical, biomedical and procurement teams',
     short: 'Score up to three products on the same twelve points after a demonstration or trial.',
     intro: 'Use one copy per person, filled in straight after the demonstration. Score each line from 1 (poor) to 5 (excellent). Compare scores before you discuss them.',
     blocks: [
@@ -16,7 +16,7 @@ export const documents = [
     ],
   },
   {
-    slug: 'clinic-sourcing-worksheet', title: 'Prosthetic clinic sourcing worksheet', for: 'Licensed prosthetic and orthotic clinics', img: 'knee',
+    slug: 'clinic-sourcing-worksheet', title: 'Prosthetic clinic sourcing worksheet', for: 'Licensed prosthetic and orthotic clinics',
     short: 'The details to gather before you ask for a quote on a hand, knee, foot or component.',
     intro: 'Fill in what you know and leave the rest blank. Please don’t write a patient’s name, date of birth, diagnosis or record number anywhere on this sheet.',
     blocks: [
@@ -32,7 +32,7 @@ export const documents = [
     ],
   },
   {
-    slug: 'robot-pilot-plan', title: 'Hospital robot pilot plan', for: 'Operations, innovation, IT and safety teams', img: 'delivery',
+    slug: 'robot-pilot-plan', title: 'Hospital robot pilot plan', for: 'Operations, innovation, IT and safety teams',
     short: 'A two-page plan for testing a delivery robot or humanoid on one nonclinical task.',
     intro: 'Complete this before a robot arrives on site. If a line can’t be filled in, the pilot isn’t ready to start.',
     blocks: [
@@ -48,7 +48,7 @@ export const documents = [
     ],
   },
   {
-    slug: 'manufacturer-partnership-overview', onePage: true, title: 'Manufacturer partnership overview', for: 'Makers of prosthetics and medical robotics', img: 'arm',
+    slug: 'manufacturer-partnership-overview', onePage: true, title: 'Manufacturer partnership overview', for: 'Makers of prosthetics and medical robotics',
     short: 'Who we serve, how an arrangement can work, and what we need from you to begin.',
     intro: `Rovkin Robotics sources and coordinates limb prosthetics and medical robotics for healthcare facilities. We are based in West Palm Beach, Florida. This page explains how a manufacturer can work with us.`,
     blocks: [

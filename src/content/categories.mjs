@@ -35,8 +35,6 @@ export const prosthetics = {
       'Bionic hands, powered elbows and wrists, and partial-hand devices, sourced for licensed prosthetic clinics. Compare control types and what each maker requires.',
     h1: 'Hands, arms and fingers',
     lead: 'We help licensed prosthetic clinics compare upper-limb systems and coordinate the order, from a single electrode kit to a full arm.',
-    img: 'hand',
-    alt: 'Illustration of a white and graphite bionic hand seen from the back, with an orange ring at the wrist',
     rowsTitle: 'What we source',
     rows: [
       ['Multi-articulating hands', 'Fingers that move individually, with preset grips for tasks such as pinching, holding a cup or typing.', 'Hand size, weight, grip force, water rating, wrist fitting'],
@@ -69,9 +67,6 @@ export const prosthetics = {
       'Microprocessor and powered knees, ankles, feet, liners and connecting components, sourced for licensed prosthetic clinics across the United States.',
     h1: 'Knees, ankles and feet',
     lead: 'We help licensed prosthetic clinics source complete lower-limb systems and the parts between them, matched to what each maker says will work together.',
-    img: 'leg',
-    portrait: true,
-    alt: 'Illustration of a prosthetic leg with a carbon-fiber socket, a white knee unit, a steel pylon and a carbon-fiber foot',
     rowsTitle: 'What we source',
     rows: [
       ['Microprocessor knees', 'Sensors and a processor adjust the knee’s resistance as the person walks. Most don’t push the leg forward.', 'Activity level, weight limit, water rating, battery life'],
