@@ -148,7 +148,7 @@ export const categories = [
       'Powered lateral transfer equipment for moving patients between bed, stretcher and imaging table. What to check on compatibility, staffing, cleaning and safety.',
     h1: 'Patient transfer equipment',
     lead: 'Powered equipment can take over the pulling when staff move a patient sideways from one surface to another. Care staff stay in control of every transfer.',
-    opening: 'Muscle and joint injuries are a leading cause of lost workdays in healthcare, <a href="https://www.osha.gov/etools/hospitals/hospital-wide-hazards/work-related-musculoskeletal-disorders" rel="noopener">according to OSHA</a>. Lifting, moving and repositioning patients raise the risk. Powered equipment can take over the pulling when staff move a patient sideways. Care staff still control every transfer, and no product removes the risk. Start with <a href="/guides/patient-transfer-equipment-evaluation/">how to evaluate it</a>.',
+    opening: 'Lifting, moving and repositioning patients by hand can injure the staff who do it. Powered equipment can take over the pulling when staff move a patient sideways. Care staff still control every transfer, and no product removes the risk. Start with <a href="/guides/patient-transfer-equipment-evaluation/">how to evaluate it</a>.',
     img: 'transfer',
     alt: 'Illustration of a powered transfer platform bridging a hospital bed and a stretcher, with a control screen on a stand',
     rowsTitle: 'Main types',
