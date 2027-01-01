@@ -228,7 +228,7 @@ function solution(c, { crumbs, section }) {
     updated: c.models ? checkedOn : site.updated,
     jsonLd: [breadcrumbJsonLd(crumbs), serviceJsonLd(c), ...(c.models ? [modelsJsonLd(c.path, c.models, c.nav)] : []), faqJsonLd(c.faq)],
     body: `
-${pageHero({ h1: c.h1, lead: c.lead, img: c.img, alt: c.alt, portrait: c.portrait, crumbs, actions: `${btn(consult(c.key), CONSULT)}${c.models ? btn('#models', models[c.models].items.length === 1 ? 'See the model' : 'Compare models', 'secondary') : btn(tel, `Call ${site.phoneDisplay}`, 'secondary')}` })}
+${pageHero({ h1: c.h1, lead: c.opening || c.lead, img: c.img, alt: c.alt, portrait: c.portrait, crumbs, actions: `${btn(consult(c.key), CONSULT)}${c.models ? btn('#models', models[c.models].items.length === 1 ? 'See the model' : 'Compare models', 'secondary') : btn(tel, `Call ${site.phoneDisplay}`, 'secondary')}` })}
 ${c.define ? definition(c.define) : ''}
 ${c.types?.length === 1 ? typeRow(types[c.types[0]], c.typesTitle) : c.types ? typeTiles(c.types, c.typesTitle, 'Each page lists the models, with the figures their makers publish.') : ''}
 ${c.models ? modelSections({ key: c.models, category: c.key, name: c.nav }) : ''}

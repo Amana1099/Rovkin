@@ -5,7 +5,7 @@ export const faqs = [
     items: [
       ['What does Rovkin Robotics do?', 'Rovkin Robotics sources and coordinates medical robotics and limb prosthetics for healthcare facilities. We compare products, request documents from manufacturers, prepare itemized quotes, and schedule demonstrations, delivery and training. We are based in West Palm Beach, Florida.'],
       ['Who does Rovkin work with?', 'Prosthetic and orthotic clinics, hospitals, rehabilitation centers, orthopedic and therapy practices, veterans’ care facilities, senior living operators, and manufacturers of medical robotics and prosthetics.'],
-      ['Where does Rovkin operate?', 'South Florida first, including Palm Beach, Broward and Miami-Dade counties. We also take institutional inquiries from across the United States.'],
+      ['Where does Rovkin operate?', 'Across the United States. We take inquiries from clinics, hospitals and rehabilitation centers nationwide. Our office is in West Palm Beach, Florida.'],
       ['Does Rovkin manufacture prosthetics or robots?', 'No. The products belong to their manufacturers, which are responsible for design, safety, regulatory status, warranty and recalls.'],
       ['Does Rovkin fit prostheses or treat patients?', 'No. Assessment, device selection, fitting and treatment planning are provided by licensed clinicians. If you’re a patient, please start with a certified prosthetist or your care team.'],
     ],

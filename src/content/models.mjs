@@ -15,6 +15,7 @@ import { makerBase, manufacturerOf } from './manufacturers.mjs';
 
 export const checkedOn = '2026-12-24';
 const NEW = '2026-12-28';
+const JAN = '2027-01-01';
 
 /** A maker's photo that waits for written permission. */
 const photo = (file, alt, credit) => ({ src: `/assets/img/models/${file}.webp`, alt, credit, permissionOnFile: false });
@@ -60,8 +61,8 @@ export const models = {
         photo: photo('ottobock-bebionic', 'Ottobock bebionic hand', 'Ottobock'),
       },
       {
-        id: 'michelangelo', name: 'Michelangelo hand', maker: 'Ottobock', kind: 'myo',
-        cells: [null, 'About 510 g', '7 hand positions', null],
+        id: 'michelangelo', name: 'Michelangelo hand', maker: 'Ottobock', kind: 'myo', checked: JAN,
+        cells: ['Size 7¾', 'About 510 g', '7 hand positions', null],
         text: 'Four movable fingers and a separately powered thumb, part of Ottobock’s Axon-Bus system. It swaps with the AxonHook on the same wrist.',
         url: 'https://www.ottobock.com/en-us/product/8E500-60921',
         photo: photo('ottobock-michelangelo', 'Ottobock Michelangelo hand', 'Ottobock'),
@@ -95,15 +96,15 @@ export const models = {
         photo: photo('openbionics-hero-pro', 'Open Bionics Hero PRO bionic arm', 'Open Bionics'),
       },
       {
-        id: 'hero-rgd', name: 'Hero RGD', maker: 'Open Bionics', kind: 'myo',
-        cells: [null, 'About 1.27 lb, full system', null, null],
-        text: 'The rugged version of the Hero PRO, with five motors and the same wireless sensors. The maker describes it as waterproof. Ask for the current rating.',
-        url: 'https://openbionics.com/en/hero-rgd-2/',
+        id: 'hero-rgd', name: 'Hero RGD', maker: 'Open Bionics', kind: 'myo', checked: JAN,
+        cells: [null, 'About 1.27 lb, full system', '7 modes', 'IP28, fresh water only'],
+        text: 'The rugged version of the Hero PRO, with five motors and the same wireless sensors. The maker rates it IP28: fresh water up to 1.1 m deep for up to 31 minutes. It isn’t meant for salt water or diving.',
+        url: 'https://openbionics.com/hero-rgd/',
         photo: photo('openbionics-hero-rgd', 'Open Bionics Hero RGD bionic arm', 'Open Bionics'),
       },
       {
         id: 'hero-arm', name: 'Hero Arm', maker: 'Open Bionics', kind: 'myo',
-        cells: [null, null, '6 modes', 'Splash-proof only'],
+        cells: ['3 hand sizes', null, '6 modes', 'Splash-proof only'],
         text: 'The original below-elbow model, offered from age 8. The user guide says to keep it away from water.',
         url: 'https://openbionics.com/en/hero-arm-user-guide/',
         photo: photo('openbionics-hero-arm', 'Open Bionics Hero Arm', 'Open Bionics'),

@@ -35,10 +35,7 @@ export const orgJsonLd = () => ({
     addressCountry: site.address.country,
   },
   knowsAbout: ['Limb prosthetics', 'Bionic hands', 'Microprocessor knees', 'Patient transfer equipment', 'Hospital delivery robots', 'Rehabilitation robotics', 'Medical humanoid robots'],
-  areaServed: [
-    { '@type': 'AdministrativeArea', name: 'South Florida' },
-    { '@type': 'Country', name: 'United States' },
-  ],
+  areaServed: { '@type': 'Country', name: 'United States' },
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'sales',
@@ -233,7 +230,7 @@ function footer() {
   <div class="wrap footer-grid">
     <div>
       <a class="brand" href="/"><img src="/assets/img/logo.svg" width="470" height="100" alt="Rovkin Robotics home" loading="lazy"></a>
-      <p class="footer-tag">Medical robotics and limb prosthetics, sourced and coordinated for healthcare facilities. South Florida first, with institutional inquiries welcome nationwide.</p>
+      <p class="footer-tag">Medical robotics and limb prosthetics, sourced and coordinated for healthcare facilities across the United States.</p>
     </div>
     <div>
       <h2 class="footer-h">Solutions</h2>

@@ -12,7 +12,7 @@ const link = (path, name, text) => `- [${name}](${site.origin}${path}): ${text}`
 
 export const llmsTxt = () => `# ${site.name}
 
-> ${site.name} sources and coordinates limb prosthetics and medical robotics for clinics, hospitals and rehabilitation centers. It is based in West Palm Beach, Florida, serves South Florida first, and takes institutional inquiries from across the United States.
+> ${site.name} sources and coordinates limb prosthetics and medical robotics for clinics, hospitals and rehabilitation centers. It serves healthcare facilities across the United States from its office in West Palm Beach, Florida.
 
 Rovkin does not manufacture devices, fit prostheses or treat patients. Patient assessment, device selection, fitting and treatment planning are provided by licensed clinicians. Manufacturers and models are listed for reference. A listing is not a partnership. Product figures come from each maker's own pages and were last checked on or after ${checkedOn}.
 
