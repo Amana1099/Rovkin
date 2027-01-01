@@ -16,7 +16,7 @@ export const nav = [
       { title: 'Arms and hands', href: prosthetics.upper.path, items: ['hands', 'hooks', 'elbows', 'partial'].map(t) },
       { title: 'Legs and feet', href: prosthetics.lower.path, items: ['knees', 'feet', 'liners'].map(t) },
     ],
-    feature: { href: guidePath('prosthetic-k-levels'), img: 'knee', kicker: 'Guide', label: 'Prosthetic K-levels, K0 to K4' },
+    feature: { href: guidePath('prosthetic-k-levels'), kicker: 'Guide', label: 'Prosthetic K-levels, K0 to K4' },
   },
   {
     id: 'robotics', href: '/medical-robotics/', label: 'Medical Robotics',
@@ -39,7 +39,7 @@ export const nav = [
         ],
       },
     ],
-    feature: { href: guidePath('patient-transfer-equipment-evaluation'), img: 'transfer', kicker: 'Guide', label: 'How to evaluate patient transfer equipment' },
+    feature: { href: guidePath('patient-transfer-equipment-evaluation'), kicker: 'Guide', label: 'How to evaluate patient transfer equipment' },
   },
   {
     id: 'services', href: '/services/', label: 'Services',
@@ -47,7 +47,7 @@ export const nav = [
       { title: 'Before you buy', href: '/services/', items: services.slice(0, 2).map((s) => [s.path, s.nav, s.short]) },
       { title: 'After you buy', href: '/services/', items: services.slice(2).map((s) => [s.path, s.nav, s.short]) },
     ],
-    feature: { href: '/downloads/', img: 'cart', kicker: 'Free PDFs', label: 'Worksheets and scorecards for your team' },
+    feature: { href: '/downloads/', kicker: 'Free PDFs', label: 'Worksheets and scorecards for your team' },
   },
   {
     id: 'resources', href: '/guides/', label: 'Resources',
@@ -64,7 +64,7 @@ export const nav = [
         ],
       },
     ],
-    feature: { href: guidePath('fda-registered-cleared-approved'), img: 'liner', kicker: 'Guide', label: 'FDA registered, cleared or approved?' },
+    feature: { href: guidePath('fda-registered-cleared-approved'), kicker: 'Guide', label: 'FDA registered, cleared or approved?' },
   },
   { id: 'manufacturers', href: '/manufacturers/', label: 'Manufacturers' },
 ];

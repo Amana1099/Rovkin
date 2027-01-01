@@ -35,8 +35,6 @@ export const prosthetics = {
       'Bionic hands, powered elbows and wrists, and partial-hand devices, sourced for licensed prosthetic clinics. Compare control types and what each maker requires.',
     h1: 'Hands, arms and fingers',
     lead: 'We help licensed prosthetic clinics compare upper-limb systems and coordinate the order, from a single electrode kit to a full arm.',
-    img: 'hand',
-    alt: 'Illustration of a white and graphite bionic hand seen from the back, with an orange ring at the wrist',
     rowsTitle: 'What we source',
     rows: [
       ['Multi-articulating hands', 'Fingers that move individually, with preset grips for tasks such as pinching, holding a cup or typing.', 'Hand size, weight, grip force, water rating, wrist fitting'],

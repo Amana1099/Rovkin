@@ -171,8 +171,7 @@ export const types = {
     related: ['knees', 'feet', 'elbows'], guide: 'prosthetic-k-levels',
   },
   gait: {
-    path: '/rehabilitation-robotics/gait-and-exoskeletons/', nav: 'Gait trainers and exoskeletons', hub: 'rehab', models: 'gait', category: 'rehabilitation', img: 'rehab',
-    alt: 'Illustration of a lower-body rehabilitation exoskeleton on a stand, with padded cuffs and orange-ringed joints',
+    path: '/rehabilitation-robotics/gait-and-exoskeletons/', nav: 'Gait trainers and exoskeletons', hub: 'rehab', models: 'gait', category: 'rehabilitation',
     short: 'Clinic systems and personal exoskeletons for walking.',
     title: 'Exoskeletons & Gait Trainers for Clinics | Rovkin Robotics',
     description: 'Robotic gait trainers and exoskeletons compared by setting, user height and weight limits, and the conditions each maker lists. For rehabilitation programs.',

@@ -1,8 +1,8 @@
 import { site, tel, mailto } from './site.mjs';
 import {
   layout, pageHero, btn, more, pic, table, checks, faq, contactBand, inquiryUrl, inquiryForm, esc, longDate, imageUrl,
-  recordsTable, rolesTable, publishedCredentials, modelSections, definition, CONSULT, isTall,
-  modelFrame, askUrl, showcaseBand, makerRoster, makerName, scene, samBand, samPortrait, samBio, DISCLAIMER, countLabel,
+  recordsTable, rolesTable, publishedCredentials, modelSections, definition, CONSULT,
+  askUrl, showcaseBand, makerRoster, makerName, scene, samBand, samPortrait, samBio, DISCLAIMER, countLabel,
   breadcrumbJsonLd, serviceJsonLd, faqJsonLd, articleJsonLd, modelsJsonLd,
 } from './partials.mjs';
 import { prosthetics, categories, byKey } from './content/categories.mjs';
@@ -26,10 +26,13 @@ const ask = (request) => inquiryUrl(request ? { path: 'facility', request } : { 
 const general = inquiryUrl({ path: 'general' });
 
 // ---------------------------------------------------------------- SHARED BLOCKS
-/** Image tile for any page object that has path, nav, short and img. */
+/**
+ * Link card for any page object that has path, nav and short. Cards are text only: a card and the page it opens are
+ * two places, and a picture appears in one place only. Give a card a picture only if nothing else on the site uses it.
+ */
 const tile = (c, { cls = '', note = c.operator || '' } = {}) => `<a class="tile${cls ? ` ${cls}` : ''}" href="${c.path}">
-        ${pic(c.img, '', { cls: isTall(c.img) ? 'tall' : '', sizes: cls.includes('wide') ? '(max-width: 760px) 100vw, 50vw' : '(max-width: 620px) 100vw, 34vw' })}
-        <div class="tile-body"><h3>${c.nav}</h3><p>${c.short}</p>${note ? `<p class="op">${note}</p>` : ''}</div>
+        <h3>${c.nav}</h3><p>${c.short}</p>
+        <p class="op">${note}<span class="go" aria-hidden="true">→</span></p>
       </a>`;
 const typeTile = (k) => tile(types[k], { note: countLabel(typeCount(types[k])) });
 const typeTiles = (keys, title, lead = '') => `
@@ -42,7 +45,7 @@ const typeTiles = (keys, title, lead = '') => `
     </div>
   </div>
 </section>`;
-const guideTile = (g) => tile({ path: guidePath(g.slug), nav: g.nav, short: g.description, img: g.img }, { note: 'Read the guide', cls: 'slim' });
+const guideTile = (g) => tile({ path: guidePath(g.slug), nav: g.nav, short: g.description }, { note: 'Read the guide' });
 
 const docRow = (d) => `<li><div><h3><a href="${docPath(d.slug)}">${d.title}</a></h3><p>${d.short}</p><p class="op">${d.for}</p></div><a class="btn btn-secondary" href="${docPath(d.slug)}">Open PDF<span class="visually-hidden">: ${d.title}</span></a></li>`;
 const docBlock = (slug) => (slug ? `<section class="section" aria-labelledby="doc-h"><div class="wrap"><h2 id="doc-h">Take this with you</h2><ul class="docs">${docRow(docBySlug[slug])}</ul></div></section>` : '');
@@ -57,18 +60,19 @@ const hubs = {
 };
 
 // ---------------------------------------------------------------- HOME
-// The models on the home page, in this order. Names, makers and photos come from models.mjs.
+// The models on the home page, in this order. Names and makers come from models.mjs. A model's photo is on its own page only.
 // A link to the full list closes the grid, so an odd number leaves no empty space.
 const LINEUP = ['brainco-bionic-hand', 'covvi-hand', 'i-limb-quantum', 'bebionic', 'taska-handgen2', 'hero-arm', 'michelangelo'];
 const lineup = LINEUP.map((id) => models.hands.items.find((m) => m.id === id));
 const lineupWord = word(lineup.length).replace(/^./, (c) => c.toUpperCase());
 
 const momentCard = (m) => `<li><a class="moment" href="${m.link[0]}">
-        <div class="ratio-43">${scene(m, { sizes: '(max-width: 620px) 100vw, 50vw' })}</div>
+        ${scene(m, { sizes: '(max-width: 620px) 100vw, 50vw' })}
         <h3>${m.title}</h3><p>${m.text}</p><span class="more" aria-hidden="true">${m.link[1]} →</span><span class="visually-hidden">See ${m.link[1].toLowerCase()}</span></a></li>`;
 
+const limbTile = (hub, nav, short) => tile({ path: hub.path, nav, short }, { note: countLabel(hub.types.reduce((n, k) => n + typeCount(types[k]), 0)) });
+
 const lineupCard = (m) => `<li class="lineup-card">
-        ${modelFrame(m)}
         <p class="kind">Bionic hand</p>
         <h3>${esc(m.name)}</h3><p class="by">${esc(makerName(m.maker))}</p>
         <p class="model-links"><a href="${types.hands.path}#${m.id}">Compare<span class="visually-hidden"> the ${esc(m.name)}</span></a><a href="${askUrl('upper-limb', m)}">Ask about it<span class="visually-hidden">: ${esc(m.name)}</span></a></p></li>`;
@@ -137,8 +141,10 @@ ${showcaseBand(showcase)}
       <p class="section-lead">Hands, elbows, knees and feet come from different makers, each with its own account rules, training and lead times. We give licensed clinics one place to compare them and one contact for the order.</p>
       <p class="fine">For licensed prosthetic and orthotic clinics. Patients are assessed and fitted by their own clinician.</p>
     </div>
-    <a class="flagship-hand" href="/prosthetics/upper-limb/">${pic('hand', prosthetics.upper.alt, { sizes: '(max-width: 620px) 100vw, 40vw' })}<span>Arms and hands</span></a>
-    <a class="flagship-leg" href="/prosthetics/lower-limb/">${pic('leg', prosthetics.lower.alt, { sizes: '(max-width: 620px) 60vw, 26vw' })}<span>Legs and feet</span></a>
+    <div class="tiles pairs">
+      ${limbTile(prosthetics.upper, 'Arms and hands', 'Bionic hands, electric hooks, elbows and full arms, and devices for partial hands and fingers.')}
+      ${limbTile(prosthetics.lower, 'Legs and feet', 'Microprocessor and powered knees, ankles, feet, liners and suspension.')}
+    </div>
   </div>
 </section>
 
@@ -263,12 +269,12 @@ ${contactBand({ href: consult(c.key) })}`,
   });
 }
 
-/** A category with a single product type gets one wide row instead of a lone tile. */
+/** A category with a single product type gets one wide row instead of a lone card. */
 function typeRow(t, title, label = `Compare ${t.nav.toLowerCase()}`) {
   return `<section class="section" aria-labelledby="types-h">
-  <div class="wrap type-row">
-    ${pic(t.img, t.alt, { sizes: '(max-width: 900px) 100vw, 50vw' })}
-    <div><h2 id="types-h">${title}</h2><p class="answer-lead">${t.lead}</p>${btn(t.path, label, 'secondary')}</div>
+  <div class="wrap split type-row">
+    <h2 id="types-h">${title}</h2>
+    <div><p class="answer-lead">${t.lead}</p>${btn(t.path, label, 'secondary')}</div>
   </div>
 </section>`;
 }
@@ -278,7 +284,7 @@ function typePage(t) {
   const { crumbs: parent, section } = hubs[t.hub];
   const crumbs = [...parent, [t.path, t.nav]];
   const g = t.guide && guideBySlug[t.guide];
-  const related = [...t.related.map((k) => tile(types[k], { cls: 'slim', note: '' })), ...(t.relatedPaths || []).map((p) => tile(categories.find((c) => c.path === p), { cls: 'slim', note: '' })), ...(g ? [guideTile(g)] : [])];
+  const related = [...t.related.map((k) => tile(types[k], { note: '' })), ...(t.relatedPaths || []).map((p) => tile(categories.find((c) => c.path === p), { note: '' })), ...(g ? [guideTile(g)] : [])];
   return layout({
     path: t.path,
     section,
@@ -317,7 +323,6 @@ const prostheticsHub = () => {
   return layout({
     path: '/prosthetics/',
     cta: consult('prosthetics'),
-    img: 'hand',
     title: 'Advanced Limb Prosthetics for Clinics | Rovkin Robotics',
     description:
       'Upper- and lower-limb prosthetic systems for licensed O&P clinics: bionic hands, elbows, knees, ankles, feet and components, compared and sourced in one place.',
@@ -326,8 +331,6 @@ const prostheticsHub = () => {
 ${pageHero({
   h1: 'Advanced limb prosthetics',
   lead: 'For licensed orthotic and prosthetic clinics that want to compare systems across makers, understand each maker’s requirements and place one coordinated order.',
-  img: 'hand',
-  alt: upper.alt,
   crumbs,
   actions: `${btn(consult('prosthetics'), CONSULT)}${btn(tel, `Call ${site.phoneDisplay}`, 'secondary')}`,
 })}
@@ -391,7 +394,7 @@ const transport = () => {
   ];
   return layout({
     path: '/transport/',
-    img: 'delivery',
+    img: 'cart',
     title: 'Patient Transfer & Hospital Robots | Rovkin Robotics',
     description:
       'Two kinds of hospital transport equipment: powered systems that move patients between surfaces, and self-driving robots that carry supplies. Compare both here.',
@@ -463,8 +466,8 @@ ${pageHero({
     ${categories
       .map(
         (c) => `<article class="row-item">
-      <a href="${c.path}" class="row-img" tabindex="-1" aria-hidden="true">${pic(c.img, '', { sizes: '(max-width: 760px) 100vw, 40vw' })}</a>
-      <div><h2><a href="${c.path}">${c.nav}</a></h2><p>${c.lead}</p><p class="op">${c.operator}</p></div>
+      <h2><a href="${c.path}">${c.nav}</a></h2>
+      <div><p>${c.lead}</p><p class="op">${c.operator}</p></div>
     </article>`
       )
       .join('\n    ')}
@@ -494,7 +497,7 @@ ${pageHero({
   <div class="wrap">
     <h2 id="browse">Four services</h2>
     <div class="tiles four">
-      ${services.map((x) => tile(x, { cls: 'slim' })).join('\n      ')}
+      ${services.map((x) => tile(x)).join('\n      ')}
     </div>
   </div>
 </section>
@@ -544,7 +547,6 @@ const servicePage = (x) => {
     path: x.path,
     section: '/services/',
     cta: ask(x.request),
-    img: x.img,
     title: x.title,
     description: x.description,
     jsonLd: [breadcrumbJsonLd(crumbs), serviceJsonLd(x), faqJsonLd(x.faq)],
@@ -570,14 +572,13 @@ const guidesHub = () => {
   const crumbs = [['/guides/', 'Guides']];
   return layout({
     path: '/guides/',
-    img: 'knee',
     title: 'Prosthetics & Medical Robot Buying Guides | Rovkin Robotics',
     description:
       'Plain-language guides for clinics and hospitals: prosthetic knees, myoelectric arms, K-levels, FDA terms, patient transfer equipment and robot pilots.',
     jsonLd: [breadcrumbJsonLd(crumbs)],
     body: `
 ${pageHero({ h1: 'Buying guides', lead: 'Each guide answers one question in the first paragraph, then shows the detail and the official sources behind it.', crumbs })}
-${guides.filter((g) => g.feature).map((g) => typeRow({ path: guidePath(g.slug), img: g.img, alt: g.alt, lead: g.description, nav: g.nav }, g.h1, 'Read the guide')).join('')}
+${guides.filter((g) => g.feature).map((g) => typeRow({ path: guidePath(g.slug), lead: g.description, nav: g.nav }, g.h1, 'Read the guide')).join('')}
 <section class="section" aria-labelledby="all">
   <div class="wrap"><h2 id="all">Pick a question</h2><div class="tiles">
       ${guides.filter((g) => !g.feature).map(guideTile).join('\n      ')}
@@ -598,15 +599,14 @@ const guidePage = (g) => {
     path,
     section: '/guides/',
     cta: consult(g.category),
-    img: g.img,
     title: g.title,
     description: g.description,
     updated: g.updated,
     type: 'article',
-    jsonLd: [breadcrumbJsonLd(crumbs), articleJsonLd({ path, h1: g.h1, description: g.description, updated: g.updated, image: imageUrl(g.img) }), faqJsonLd(g.faq)],
+    jsonLd: [breadcrumbJsonLd(crumbs), articleJsonLd({ path, h1: g.h1, description: g.description, updated: g.updated, image: imageUrl() }), faqJsonLd(g.faq)],
     body: `
 <article>
-${pageHero({ h1: g.h1, lead: g.answer, img: g.img, alt: g.alt, portrait: g.img === 'leg', crumbs, byline: `By ${site.name}. Facts checked <time datetime="${g.updated}">${longDate(g.updated)}</time>.` })}
+${pageHero({ h1: g.h1, lead: g.answer, crumbs, byline: `By ${site.name}. Facts checked <time datetime="${g.updated}">${longDate(g.updated)}</time>.` })}
 ${g.table ? `<section class="section" aria-labelledby="compare"><div class="wrap"><h2 id="compare">Side by side</h2>${table({ ...g.table, cls: 'compare' })}</div></section>` : ''}
 <div class="section guide-body"><div class="wrap guide-cols">
   <nav class="toc" aria-label="On this page"><p>On this page</p><ul>${toc.map(([id, l]) => `<li><a href="#${id}">${l}</a></li>`).join('')}</ul></nav>
@@ -619,7 +619,7 @@ ${faq('faq', 'Questions', g.faq)}
 <section class="section tint" aria-labelledby="sources"><div class="wrap split"><h2 id="sources">Sources</h2><ul class="plain-list">${g.sources.map(([l, u]) => `<li><a href="${u}" rel="noopener">${esc(l)}</a></li>`).join('')}</ul></div></section>
 </article>
 ${docBlock(g.doc)}
-${linked.length ? `<section class="section" aria-labelledby="related"><div class="wrap"><h2 id="related">Look at the products</h2><div class="tiles${linked.length === 2 ? ' pairs' : ''}">${linked.map((c) => tile(c, { cls: 'slim', note: '' })).join('')}</div></div></section>` : ''}
+${linked.length ? `<section class="section" aria-labelledby="related"><div class="wrap"><h2 id="related">Look at the products</h2><div class="tiles${linked.length === 2 ? ' pairs' : ''}">${linked.map((c) => tile(c, { note: '' })).join('')}</div></div></section>` : ''}
 ${contactBand({ href: consult(g.category) })}`,
   });
 };
@@ -892,6 +892,7 @@ const about = () => {
   const crumbs = [['/about/', 'About']];
   return layout({
     path: '/about/',
+    img: 'hero',
     title: 'About Rovkin Robotics | Medical Robotics & Prosthetics',
     description:
       'Rovkin Robotics in West Palm Beach sources and coordinates medical robotics and limb prosthetics for clinics, hospitals and rehabilitation centers.',

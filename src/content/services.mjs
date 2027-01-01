@@ -3,7 +3,7 @@
 
 export const services = [
   {
-    path: '/services/sourcing-and-quotes/', request: 'quote', nav: 'Sourcing and quotes', img: 'knee',
+    path: '/services/sourcing-and-quotes/', request: 'quote', nav: 'Sourcing and quotes',
     short: 'Compare models and get one itemized quote.',
     title: 'Prosthetics & Medical Equipment Sourcing | Rovkin Robotics',
     description: 'How Rovkin Robotics sources prosthetics and medical robotics: we compare models, confirm account rules and lead times, and give you one itemized quote.',
@@ -20,7 +20,7 @@ export const services = [
     guide: 'sourcing-prosthetics-from-several-makers', doc: 'clinic-sourcing-worksheet',
   },
   {
-    path: '/services/demonstrations-training/', request: 'demo', nav: 'Demonstrations and training', img: 'glove',
+    path: '/services/demonstrations-training/', request: 'demo', nav: 'Demonstrations and training',
     short: 'Set up a trial and the maker’s own training.',
     title: 'Equipment Demonstrations & Staff Training | Rovkin Robotics',
     description: 'We arrange manufacturer demonstrations, trials and training for prosthetics and medical robotics, and give your team a scoring sheet so results compare fairly.',
@@ -36,7 +36,7 @@ export const services = [
     doc: 'equipment-evaluation-scorecard',
   },
   {
-    path: '/services/delivery-installation/', nav: 'Delivery and installation', img: 'cart',
+    path: '/services/delivery-installation/', nav: 'Delivery and installation',
     short: 'Shipping, site preparation and acceptance checks.',
     title: 'Delivery & Installation Coordination | Rovkin Robotics',
     description: 'We coordinate shipping, site preparation, authorized installation and acceptance checks for medical robotics and prosthetics, with one contact for every party.',
@@ -51,7 +51,7 @@ export const services = [
     ],
   },
   {
-    path: '/services/maintenance-warranty/', request: 'support', nav: 'Maintenance and warranty', img: 'arm',
+    path: '/services/maintenance-warranty/', request: 'support', nav: 'Maintenance and warranty',
     short: 'Service dates, repair requests and warranty claims.',
     title: 'Maintenance & Warranty Coordination | Rovkin Robotics',
     description: 'We track service dates, submit repair requests and follow up warranty claims with the manufacturer for prosthetics, rehabilitation and hospital robotics.',
