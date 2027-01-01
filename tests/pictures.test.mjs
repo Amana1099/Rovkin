@@ -1,28 +1,21 @@
 // One picture, one place. A card, the page it opens, the menu and a PDF are all separate places.
 // Crops and other sizes of a picture count as the same picture, so keep its name when you add one: knee-680, knee-1360.
+// `npm run pictures` compares new pictures with the rest by what they show. It needs a browser, so this file only checks that it was run.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { pages } from '../src/pages.mjs';
 import { site } from '../src/site.mjs';
 import { documents, docPath } from '../src/content/documents.mjs';
+import { CARD, SAME, asset, compare, compared, hashOf, nameOf, picturesIn } from '../scripts/pictures.mjs';
 
-const asset = (src) => new URL(`../src${src}`, import.meta.url);
-const PICTURE = /\/assets\/(?:img|video)\/[\w./-]+?\.(?:webp|jpe?g|png|avif|gif|svg)\b/g;
-const BRAND = /^\/assets\/img\/(?:logo|icon|favicon)[\w-]*\.\w+$/; // logo and icons
-const CARD = '/assets/img/og-image.jpg'; // the plain brand card, shared by every page without a picture of its own
-
-/** "/assets/img/knee-680.webp" → "img/knee". Every size, crop and format of a picture has the same name. */
-const nameOf = (src) => src.replace(/^\/assets\//, '').replace(/\.\w+$/, '').replace(/-(?:\d{3,4}|phone|desktop|small|large|crop|thumb)$/, '');
 /** The same file saved under two names is still one picture. */
 const seen = new Map();
 const pictureOf = (src) => {
-  const hash = createHash('sha256').update(readFileSync(asset(src))).digest('hex');
+  const hash = hashOf(src);
   if (!seen.has(hash)) seen.set(hash, nameOf(src));
   return seen.get(hash);
 };
-const picturesIn = (html) => [...new Set([...html.matchAll(PICTURE)].map(([src]) => src))].filter((src) => !BRAND.test(src));
 
 /** Each spot on a page where a picture shows, as the set of pictures in it. A page without repeats has one set per picture. */
 const spotsIn = (html) => [...html.matchAll(/<picture[\s\S]*?<\/picture>|<video[\s\S]*?<\/video>|<img\b[^>]*>|style="[^"]*url\([^"]*"/g)]
@@ -47,6 +40,19 @@ test('the picture check notices a repeat on one page, on two pages and in anothe
   assert.equal(repeats([{ place: '/a/', html: a + b }]).length, 1);
   assert.equal(repeats([{ place: '/a/', html: a }, { place: '/b/', html: b }]).length, 1);
   assert.equal(repeats([{ place: '/a/', html: a }, { place: '/b/', html: '<img src="/assets/img/models/revo-2.webp"><img src="/assets/img/models/revo-3.webp">' }]).length, 0, 'different pictures pass');
+});
+test('every picture on a page was compared with all the others by what it shows', () => {
+  const record = compared(), used = [...new Set(built.flatMap(({ html }) => picturesIn(html)))].filter((src) => src !== CARD);
+  assert.deepEqual(used.filter((src) => record[src] !== hashOf(src)), [], 'new or changed pictures: run `npm run pictures`, which finds copies and crops under any name');
+});
+test('the comparison finds another size, a crop and a mirrored copy, and lets a different picture pass', () => {
+  // Made-up pictures: soft blobs on a plain backdrop, drawn at any size from any part of the scene
+  const scene = (seed) => { const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647, blobs = Array.from({ length: 14 }, () => [r(), r(), 0.03 + r() * 0.1, r() * 200 - 100]); return (x, y) => 128 + blobs.reduce((v, [bx, by, size, tone]) => v + tone * Math.exp(-((x - bx) ** 2 + (y - by) ** 2) / size ** 2), 0); };
+  const shot = (name, draw, w, h, x = 0, y = 0, width = 1, height = 1, flip = false) => ({ name, w, h, gray: Array.from({ length: w * h }, (_, i) => { const px = i % w; return draw(x + (width * ((flip ? w - 1 - px : px) + 0.5)) / w, y + (height * (Math.floor(i / w) + 0.5)) / h); }) });
+  const one = scene(7), two = scene(99), whole = shot('whole', one, 240, 180), score = (other, done) => compare([{ ...whole, done }, { ...other, done }])[0]?.[1];
+  for (const copy of [shot('size', one, 120, 90), shot('crop', one, 240, 180, 0.3, 0.2, 0.5, 0.5), shot('tall crop', one, 120, 240, 0.35, 0.05, 0.3, 0.8), shot('mirrored', one, 200, 150, 0, 0, 1, 1, true)]) assert.ok(score(copy) >= SAME, `${copy.name}: ${score(copy)}`);
+  assert.ok(score(shot('other', two, 240, 180)) < SAME);
+  assert.equal(score(shot('size', one, 120, 90), true), undefined, 'two pictures that were compared before are skipped');
 });
 test('style sheets hold no pictures, and the PDFs hold none that a page already shows', () => {
   for (const f of readdirSync(asset('/assets/css/'))) assert.deepEqual(picturesIn(readFileSync(asset(`/assets/css/${f}`), 'utf8')), [], f);
