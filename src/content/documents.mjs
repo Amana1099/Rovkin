@@ -53,11 +53,11 @@ export const documents = [
     intro: `Rovkin Robotics sources and coordinates limb prosthetics and medical robotics for healthcare facilities. We are based in West Palm Beach, Florida. This page explains how a manufacturer can work with us.`,
     blocks: [
       ['h', 'Who we focus on'],
-      ['p', 'Prosthetic and orthotic clinics, hospitals, rehabilitation centers, orthopedic and therapy practices, veterans’ care facilities and senior living. South Florida first, with institutional inquiries from across the United States.'],
+      ['p', 'Prosthetic and orthotic clinics, hospitals, rehabilitation centers, orthopedic and therapy practices, veterans’ care facilities and senior living. Our territory is nationwide, across the United States.'],
       ['h', 'Ways to work together'],
       ['p', 'Referral. We introduce qualified clinics and facilities. You sell, contract and support directly.'],
       ['p', 'Dealer or reseller. We quote and coordinate orders on your terms and price rules.'],
-      ['p', 'Territory distribution. We represent a product line in an agreed area, with shared goals.'],
+      ['p', 'Territory distribution. We represent a product line across the United States, with shared goals.'],
       ['p', 'Demonstrations and pilots. We find sites, prepare the evaluation and gather feedback.'],
       ['h', 'How your products are presented'],
       ['p', 'Names, logos and images appear only with your written permission. Claims match your approved labeling. We call a company a partner only after an agreement is signed. Clinical questions go to licensed clinicians or to your clinical team, and complaints and safety reports are passed to you promptly.'],
