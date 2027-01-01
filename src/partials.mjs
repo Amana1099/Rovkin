@@ -12,6 +12,8 @@ export const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 export const longDate = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+/** Keeps words like "K-levels" on one line. */
+const whole = (html) => html.replace(/\b[A-Z]-[a-z]+/g, '<span class="whole">$&</span>');
 const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
 
 // ---------- Structured data. Everything here must also be visible on the page.
@@ -146,7 +148,7 @@ function header(path, section, cta) {
                 .join('')}</ul></div>`
             )
             .join('\n          ')}
-          <a class="mega-feature" href="${n.feature.href}"><small>${esc(n.feature.kicker)}</small>${esc(n.feature.label)}<span class="go" aria-hidden="true">→</span></a>
+          <a class="mega-feature" href="${n.feature.href}"><small>${esc(n.feature.kicker)}</small><span>${whole(esc(n.feature.label))}</span><span class="go" aria-hidden="true">→</span></a>
         </div>
       </div>`;
   const logo = '<a class="brand" href="/"><img src="/assets/img/logo-ink.svg" width="470" height="100" alt="Rovkin Robotics home"></a>';
@@ -302,7 +304,7 @@ export function pageHero({ h1, lead, actions = '', img = '', alt = '', portrait 
   <div class="wrap page-hero-row">
     <div class="page-hero-copy">
       ${crumbNav(crumbs)}
-      <h1>${h1.replace(/\b[A-Z]-[a-z]+/g, '<span class="whole">$&</span>')}</h1>
+      <h1>${whole(h1)}</h1>
       <p class="lead">${lead}</p>
       ${byline ? `<p class="byline">${byline}</p>` : ''}
       ${actions ? `<div class="actions">${actions}</div>` : ''}

@@ -67,9 +67,6 @@ export const prosthetics = {
       'Microprocessor and powered knees, ankles, feet, liners and connecting components, sourced for licensed prosthetic clinics across the United States.',
     h1: 'Knees, ankles and feet',
     lead: 'We help licensed prosthetic clinics source complete lower-limb systems and the parts between them, matched to what each maker says will work together.',
-    img: 'leg',
-    portrait: true,
-    alt: 'Illustration of a prosthetic leg with a carbon-fiber socket, a white knee unit, a steel pylon and a carbon-fiber foot',
     rowsTitle: 'What we source',
     rows: [
       ['Microprocessor knees', 'Sensors and a processor adjust the knee’s resistance as the person walks. Most don’t push the leg forward.', 'Activity level, weight limit, water rating, battery life'],
