@@ -692,7 +692,7 @@ button[disabled] { opacity: .6; cursor: progress; }
 .downloads-list a { display: inline-block; font-weight: 600; }
 .downloads-list span { display: block; margin-top: 3px; color: var(--muted); font-size: 15px; }
 .line-nav { padding-block: 28px 0; }
-.line-nav + .section { padding-top: clamp(44px, 5vw, 72px); }
+.section.line-nav + .section:not(.tint):not(.on-dark) { padding-top: clamp(44px, 5vw, 72px); }
 .line-nav .quick { margin: 0; }
 .line-nav .quick span { color: var(--muted); font-weight: 400; }
 @media (max-width: 900px) { .split-even { grid-template-columns: minmax(0, 1fr); } }

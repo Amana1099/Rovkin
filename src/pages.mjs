@@ -356,10 +356,11 @@ const productTitle = (p) => {
   return first([`${p.name}${noun}${by} | Rovkin Robotics`, `${p.name}${by} | Rovkin Robotics`, `${p.name}${noun} | Rovkin Robotics`, `${p.name} | Rovkin Robotics`], 60);
 };
 const productDescription = (p) => {
-  const extra = sheetOf(p) || p.downloads.length ? ' and downloads' : '';
-  const labels = p.specs.map(([l]) => l.toLowerCase());
-  const lists = [4, 3, 2, 1].map((n) => labels.slice(0, n)).filter((l) => l.length);
-  const said = lists.map((l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : l[0]));
+  const files = Boolean(sheetOf(p) || p.downloads.length), extra = files ? ' and downloads' : '';
+  // The figures the table holds, by name: "Weight, small" and "Weight, medium" are both "weight". Names that only make sense beside their value stay out.
+  const labels = [...new Set(p.specs.map(([l]) => l.split(',')[0]).filter((l) => !/\d|\b(?:for|by|at|is|of|to|it|on)$|^(?:for|not|what|lifts|needs|versions?|model|models|included|user must|best|made)\b/i.test(l)).map((l) => l.replace(/^[A-Z](?=[a-z\s])/, (c) => c.toLowerCase())))];
+  const lists = [5, 4, 3, 2, 1].map((n) => labels.slice(0, n)).filter((l) => l.length);
+  const said = lists.map((l) => (files ? l.join(', ') : l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : l[0]));
   return first([
     ...said.map((x) => `${fullName(p)}, ${p.noun.toLowerCase()}: ${x}${extra}. Request a quote from Rovkin Robotics. Ships nationwide.`),
     `${fullName(p)}, ${p.noun.toLowerCase()}: specifications${extra}. Request a quote from Rovkin Robotics. Ships nationwide.`,
@@ -382,8 +383,8 @@ const availability = (p) => (p.us === 'sold'
 const productFaq = (p) => {
   const name = fullName(p);
   const list = [[`How do I get a price for the ${name}?`, `Send a quote request with the quantity, the setting and the date you need it. Rovkin Robotics confirms availability, lead time and account requirements with the manufacturer, then sends one itemized quote. Prices aren’t published here because they depend on size, options, training and service.`]];
-  const figs = keyFigures(p, 4);
-  if (figs.length >= 2) list.push([`What are the main specifications of the ${name}?`, `The manufacturer publishes these figures: ${figs.map(([k, v]) => `${k.replace(/^./, (c) => c.toLowerCase())}, ${v.replace(/^(About|Up to|From|Approx)/, (w) => w.toLowerCase())}`).join('; ')}. The full table is on this page.`]);
+  const figs = keyFigures(p, 4).filter(([, v]) => !/^(?:Not applicable|—)$/.test(v));
+  if (figs.length >= 2) list.push([`What are the main specifications of the ${name}?`, `The manufacturer publishes these figures. ${figs.map(([k, v]) => `${k}: ${v}.`).join(' ')} The full table is on this page.`]);
   list.push([`Where does Rovkin Robotics supply the ${name}?`, p.us === 'sold'
     ? 'To clinics and healthcare facilities across the United States, with shipping nationwide from our coordination office in West Palm Beach, Florida. Fitting, prescription and clinical use stay with licensed professionals at your facility.'
     : 'We serve clinics and healthcare facilities across the United States and ship nationwide. For this model we first confirm US availability and its regulatory record with the manufacturer, and tell you the answer before you commit to anything.']);

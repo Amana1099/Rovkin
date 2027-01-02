@@ -25,10 +25,11 @@ export const nameOf = (src) => src.replace(/^\/assets\//, '').replace(/\.\w+$/, 
 export const SAME = 0.9;
 
 /** Looked at side by side: different products of a similar shape on the same plain backdrop. */
+const KNEES = ['allux-2', 'c-leg-4', 'genium-x4', 'navii', 'orion3', 'plie-3', 'power-knee', 'quattro', 'rheo-knee-xc'];
 const DIFFERENT = new Set([
-  'img/models/c-leg-4 and img/models/orion3', 'img/models/orion3 and img/models/power-knee', 'img/models/c-leg-4 and img/models/power-knee',
-  'img/models/genium-x4 and img/models/orion3', 'img/models/covvi-hand and img/models/i-limb-quantum',
-]);
+  ...KNEES.flatMap((a, i) => KNEES.slice(i + 1).map((b) => [a, b])), // nine knees from four makers, each in its own picture
+  ['covvi-hand', 'i-limb-quantum'], ['junior-myo', 'navii'], ['iarm', 'navii'],
+].map(([a, b]) => `img/models/${a} and img/models/${b}`));
 
 /** Gray pixels, row by row → a picture from which any area can be averaged quickly. */
 export function picture(w, h, gray) {

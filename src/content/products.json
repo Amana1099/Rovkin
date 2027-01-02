@@ -569,7 +569,10 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Össur i-Limb Ultra bionic hand with a black shell and silver fingers, standing on its flexing wrist"
+  }
  },
  "bebionic": {
   "article": "8E70 / 8E71 / 8E72",
@@ -1034,7 +1037,10 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "TASKA Prosthetics TASKA CX hand in dark gray, seen from the back with the fingers reaching forward"
+  }
  },
  "taska-handgen2": {
   "article": null,
@@ -1361,7 +1367,10 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Steeper Myo Kinisi hand under a clear skin-tone cover that shows the thumb and two working fingers"
+  }
  },
  "junior-myo": {
   "article": null,
@@ -1508,7 +1517,10 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Steeper Junior Myo child-size hand with its working fingers visible through a skin-tone cover"
+  }
  },
  "hero-pro": {
   "article": null,
@@ -1790,7 +1802,7 @@
     "https://openbionics.com/wp-content/uploads/2025/06/d101347_01-01-Hero-RGD_Hero-PRO-User-Manual-EN.docx.pdf"
    ],
    [
-    "Adds heavier work such as gardening, farming and warehouse tasks",
+    "Adds heavier work such as gardening and farming",
     "https://openbionics.com/wp-content/uploads/2025/06/d101347_01-01-Hero-RGD_Hero-PRO-User-Manual-EN.docx.pdf"
    ]
   ],
@@ -1802,7 +1814,10 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Open Bionics Hero RGD hand in black, back view with a round white button and hinged wrist"
+  }
  },
  "hero-arm": {
   "article": null,
@@ -2055,7 +2070,10 @@
    ]
   ],
   "downloads": [],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Ottobock AxonHook with two slim black hooks above a silver drive unit and a ribbed wrist sleeve"
+  }
  },
  "electric-greifer": {
   "article": "8E33=9-1 / 8E34=9-1",
@@ -2168,7 +2186,10 @@
    ]
   ],
   "downloads": [],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Ottobock System Electric Greifer DMC VariPlus in gray with its two gripping tips open"
+  }
  },
  "dynamicarm-plus": {
   "article": "12K110N",
@@ -2288,7 +2309,10 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Ottobock DynamicArm Plus elbow and forearm in skin tone with a metal ring at the upper end"
+  }
  },
  "espire": {
   "article": null,
@@ -2557,7 +2581,10 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Naked Prosthetics PIPDriver finger prosthesis in dark gray, side view with its ring and hinge points"
+  }
  },
  "mcpdriver": {
   "article": "NPD1-0001",
@@ -2677,7 +2704,10 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Naked Prosthetics MCPDriver finger prosthesis with silver linkage, finger ring and black hand strap"
+  }
  },
  "thumbdriver": {
   "article": "NPD1-0007",
@@ -2794,7 +2824,10 @@
    ]
   ],
   "downloads": [],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Naked Prosthetics ThumbDriver thumb prosthesis with a black tip, double silver linkage and hand mount"
+  }
  },
  "griplock": {
   "article": "NPD1-0012",
@@ -2915,7 +2948,10 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Naked Prosthetics GripLock Finger with a ridged black fingertip and silver locking base, side view"
+  }
  },
  "i-digits-quantum": {
   "article": null,
@@ -3038,7 +3074,10 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Össur i-Digits Quantum partial hand with five powered digits and a wrist battery band"
+  }
  },
  "revo-1": {
   "article": null,
@@ -3075,8 +3114,8 @@
    ],
    [
     "Hand size",
-    "183 mm long, 100 mm wide",
-    "https://www.brainco-hz.com/#/product/dexterous"
+    "183 mm long, 86 mm across the palm",
+    "https://www.brainco-hz.com/docs/revolimb-hand/en/revo1/parameters.html"
    ],
    [
     "Touch sensing",
@@ -3090,7 +3129,7 @@
    ],
    [
     "Interfaces",
-    "RS485, CAN",
+    "RS485, CAN; Advanced version RS485, CAN FD, EtherCAT",
     "https://www.brainco-hz.com/docs/revolimb-hand/en/revo1/parameters.html"
    ],
    [
@@ -3151,9 +3190,21 @@
     "https://www.brainco-hz.com/docs/revolimb-hand/en/revo1/download.html"
    ]
   ],
-  "indications": [],
+  "indications": [
+   [
+    "For robot integration over RS-485",
+    "https://www.brainco-hz.com/docs/revolimb-hand/en/revo1/introduction.html"
+   ],
+   [
+    "For tasks that need fine manipulation",
+    "https://www.brainco-hz.com/docs/revolimb-hand/en/revo1/parameters.html"
+   ]
+  ],
   "downloads": [],
-  "us": "ask"
+  "us": "ask",
+  "picture": {
+   "alt": "BrainCo Revo 1 robot hand in dark gray, palm side with ribbed thumb base and silver wrist ring"
+  }
  },
  "revo-2": {
   "article": null,
@@ -3624,7 +3675,7 @@
    [
     "Knee flexion",
     "135° maximum, 120° with a 15° flexion stop",
-    "https://shop.ottobock.us/store/medias/Genium-X4-Instructions-for-Use-User-Version-6-2024.pdf?context=bWFzdGVyfHJvb3R8NDA1MTcxNnxhcHBsaWNhdGlvbi9wZGZ8aGQzL2gzZi85NDAzOTc1NDk5ODA2LnBkZnxiMTA3YWFlMWE1NmI1OWZlZWQwZGE5NmU3ZWQ1YTE4ZmZiMDhhZmU5YWZiNmY2YjVmMWJiMmRkMmI4YTNlYTQ0"
+    "https://shop.ottobock.us/store/medias/Genium-X4-Instructions-for-Use-Professionals-6-2024.pdf?context=bWFzdGVyfHJvb3R8NDM2ODIyN3xhcHBsaWNhdGlvbi9wZGZ8aDZiL2gzOS85NDAzOTc1MzAzMTk4LnBkZnw4OTVmZTAzYWE1OTEzMWI4ZTAxZDZkZTgwNjMxNTIwZjZmYWYyZWZhMzRjNTYzNzhlZTk4YjBlMmY2MWJlMTk5"
    ],
    [
     "Weight",
@@ -3974,7 +4025,10 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Össur Rheo Knee XC microprocessor knee in matte black with a textured panel and metal connectors"
+  }
  },
  "navii": {
   "article": "NAV01003",
@@ -4148,7 +4202,10 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Össur Navii microprocessor knee in smooth matte black with a round joint cover, side view"
+  }
  },
  "power-knee": {
   "article": "PKA10003",
@@ -4790,7 +4847,10 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "PROTEOR USA QUATTRO microprocessor knee in black, angled front view with two indicator rings"
+  }
  },
  "allux-2": {
   "article": "NE-Z41 / NE-Z41SH",
@@ -4936,7 +4996,10 @@
     "lang": "en"
    }
   ],
-  "us": "ask"
+  "us": "ask",
+  "picture": {
+   "alt": "PROTEOR USA Allux 2 microprocessor knee in glossy black, side view showing its four-bar joint"
+  }
  },
  "plie-3": {
   "article": "KS3 / KD3",
@@ -5099,7 +5162,10 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "PROTEOR USA Plié 3 microprocessor knee in dark blue-black, side view with the piston showing"
+  }
  },
  "proprio-foot": {
   "article": "PSX01",
@@ -6168,7 +6234,10 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Össur Iceross Seal-In X silicone liner in beige fabric with fine rings along its length"
+  }
  },
  "iceross-synergy": {
   "article": "I-6003XX",
@@ -6283,7 +6352,10 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Össur Iceross Synergy silicone liner in light beige with ribbed fabric and a small pin attachment"
+  }
  },
  "iceross-upper-x": {
   "article": "I-8131XX",
@@ -6379,7 +6451,10 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Össur Iceross Upper-X Locking arm liner in gray fabric with a white end cap and pin socket"
+  }
  },
  "skeo": {
   "article": "6Y70 / 6Y700",
@@ -6550,7 +6625,10 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Ottobock Skeo and Skeo Unique liners side by side, one gray with a pin, one plain white"
+  }
  },
  "proteor-rogue-2": {
   "article": "ROG2",
@@ -10019,7 +10097,10 @@
    ]
   ],
   "downloads": [],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Lindhe Xtend Connect Prime quick-release coupling in steel with a black release knob"
+  }
  },
  "alta-platform": {
   "article": null,
@@ -10317,7 +10398,10 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "ST Engineering Aethon Zena RX delivery robot with a white four-door cabinet and a teal and green design"
+  }
  },
  "t3": {
   "article": null,
@@ -10488,7 +10572,10 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "ST Engineering Aethon T3 and T3XL hospital delivery robot in white with a low flat deck behind it"
+  }
  },
  "holabot": {
   "article": null,
@@ -10872,7 +10959,10 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Pudu Robotics PUDU T300 delivery robot with a flat load deck, handlebar and smiling screen"
+  }
  },
  "lokomat": {
   "article": null,
@@ -11207,7 +11297,10 @@
    ]
   ],
   "downloads": [],
-  "us": "ask"
+  "us": "ask",
+  "picture": {
+   "alt": "Lifeward ReWalk 7 exoskeleton in black with a waist belt, leg straps and foot plates"
+  }
  },
  "amadeo": {
   "article": null,
@@ -11327,7 +11420,10 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Tyromotion Amadeo hand therapy device with a screen, a desk and padded arm supports on a wheeled stand"
+  }
  },
  "diego": {
   "article": null,
@@ -12060,7 +12156,10 @@
    ]
   ],
   "downloads": [],
-  "us": "ask"
+  "us": "ask",
+  "picture": {
+   "alt": "Assistive Innovations iARM robotic arm in black on its column with the two-finger gripper open"
+  }
  },
  "robee-m": {
   "article": null,
@@ -12426,7 +12525,10 @@
    ]
   ],
   "downloads": [],
-  "us": "ask"
+  "us": "ask",
+  "picture": {
+   "alt": "Foxconn with Kawasaki Nurabot nursing robot in white with two arms and blue eyes on its screen"
+  }
  },
  "proteor-rush-evaq8": {
   "article": null,
