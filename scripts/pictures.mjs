@@ -24,12 +24,19 @@ export const nameOf = (src) => src.replace(/^\/assets\//, '').replace(/\.\w+$/, 
 /** Two pictures with this score or more count as the same one. Tested: 57 copies, crops and mirrored copies scored 0.93 to 1, different pictures at most 0.83. */
 export const SAME = 0.9;
 
-/** Looked at side by side: different products of a similar shape on the same plain backdrop. */
-const KNEES = ['allux-2', 'c-leg-4', 'genium-x4', 'navii', 'orion3', 'plie-3', 'power-knee', 'quattro', 'rheo-knee-xc'];
+/** Looked at side by side: different products of a similar shape on the same plain backdrop, or one product from a clearly different side. */
+const LEGS = [
+  ...['allux-2', 'c-leg-4', 'genium-x4', 'navii', 'orion3', 'plie-3', 'power-knee', 'quattro', 'rheo-knee-xc'].map((knee) => `models/${knee}`), // nine knees from different makers
+  'cards/orion3', 'cards/genium-x4', 'cards/dynamicarm-plus', // the open side of one knee, the front of another, an elbow
+  'scenes/row-06-legs-and-feet', // a complete leg
+];
 const DIFFERENT = new Set([
-  ...KNEES.flatMap((a, i) => KNEES.slice(i + 1).map((b) => [a, b])), // nine knees from four makers, each in its own picture
-  ['covvi-hand', 'i-limb-quantum'], ['junior-myo', 'navii'], ['iarm', 'navii'],
-].map(([a, b]) => `img/models/${a} and img/models/${b}`));
+  ...LEGS.flatMap((a, i) => LEGS.slice(i + 1).map((b) => [a, b])),
+  ['models/covvi-hand', 'models/i-limb-quantum'], ['models/junior-myo', 'models/navii'], ['models/iarm', 'models/navii'], ['cards/pudu-t300', 'models/navii'],
+  ['cards/navii', 'cards/proteor-pacifica'], ['cards/navii', 'cards/proteor-ethos-lp'], ['cards/navii', 'cards/proteor-gery'],
+  ['cards/proteor-ethos-lp', 'cards/proteor-pacifica'], ['cards/proteor-gery', 'cards/proteor-pacifica'], ['cards/kinetic', 'models/proteor-pacifica'], ['models/proteor-dynadapt', 'models/proteor-shockwave'],
+  ['cards/iceross-seal-in-x', 'cards/iceross-synergy'], ['cards/iceross-seal-in-x', 'models/proteor-pacifica-lp'], ['cards/iceross-seal-in-x', 'models/espire'], ['cards/iceross-upper-x', 'cards/proteor-pacifica'],
+].map((pair) => pair.map((name) => `img/${name}`).sort().join(' and ')));
 
 /** Gray pixels, row by row → a picture from which any area can be averaged quickly. */
 export function picture(w, h, gray) {
@@ -41,35 +48,53 @@ const mirrored = ({ w, h, gray }) => picture(w, h, gray.map((_, i) => gray[i - (
 
 /** Averages an area of a picture into cols × rows cells, then evens out brightness and contrast. */
 function cells({ w, h, sums }, x, y, width, height, cols, rows) {
-  const at = (px, py) => {
-    const x0 = Math.min(w - 1, Math.floor(px)), y0 = Math.min(h - 1, Math.floor(py)), fx = px - x0, fy = py - y0, i = y0 * (w + 1) + x0;
-    return (sums[i] * (1 - fx) + sums[i + 1] * fx) * (1 - fy) + (sums[i + w + 1] * (1 - fx) + sums[i + w + 2] * fx) * fy;
-  };
-  const edge = new Float64Array((cols + 1) * (rows + 1)), out = new Float64Array(cols * rows);
-  for (let r = 0; r <= rows; r++) for (let c = 0; c <= cols; c++) edge[r * (cols + 1) + c] = at(Math.min(w, x + (c * width) / cols), Math.min(h, y + (r * height) / rows));
+  const edge = new Float64Array((cols + 1) * (rows + 1)), out = new Float64Array(cols * rows), left = new Int32Array(cols + 1), into = new Float64Array(cols + 1);
+  for (let c = 0; c <= cols; c++) { const px = Math.min(w, x + (c * width) / cols); left[c] = Math.min(w - 1, Math.floor(px)); into[c] = px - left[c]; }
+  for (let r = 0; r <= rows; r++) {
+    const py = Math.min(h, y + (r * height) / rows), top = Math.min(h - 1, Math.floor(py)), fy = py - top;
+    for (let c = 0; c <= cols; c++) {
+      const i = top * (w + 1) + left[c], fx = into[c];
+      edge[r * (cols + 1) + c] = (sums[i] * (1 - fx) + sums[i + 1] * fx) * (1 - fy) + (sums[i + w + 1] * (1 - fx) + sums[i + w + 2] * fx) * fy;
+    }
+  }
   let mean = 0, size = 0;
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const i = r * (cols + 1) + c; mean += out[r * cols + c] = edge[i + cols + 2] - edge[i + 1] - edge[i + cols + 1] + edge[i]; }
   mean /= out.length;
   for (let i = 0; i < out.length; i++) { out[i] -= mean; size += out[i] ** 2; }
   size = Math.sqrt(size) || 1;
-  return out.map((v) => v / size);
+  for (let i = 0; i < out.length; i++) out[i] /= size;
+  return out;
 }
-const alike = (a, b) => a.reduce((sum, v, i) => sum + v * b[i], 0);
+const alike = (a, b) => { let sum = 0; for (let i = 0; i < a.length; i++) sum += a[i] * b[i]; return sum; };
+
+/** Every area of a picture with one shape, at every size. Kept for the last picture only, because the next part often has the same shape. */
+let last = { whole: null, kept: new Map() };
+function areas(whole, shape, widest, cols, rows) {
+  if (last.whole !== whole) last = { whole, kept: new Map() };
+  const key = `${shape} ${cols} ${rows}`;
+  if (!last.kept.has(key)) {
+    const sizes = [];
+    for (let width = widest; width >= widest * 0.3; width *= 0.88) {
+      const list = [];
+      for (let y = 0; y <= whole.h - width * shape + 0.01; y += (width * shape) / rows) for (let x = 0; x <= whole.w - width + 0.01; x += width / cols) list.push([cells(whole, x, y, width, width * shape, cols, rows), x, y, width]);
+      sizes.push(list);
+    }
+    last.kept.set(key, sizes);
+  }
+  return last.kept.get(key);
+}
 
 /** How well `part` matches the best area of `whole` with its shape, from about a third of the width up to all of it. 1 is a perfect match. */
 export function find(whole, part) {
   const grid = (n) => (part.w >= part.h ? [n, Math.max(6, Math.round((n * part.h) / part.w))] : [Math.max(6, Math.round((n * part.w) / part.h)), n]);
   const shape = part.h / part.w, widest = Math.min(whole.w, whole.h / shape);
   // First a rough look everywhere, at every size
-  const [cols, rows] = grid(14), rough = cells(part, 0, 0, part.w, part.h, cols, rows), starts = [];
-  for (let width = widest; width >= widest * 0.3; width *= 0.88) {
+  const [cols, rows] = grid(14), rough = cells(part, 0, 0, part.w, part.h, cols, rows);
+  const starts = areas(whole, shape, widest, cols, rows).map((list) => {
     let best = [-1];
-    for (let y = 0; y <= whole.h - width * shape + 0.01; y += (width * shape) / rows) for (let x = 0; x <= whole.w - width + 0.01; x += width / cols) {
-      const score = alike(cells(whole, x, y, width, width * shape, cols, rows), rough);
-      if (score > best[0]) best = [score, x, y, width];
-    }
-    starts.push(best);
-  }
+    for (const [area, x, y, width] of list) { const score = alike(area, rough); if (score > best[0]) best = [score, x, y, width]; }
+    return best;
+  });
   starts.sort((a, b) => b[0] - a[0]);
   if (starts[0][0] < 0.7) return starts[0][0];
   // Then line the best candidates up exactly
@@ -89,9 +114,8 @@ export function find(whole, part) {
 /** Every pair of pictures by score, best first. Each item is { name, w, h, gray }; items with the same name are one picture. Two `done` items are skipped. */
 export function compare(items, part = 0, parts = 1) {
   const ready = items.map((p) => ({ name: p.name, done: p.done, plain: picture(p.w, p.h, p.gray), flipped: mirrored(p) })), pairs = new Map();
-  let turn = 0;
-  for (const a of ready) for (const b of ready) {
-    if (a.name === b.name || (a.done && b.done) || turn++ % parts !== part) continue;
+  for (const [i, a] of ready.entries()) for (const b of ready) {
+    if (i % parts !== part || a.name === b.name || (a.done && b.done)) continue;
     const key = [a.name, b.name].sort().join(' and ');
     pairs.set(key, Math.max(pairs.get(key) ?? -1, find(a.plain, b.plain), find(a.plain, b.flipped)));
   }

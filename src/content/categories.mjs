@@ -252,7 +252,7 @@ export const categories = [
     h1: 'Medical humanoids',
     lead: 'Humanoid robots are new to healthcare. We treat them as supervised pilots for nonclinical work, with a clear test and a clear way to stop.',
     types: ['robotHands'],
-    typesTitle: 'Hands for robots',
+    typesTitle: 'Hands for robots', typesImg: 'row-10-hands-for-robots',
     rowsTitle: 'What fits a pilot, and what doesn’t',
     rows: [
       ['Reasonable to test', 'Restocking, fetching sealed supplies, moving empty equipment, greeting visitors and giving directions.', 'One task, one area, one shift'],

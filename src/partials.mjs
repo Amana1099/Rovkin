@@ -318,7 +318,7 @@ export const inquiryUrl = (params) => `/contact/?${new URLSearchParams(params).t
 
 /**
  * Our own picture of the model, shown whole, on the model's own page. Every other place that names the model is text only,
- * unless it has a picture of its own (see cardPic). Never a generic picture.
+ * unless it has a picture of its own (see modelCard). Never a generic picture.
  */
 export function productPic(id, { sizes = '100vw', alt, eager = false, cls = '' } = {}) {
   const p = productById[id];
@@ -402,9 +402,10 @@ const figures = (p, max) => {
 /**
  * A model as a card: name, maker, what it is or its key figures, and the two next steps.
  * The picture from the model's own page never appears here: a card shows a second picture made for it (cardPicOf), or text only.
+ * That second picture has one place too, the list on the model's own category page (pic: true). Cards anywhere else are text only.
  */
-export function modelCard(p, { heading = 'h3', text = true, id = false, sizes = '(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw' } = {}) {
-  const pic = cardPicOf(p);
+export function modelCard(p, { heading = 'h3', text = true, id = false, pic: withPic = false, sizes = '(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw' } = {}) {
+  const pic = withPic ? cardPicOf(p) : null;
   return `<li${id ? ` id="${p.id}"` : ''} class="model-card${pic ? ' has-pic' : ''}">
         ${pic ? `<span class="model-pic"><img src="${pic.src}" sizes="${sizes}" width="800" height="600" alt="${esc(p.picture?.card || fullName(p))}" loading="lazy" decoding="async"></span>` : ''}
         <p class="kind">${kinds[p.kind]}</p>
@@ -415,7 +416,7 @@ export function modelCard(p, { heading = 'h3', text = true, id = false, sizes = 
 
 /** One card per model. */
 const modelList = (key) => `<ul class="model-list cards">${models[key].items.map((m) => `
-      ${modelCard(productById[m.id], { id: true })}`).join('')}
+      ${modelCard(productById[m.id], { id: true, pic: true })}`).join('')}
     </ul>`;
 
 /** "last checked December 24, 2026", or "checked December 24 to 28, 2026" when some entries were added later. */

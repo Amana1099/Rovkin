@@ -1,7 +1,7 @@
 {
  "/": {
   "date": "2027-01-02",
-  "print": "6da77d5c9e0d"
+  "print": "38d274d4aee9"
  },
  "/prosthetics/": {
   "date": "2027-01-02",
@@ -13,39 +13,39 @@
  },
  "/prosthetics/lower-limb/": {
   "date": "2027-01-02",
-  "print": "ff2507e7e8ac"
+  "print": "33c0403068a2"
  },
  "/prosthetics/bionic-hands/": {
   "date": "2027-01-02",
-  "print": "3ebb0c37a043"
+  "print": "e24639c493d2"
  },
  "/prosthetics/electric-hooks/": {
   "date": "2027-01-02",
-  "print": "5258d451c9b2"
+  "print": "233cd59b622d"
  },
  "/prosthetics/elbows-and-arms/": {
   "date": "2027-01-02",
-  "print": "383fef52654c"
+  "print": "06d805c354cb"
  },
  "/prosthetics/partial-hand-and-fingers/": {
   "date": "2027-01-02",
-  "print": "5d3ceab3718e"
+  "print": "adf885ae1e1a"
  },
  "/prosthetics/microprocessor-knees/": {
   "date": "2027-01-02",
-  "print": "d4b3d1370ee2"
+  "print": "e490b61663f4"
  },
  "/prosthetics/ankles-and-feet/": {
   "date": "2027-01-02",
-  "print": "55e25d5c48f3"
+  "print": "ba8fb37cc1c0"
  },
  "/prosthetics/liners-and-suspension/": {
   "date": "2027-01-02",
-  "print": "d1cca6b57059"
+  "print": "df363d1bc7ba"
  },
  "/rehabilitation-robotics/gait-and-exoskeletons/": {
   "date": "2027-01-02",
-  "print": "21a79a4dfb96"
+  "print": "b046a7171ab7"
  },
  "/rehabilitation-robotics/hand-and-arm-therapy/": {
   "date": "2027-01-02",
@@ -53,27 +53,27 @@
  },
  "/medical-humanoids/robotic-hands/": {
   "date": "2027-01-02",
-  "print": "7e2aa05643e0"
+  "print": "0508d08fc610"
  },
  "/products/": {
   "date": "2027-01-02",
-  "print": "dd2aaefe2cf0"
+  "print": "f1bdf2cabc9d"
  },
  "/prosthetics/bionic-hands/brainco-bionic-hand/": {
   "date": "2027-01-02",
-  "print": "7f8e71b19bc1"
+  "print": "8809d582e1b9"
  },
  "/prosthetics/bionic-hands/covvi-hand/": {
   "date": "2027-01-02",
-  "print": "8e61f462e9b6"
+  "print": "990939217bb5"
  },
  "/prosthetics/bionic-hands/ossur-i-limb-quantum/": {
   "date": "2027-01-02",
-  "print": "5c2070727be1"
+  "print": "abbf157d4dd6"
  },
  "/prosthetics/bionic-hands/ossur-i-limb-ultra/": {
   "date": "2027-01-02",
-  "print": "b7e4ddb2eeb7"
+  "print": "2e79bc0da80f"
  },
  "/prosthetics/bionic-hands/ottobock-bebionic/": {
   "date": "2027-01-02",
@@ -85,7 +85,7 @@
  },
  "/prosthetics/bionic-hands/taska-cx/": {
   "date": "2027-01-02",
-  "print": "83a195402d1d"
+  "print": "7cc0c245cc80"
  },
  "/prosthetics/bionic-hands/taska-handgen2/": {
   "date": "2027-01-02",
@@ -93,7 +93,7 @@
  },
  "/prosthetics/bionic-hands/steeper-myo-kinisi/": {
   "date": "2027-01-02",
-  "print": "fb3cfa96c8fc"
+  "print": "a7bd23991d31"
  },
  "/prosthetics/bionic-hands/open-bionics-hero-pro/": {
   "date": "2027-01-02",
@@ -101,19 +101,19 @@
  },
  "/prosthetics/bionic-hands/open-bionics-hero-rgd/": {
   "date": "2027-01-02",
-  "print": "197cc18a7177"
+  "print": "f371b1d34b6f"
  },
  "/prosthetics/bionic-hands/open-bionics-hero-arm/": {
   "date": "2027-01-02",
-  "print": "2991803f8f52"
+  "print": "b44c7db484cb"
  },
  "/prosthetics/bionic-hands/steeper-junior-myo/": {
   "date": "2027-01-02",
-  "print": "a4b8133fd058"
+  "print": "d38426ba58df"
  },
  "/prosthetics/electric-hooks/ottobock-axonhook/": {
   "date": "2027-01-02",
-  "print": "b02916e2deb5"
+  "print": "53d6f0b46530"
  },
  "/prosthetics/electric-hooks/ottobock-electric-greifer/": {
   "date": "2027-01-02",
@@ -121,11 +121,11 @@
  },
  "/prosthetics/elbows-and-arms/ottobock-dynamicarm-plus/": {
   "date": "2027-01-02",
-  "print": "eff81528375b"
+  "print": "0db46bbc849c"
  },
  "/prosthetics/elbows-and-arms/steeper-espire/": {
   "date": "2027-01-02",
-  "print": "7722164dba8b"
+  "print": "0a5968b891ed"
  },
  "/prosthetics/partial-hand-and-fingers/naked-prosthetics-pipdriver/": {
   "date": "2027-01-02",
@@ -133,11 +133,11 @@
  },
  "/prosthetics/partial-hand-and-fingers/naked-prosthetics-mcpdriver/": {
   "date": "2027-01-02",
-  "print": "dd68e00adbe2"
+  "print": "ec03e416bf1d"
  },
  "/prosthetics/partial-hand-and-fingers/naked-prosthetics-thumbdriver/": {
   "date": "2027-01-02",
-  "print": "e4f8162afa3b"
+  "print": "1f8909e73596"
  },
  "/prosthetics/partial-hand-and-fingers/naked-prosthetics-griplock/": {
   "date": "2027-01-02",
@@ -145,91 +145,215 @@
  },
  "/prosthetics/partial-hand-and-fingers/ossur-i-digits-quantum/": {
   "date": "2027-01-02",
-  "print": "3d77832ad6b0"
+  "print": "87401bb76100"
  },
  "/prosthetics/microprocessor-knees/ottobock-c-leg-4/": {
   "date": "2027-01-02",
-  "print": "9ba27d78d017"
+  "print": "afbcb5b17a3a"
  },
  "/prosthetics/microprocessor-knees/ottobock-genium-x4/": {
   "date": "2027-01-02",
-  "print": "20a72da8aa6e"
+  "print": "68e9ad512062"
  },
  "/prosthetics/microprocessor-knees/ossur-rheo-knee-xc/": {
   "date": "2027-01-02",
-  "print": "a6905246de15"
+  "print": "dfc0047e3c58"
  },
  "/prosthetics/microprocessor-knees/ossur-navii/": {
   "date": "2027-01-02",
-  "print": "f91d741217df"
+  "print": "7e897d36f6e3"
  },
  "/prosthetics/microprocessor-knees/ossur-power-knee/": {
   "date": "2027-01-02",
-  "print": "f9e4cfa30711"
+  "print": "da704f44b435"
  },
  "/prosthetics/microprocessor-knees/blatchford-orion3/": {
   "date": "2027-01-02",
-  "print": "6fe0cca6364b"
+  "print": "5e19108c5cf4"
  },
  "/prosthetics/microprocessor-knees/blatchford-linx/": {
   "date": "2027-01-02",
-  "print": "495f3a92bf1e"
+  "print": "f0311e336767"
  },
  "/prosthetics/microprocessor-knees/proteor-quattro/": {
   "date": "2027-01-02",
-  "print": "ddaeab4540ed"
+  "print": "e184b111effd"
  },
  "/prosthetics/microprocessor-knees/proteor-allux-2/": {
   "date": "2027-01-02",
-  "print": "a2b2342b1cb5"
+  "print": "68ba05ccf5d6"
  },
  "/prosthetics/microprocessor-knees/proteor-plie-3/": {
   "date": "2027-01-02",
-  "print": "4d6309fd4545"
+  "print": "124e4f590ab3"
  },
  "/prosthetics/ankles-and-feet/ossur-proprio-foot/": {
   "date": "2027-01-02",
-  "print": "580fc137033b"
+  "print": "f1d4a30ef817"
+ },
+ "/prosthetics/ankles-and-feet/ottobock-empower/": {
+  "date": "2027-01-02",
+  "print": "609453159755"
+ },
+ "/prosthetics/ankles-and-feet/ottobock-taleo/": {
+  "date": "2027-01-02",
+  "print": "5e7787967e46"
+ },
+ "/prosthetics/ankles-and-feet/blatchford-elan/": {
+  "date": "2027-01-02",
+  "print": "8c8323818423"
+ },
+ "/prosthetics/ankles-and-feet/blatchford-echelon/": {
+  "date": "2027-01-02",
+  "print": "72e2cab72e91"
+ },
+ "/prosthetics/ankles-and-feet/blatchford-avalon-k2/": {
+  "date": "2027-01-02",
+  "print": "0cbd1b801df5"
+ },
+ "/prosthetics/ankles-and-feet/lindhe-xtend-foot-fri/": {
+  "date": "2027-01-02",
+  "print": "d71adc41ef5f"
+ },
+ "/prosthetics/ankles-and-feet/trulife-solas-sls49/": {
+  "date": "2027-01-02",
+  "print": "552a43e8012e"
+ },
+ "/prosthetics/ankles-and-feet/trulife-kinetic/": {
+  "date": "2027-01-02",
+  "print": "bac7e54b60a9"
+ },
+ "/prosthetics/ankles-and-feet/trulife-kinetic-edge/": {
+  "date": "2027-01-02",
+  "print": "9455522a5f93"
+ },
+ "/prosthetics/ankles-and-feet/trulife-kinetic-light/": {
+  "date": "2027-01-02",
+  "print": "8242bb0b8b98"
+ },
+ "/prosthetics/ankles-and-feet/proteor-rogue-2/": {
+  "date": "2027-01-02",
+  "print": "e56319814747"
+ },
+ "/prosthetics/ankles-and-feet/proteor-rampage/": {
+  "date": "2027-01-02",
+  "print": "ad3a30971bcd"
+ },
+ "/prosthetics/ankles-and-feet/proteor-rampage-lp/": {
+  "date": "2027-01-02",
+  "print": "951f735fb832"
+ },
+ "/prosthetics/ankles-and-feet/proteor-hipro/": {
+  "date": "2027-01-02",
+  "print": "a9d701ae378c"
+ },
+ "/prosthetics/ankles-and-feet/proteor-rush-evaq8/": {
+  "date": "2027-01-02",
+  "print": "45e8921a9871"
+ },
+ "/prosthetics/ankles-and-feet/proteor-rover/": {
+  "date": "2027-01-02",
+  "print": "dd081ee4e06d"
+ },
+ "/prosthetics/ankles-and-feet/proteor-kid/": {
+  "date": "2027-01-02",
+  "print": "0d45bc7cbb12"
+ },
+ "/prosthetics/ankles-and-feet/proteor-chopart/": {
+  "date": "2027-01-02",
+  "print": "633d841f127c"
+ },
+ "/prosthetics/ankles-and-feet/proteor-shockwave/": {
+  "date": "2027-01-02",
+  "print": "3f24d7213ed7"
+ },
+ "/prosthetics/ankles-and-feet/proteor-agilix/": {
+  "date": "2027-01-02",
+  "print": "6560fbbe95e3"
+ },
+ "/prosthetics/ankles-and-feet/proteor-dynadapt/": {
+  "date": "2027-01-02",
+  "print": "046fafc96be5"
+ },
+ "/prosthetics/ankles-and-feet/proteor-sierra/": {
+  "date": "2027-01-02",
+  "print": "c3018d64815b"
+ },
+ "/prosthetics/ankles-and-feet/proteor-highlander/": {
+  "date": "2027-01-02",
+  "print": "0eb8ae5e8d8a"
+ },
+ "/prosthetics/ankles-and-feet/proteor-pacifica/": {
+  "date": "2027-01-02",
+  "print": "fa86907797de"
+ },
+ "/prosthetics/ankles-and-feet/proteor-pacifica-lp/": {
+  "date": "2027-01-02",
+  "print": "40ed2eed4709"
+ },
+ "/prosthetics/ankles-and-feet/proteor-ethos-lp/": {
+  "date": "2027-01-02",
+  "print": "cb025815b916"
+ },
+ "/prosthetics/ankles-and-feet/proteor-dynastep/": {
+  "date": "2027-01-02",
+  "print": "39d1f66db1d6"
+ },
+ "/prosthetics/ankles-and-feet/proteor-gery/": {
+  "date": "2027-01-02",
+  "print": "adf40651cfeb"
+ },
+ "/prosthetics/ankles-and-feet/proteor-hopper/": {
+  "date": "2027-01-02",
+  "print": "cb0ed5b58df4"
+ },
+ "/prosthetics/ankles-and-feet/proteor-exoneo-core/": {
+  "date": "2027-01-02",
+  "print": "3addf6e9c887"
+ },
+ "/prosthetics/ankles-and-feet/proteor-outsider/": {
+  "date": "2027-01-02",
+  "print": "67035eb3e98c"
  },
  "/prosthetics/liners-and-suspension/ossur-iceross-seal-in-x/": {
   "date": "2027-01-02",
-  "print": "986d612e46d0"
+  "print": "8872d8377e35"
  },
  "/prosthetics/liners-and-suspension/ossur-iceross-synergy/": {
   "date": "2027-01-02",
-  "print": "f3ea157357ae"
+  "print": "ba1151027e74"
  },
  "/prosthetics/liners-and-suspension/ossur-iceross-upper-x/": {
   "date": "2027-01-02",
-  "print": "e9da0ad166cc"
+  "print": "f358b020c817"
  },
  "/prosthetics/liners-and-suspension/ottobock-skeo/": {
   "date": "2027-01-02",
-  "print": "3a6e3d07d7d8"
+  "print": "6295f533cd46"
  },
  "/prosthetics/liners-and-suspension/lindhe-xtend-connect/": {
   "date": "2027-01-02",
-  "print": "4ed2421b67db"
+  "print": "d39756f85261"
  },
  "/patient-transfer/able-innovations-alta-platform/": {
   "date": "2027-01-02",
-  "print": "f0ca70e207cc"
+  "print": "72a06ac6f3d3"
  },
  "/hospital-logistics/aethon-zena-rx/": {
   "date": "2027-01-02",
-  "print": "edff71f3e12a"
+  "print": "9a4c041a47f1"
  },
  "/hospital-logistics/aethon-t3/": {
   "date": "2027-01-02",
-  "print": "d2f844a47de1"
+  "print": "f6cfcac85791"
  },
  "/hospital-logistics/pudu-t300/": {
   "date": "2027-01-02",
-  "print": "396a51cd2ffa"
+  "print": "90d6d511339e"
  },
  "/rehabilitation-robotics/gait-and-exoskeletons/lifeward-rewalk-7/": {
   "date": "2027-01-02",
-  "print": "d34cb3cef5a4"
+  "print": "7565a0ec32eb"
  },
  "/rehabilitation-robotics/hand-and-arm-therapy/tyromotion-amadeo/": {
   "date": "2027-01-02",
@@ -237,19 +361,19 @@
  },
  "/assistive-robotic-arms/kinova-jaco/": {
   "date": "2027-01-02",
-  "print": "5a1d2241b744"
+  "print": "5f0d5b9bdf18"
  },
  "/assistive-robotic-arms/assistive-innovations-iarm/": {
   "date": "2027-01-02",
-  "print": "afd6e60db1f1"
+  "print": "73bc401aaf9c"
  },
  "/medical-humanoids/oversonic-robee-m/": {
   "date": "2027-01-02",
-  "print": "1f21814dca32"
+  "print": "f2abd21f076e"
  },
  "/medical-humanoids/foxconn-nurabot/": {
   "date": "2027-01-02",
-  "print": "86ddf0dbc7ed"
+  "print": "42f7268f0e3a"
  },
  "/medical-humanoids/robotic-hands/brainco-revo-3/": {
   "date": "2027-01-02",
@@ -257,11 +381,11 @@
  },
  "/medical-humanoids/robotic-hands/brainco-revo-2/": {
   "date": "2027-01-02",
-  "print": "94cf4dbc11e1"
+  "print": "5f622d1a2d45"
  },
  "/medical-humanoids/robotic-hands/brainco-revo-1/": {
   "date": "2027-01-02",
-  "print": "8dfd1c54fc9f"
+  "print": "1ab287b387b7"
  },
  "/transport/": {
   "date": "2027-01-02",
@@ -269,19 +393,19 @@
  },
  "/medical-robotics/": {
   "date": "2027-01-02",
-  "print": "21b0e725e875"
+  "print": "a02ce8edeb93"
  },
  "/assistive-robotic-arms/": {
   "date": "2027-01-02",
-  "print": "1159d2aab8d1"
+  "print": "42a9f8cdceee"
  },
  "/patient-transfer/": {
   "date": "2027-01-02",
-  "print": "62dde3a7eca1"
+  "print": "c27b814a0dc6"
  },
  "/hospital-logistics/": {
   "date": "2027-01-02",
-  "print": "5105749fc6d1"
+  "print": "ccb4de9508e2"
  },
  "/rehabilitation-robotics/": {
   "date": "2027-01-02",
@@ -289,7 +413,7 @@
  },
  "/medical-humanoids/": {
   "date": "2027-01-02",
-  "print": "a13800cad496"
+  "print": "03c007ed7410"
  },
  "/prosthetics/bionic-hand-suppliers/": {
   "date": "2027-01-02",
@@ -336,8 +460,8 @@
   "print": "be239ae11add"
  },
  "/guides/myoelectric-vs-body-powered/": {
-  "date": "2027-01-01",
-  "print": "8526e0137d6f"
+  "date": "2027-01-02",
+  "print": "aba50efdbbf3"
  },
  "/guides/prosthetic-k-levels/": {
   "date": "2027-01-02",
@@ -352,12 +476,12 @@
   "print": "eee652ce98f9"
  },
  "/guides/hospital-robot-pilot-plan/": {
-  "date": "2027-01-01",
-  "print": "c3356455acaf"
+  "date": "2027-01-02",
+  "print": "3b5c3b3b028e"
  },
  "/guides/sourcing-prosthetics-from-several-makers/": {
   "date": "2027-01-02",
-  "print": "64d66b43f4cf"
+  "print": "a27a9d4f91a9"
  },
  "/faq/": {
   "date": "2027-01-02",
@@ -377,7 +501,7 @@
  },
  "/technology-guide/": {
   "date": "2027-01-02",
-  "print": "54f12f3fb1ee"
+  "print": "f25ef4c9cc60"
  },
  "/about/": {
   "date": "2027-01-02",

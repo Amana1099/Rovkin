@@ -67,9 +67,9 @@
   "products": []
  },
  "gallery-brainco-bionic-hand-2": {
-  "alt": "BrainCo Intelligent Bionic Hand seen from the palm side with slightly curled fingers",
-  "w": 1000,
-  "h": 750,
+  "alt": "Close view of the knuckles and finger joints of the BrainCo Intelligent Bionic Hand",
+  "w": 1360,
+  "h": 1020,
   "products": [
    "brainco-bionic-hand"
   ]
@@ -83,11 +83,773 @@
   ]
  },
  "gallery-i-limb-quantum-2": {
-  "alt": "Össur i-Limb Quantum prosthetic hand seen from the back on a light background",
+  "alt": "Close view of the thumb and metal joints of the Össur i-Limb Quantum hand",
   "w": 1360,
   "h": 1020,
   "products": [
    "i-limb-quantum"
+  ]
+ },
+ "gallery-allux-2-2": {
+  "alt": "Close view of the PROTEOR USA Allux 2 four-bar knee joint in dark blue-black",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "allux-2"
+  ]
+ },
+ "gallery-alta-platform-2": {
+  "alt": "Able Innovations ALTA Platform beside a hospital bed, its blue transfer surface level with the mattress",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "alta-platform"
+  ]
+ },
+ "gallery-axonhook-2": {
+  "alt": "Ottobock AxonHook holding a small hex key between its two black hooks on a workbench",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "axonhook"
+  ]
+ },
+ "gallery-c-leg-4-2": {
+  "alt": "Ottobock C-Leg 4 knee joint in light beige, bent and fitted below a gray socket",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "c-leg-4"
+  ]
+ },
+ "gallery-covvi-hand-2": {
+  "alt": "Ridged fingertips of the COVVI Hand holding a small glass ball",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "covvi-hand"
+  ]
+ },
+ "gallery-dynamicarm-plus-2": {
+  "alt": "Prosthetist holding the Ottobock DynamicArm Plus to show its metal elbow ring and strap",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "dynamicarm-plus"
+  ]
+ },
+ "gallery-espire-2": {
+  "alt": "Close view of the Steeper Espire elbow with its round connector and circuit board",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "espire"
+  ]
+ },
+ "gallery-genium-x4-2": {
+  "alt": "Ottobock Genium X4 knee bent below a carbon socket, with its rear damper in view",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "genium-x4"
+  ]
+ },
+ "gallery-hero-arm-2": {
+  "alt": "Prosthetist lifting the red cover of the Open Bionics Hero Arm on a workbench",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "hero-arm"
+  ]
+ },
+ "gallery-hero-rgd-2": {
+  "alt": "Open Bionics Hero RGD hand wet with water drops, seen from its hinged wrist",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "hero-rgd"
+  ]
+ },
+ "gallery-i-digits-quantum-2": {
+  "alt": "Wrist band of the Össur i-Digits Quantum with its battery and ribbed cable cover",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "i-digits-quantum"
+  ]
+ },
+ "gallery-i-limb-ultra-2": {
+  "alt": "Össur i-Limb Ultra hand holding a blue card between its thumb and index finger",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "i-limb-ultra"
+  ]
+ },
+ "gallery-iceross-seal-in-x-2": {
+  "alt": "Gloved hands rolling back the edge of an Össur Iceross Seal-In X liner",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "iceross-seal-in-x"
+  ]
+ },
+ "gallery-iceross-synergy-2": {
+  "alt": "Steel connector at the closed end of an Össur Iceross Synergy liner, seen up close",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "iceross-synergy"
+  ]
+ },
+ "gallery-iceross-upper-x-2": {
+  "alt": "Gloved hand holding the white pin end of an Össur Iceross Upper-X Locking arm liner",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "iceross-upper-x"
+  ]
+ },
+ "gallery-jaco-2": {
+  "alt": "Kinova Jaco robotic arm picking up a green apple with its three fingers",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "jaco"
+  ]
+ },
+ "gallery-junior-myo-2": {
+  "alt": "Close view of the Steeper Junior Myo child-size hand, its finger mechanism visible inside the cover",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "junior-myo"
+  ]
+ },
+ "gallery-linx-2": {
+  "alt": "Clinician adjusting a screw below the knee unit of the Blatchford Linx limb",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "linx"
+  ]
+ },
+ "gallery-mcpdriver-2": {
+  "alt": "Close view of the silver linkage and finger ring of the Naked Prosthetics MCPDriver",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "mcpdriver"
+  ]
+ },
+ "gallery-myo-kinisi-2": {
+  "alt": "Gloved hands holding a Steeper Myo Kinisi hand with its thumb and fingers open",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "myo-kinisi"
+  ]
+ },
+ "gallery-navii-2": {
+  "alt": "Össur Navii microprocessor knee bent on a stair, fitted below a carbon socket",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "navii"
+  ]
+ },
+ "gallery-orion3-2": {
+  "alt": "Close view of the silver cylinder and control buttons at the back of the Blatchford Orion3 knee",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "orion3"
+  ]
+ },
+ "gallery-plie-3-2": {
+  "alt": "PROTEOR USA Plié 3 microprocessor knee lying on a bench, close view of its joint and piston",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "plie-3"
+  ]
+ },
+ "gallery-power-knee-2": {
+  "alt": "Person seated with an Össur Power Knee bent at the joint, close view",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "power-knee"
+  ]
+ },
+ "gallery-proprio-foot-2": {
+  "alt": "Close view of the Össur Proprio Foot ankle joint above its split carbon toe",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "proprio-foot"
+  ]
+ },
+ "gallery-pudu-t300-2": {
+  "alt": "Base of the Pudu Robotics PUDU T300 delivery robot with its wheel, lights and red stop button",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "pudu-t300"
+  ]
+ },
+ "gallery-quattro-2": {
+  "alt": "Finger pointing to the three status symbols on a PROTEOR USA QUATTRO microprocessor knee",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "quattro"
+  ]
+ },
+ "gallery-revo-2-2": {
+  "alt": "BrainCo Revo 2 robot hand on a mounting plate, holding a white ball",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "revo-2"
+  ]
+ },
+ "gallery-rheo-knee-xc-2": {
+  "alt": "Person seated with an Össur Rheo Knee XC fitted below a carbon socket, close view",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "rheo-knee-xc"
+  ]
+ },
+ "gallery-robee-m-2": {
+  "alt": "Head, shoulders and chest screen of the Oversonic Robotics RoBee M humanoid robot in a hospital room",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "robee-m"
+  ]
+ },
+ "gallery-skeo-2": {
+  "alt": "Close view of the closed end of an Ottobock Skeo liner, with a Skeo Unique liner behind",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "skeo"
+  ]
+ },
+ "gallery-t3-2": {
+  "alt": "Front sensors of the ST Engineering Aethon T3 and T3XL hospital delivery robot in a hallway",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "t3"
+  ]
+ },
+ "gallery-taska-cx-2": {
+  "alt": "Ridged fingertips and palm of the TASKA Prosthetics TASKA CX hand, seen from the front",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "taska-cx"
+  ]
+ },
+ "gallery-thumbdriver-2": {
+  "alt": "Naked Prosthetics ThumbDriver pressing down on a small wooden block",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "thumbdriver"
+  ]
+ },
+ "gallery-xtend-connect-2": {
+  "alt": "Lindhe Xtend Connect Prime coupling seen from above, with its clamp ring and black release knob",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "xtend-connect"
+  ]
+ },
+ "gallery-zena-rx-2": {
+  "alt": "Lower cabinet and lit base of the ST Engineering Aethon Zena RX delivery robot in a hallway",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "zena-rx"
+  ]
+ },
+ "gallery-brainco-bionic-hand-3": {
+  "alt": "Close view of the knuckles and finger joints of the BrainCo Intelligent Bionic Hand",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "brainco-bionic-hand"
+  ]
+ },
+ "gallery-i-limb-quantum-3": {
+  "alt": "Close view of the thumb and metal joints of the Össur i-Limb Quantum hand",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "i-limb-quantum"
+  ]
+ },
+ "gallery-revo-1-2": {
+  "alt": "Close view of two fingertips and metal linkages on the BrainCo Revo 1 robot hand",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "revo-1"
+  ]
+ },
+ "gallery-nurabot-2": {
+  "alt": "Upper body of the Foxconn with Kawasaki Nurabot nursing robot in a hospital room, with both grippers forward",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "nurabot"
+  ]
+ },
+ "gallery-iarm-2": {
+  "alt": "Assistive Innovations iARM robotic arm lifting a red ball from a table with its two-finger gripper",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "iarm"
+  ]
+ },
+ "gallery-rewalk-7-2": {
+  "alt": "Knee joint and leg strap of the Lifeward ReWalk 7 exoskeleton worn over blue jeans",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "rewalk-7"
+  ]
+ },
+ "gallery-avalon-k2-2": {
+  "alt": "Close view of the ankle bolts on the Blatchford AvalonK2 prosthetic foot and its ribbed gray base",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "avalon-k2"
+  ]
+ },
+ "gallery-echelon-2": {
+  "alt": "Close view of the Blatchford Echelon ankle with its two side bolts and carbon heel spring",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "echelon"
+  ]
+ },
+ "gallery-elan-2": {
+  "alt": "Gloved finger pointing to the ankle joint of a Blatchford Elan prosthetic foot on a clinic bench",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "elan"
+  ]
+ },
+ "gallery-empower-2": {
+  "alt": "Close view of the folded carbon spring at the front of the Ottobock Empower powered foot",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "empower"
+  ]
+ },
+ "gallery-kinetic-2": {
+  "alt": "Gloved hand holding the Trulife Kinetic SKF20 foot to show its yellow cushion and side bolt",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "kinetic"
+  ]
+ },
+ "gallery-kinetic-edge-2": {
+  "alt": "Close view of the orange cushion and side joint of the Trulife Kinetic Edge NSKF300 foot",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "kinetic-edge"
+  ]
+ },
+ "gallery-kinetic-light-2": {
+  "alt": "Close view of the brown cushion inside the cut-open shell of the Trulife Kinetic Light NSKF100 foot",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "kinetic-light"
+  ]
+ },
+ "gallery-proteor-agilix-2": {
+  "alt": "PROTEOR USA PROTEOR Agilix carbon foot standing on a teal therapy bench, fitted to a leg",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "proteor-agilix"
+  ]
+ },
+ "gallery-proteor-chopart-2": {
+  "alt": "Hand holding the thin PROTEOR USA RUSH Chopart foot plate level above a table",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "proteor-chopart"
+  ]
+ },
+ "gallery-proteor-dynadapt-2": {
+  "alt": "PROTEOR USA DynAdapt carbon foot seen from the front, its split toe running up to the connector",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "proteor-dynadapt"
+  ]
+ },
+ "gallery-proteor-dynastep-2": {
+  "alt": "Close view of the ankle opening in the skin-tone foot shell of the PROTEOR USA DynaStep",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "proteor-dynastep"
+  ]
+ },
+ "gallery-proteor-exoneo-core-2": {
+  "alt": "Close view of the jointed toe section of the PROTEOR USA EXONEO CORE foot",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "proteor-exoneo-core"
+  ]
+ },
+ "gallery-proteor-gery-2": {
+  "alt": "Close view of the silver connector inside the brown foot shell of the PROTEOR USA Gery",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "proteor-gery"
+  ]
+ },
+ "gallery-proteor-highlander-2": {
+  "alt": "PROTEOR USA Highlander carbon foot seen from the toes, with both blades curving up to the connector",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "proteor-highlander"
+  ]
+ },
+ "gallery-proteor-hipro-2": {
+  "alt": "Heel post and blade of the PROTEOR USA RUSH HiPro foot seen from behind on a stone counter",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "proteor-hipro"
+  ]
+ },
+ "gallery-proteor-hopper-2": {
+  "alt": "Close view of the connector plate and four bolts at the top of the PROTEOR USA Hopper Blade",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "proteor-hopper"
+  ]
+ },
+ "gallery-proteor-kid-2": {
+  "alt": "Gloved finger pointing to the black bumper under the PROTEOR USA RUSH Kid foot",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "proteor-kid"
+  ]
+ },
+ "gallery-proteor-outsider-2": {
+  "alt": "Close view of the gray open frame and blade of the PROTEOR USA OUTSIDER by HOPPER foot",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "proteor-outsider"
+  ]
+ },
+ "gallery-proteor-pacifica-2": {
+  "alt": "Close view of the split toe and carbon weave of the PROTEOR USA Pacifica foot",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "proteor-pacifica"
+  ]
+ },
+ "gallery-proteor-pacifica-lp-2": {
+  "alt": "PROTEOR USA Pacifica LP foot seen from the heel on a marble counter, with its silver connector",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "proteor-pacifica-lp"
+  ]
+ },
+ "gallery-proteor-rampage-2": {
+  "alt": "Close view of the silver ankle bracket on the yellow blade of the PROTEOR USA RUSH RAMPAGE",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "proteor-rampage"
+  ]
+ },
+ "gallery-proteor-rampage-lp-2": {
+  "alt": "Black heel post of the PROTEOR USA RUSH RAMPAGE LP foot seen up close from behind",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "proteor-rampage-lp"
+  ]
+ },
+ "gallery-proteor-rogue-2-2": {
+  "alt": "Gloved finger on the black shock unit of a PROTEOR USA RUSH ROGUE 2 foot",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "proteor-rogue-2"
+  ]
+ },
+ "gallery-proteor-rover-2": {
+  "alt": "Close view of the four heel bolts and silver connector on the PROTEOR USA RUSH ROVER foot",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "proteor-rover"
+  ]
+ },
+ "gallery-proteor-shockwave-2": {
+  "alt": "Close view of the round shock unit at the ankle of the PROTEOR USA ShockWave foot",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "proteor-shockwave"
+  ]
+ },
+ "gallery-proteor-sierra-2": {
+  "alt": "Close view of two bolts through the carbon weave of the PROTEOR USA Sierra foot",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "proteor-sierra"
+  ]
+ },
+ "gallery-solas-sls49-2": {
+  "alt": "Close view of the S-shaped carbon spring of the Trulife Solas SLS49 foot",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "solas-sls49"
+  ]
+ },
+ "gallery-taleo-2": {
+  "alt": "Ottobock Taleo foot seen from the front of its layered split toe, close view",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "taleo"
+  ]
+ },
+ "gallery-xtend-foot-fri-2": {
+  "alt": "Lindhe Xtend Xtend Foot Fri seen from above on a gray floor, with its orange split toe",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "xtend-foot-fri"
+  ]
+ },
+ "row-01-arms-and-hands": {
+  "alt": "TASKA Prosthetics TASKA HandGen2 in black beside an Ottobock Michelangelo Hand in its white glove",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "taska-handgen2",
+   "michelangelo"
+  ]
+ },
+ "row-02-hospital-logistics": {
+  "alt": "ST Engineering Aethon Zena RX delivery robot with four plain white doors in a hospital hallway",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "zena-rx"
+  ]
+ },
+ "row-04-patient-transfer": {
+  "alt": "Three staff members moving a patient from a bed onto an Able Innovations ALTA Platform",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "alta-platform"
+  ]
+ },
+ "row-05-assistive-robotic-arms": {
+  "alt": "Kinova Jaco robotic arm holding a cup for a person in a wheelchair",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "jaco"
+  ]
+ },
+ "row-06-legs-and-feet": {
+  "alt": "Össur Navii knee and Blatchford Echelon foot built into one complete leg with a carbon socket",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "navii",
+   "echelon"
+  ]
+ },
+ "row-10-hands-for-robots": {
+  "alt": "BrainCo Revo 2 robot hand holding a slim silver pen between thumb and index finger",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "revo-2"
+  ]
+ },
+ "row-11-prosthetics-prosthetic-k-levels-guide": {
+  "alt": "Össur Proprio Foot inside a gray running shoe on the edge of a step",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "proprio-foot"
+  ]
+ },
+ "row-12-medical-robotics-patient-transfer-guide": {
+  "alt": "Control panel and joystick of the Able Innovations ALTA Platform with its blue transfer surface behind",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "alta-platform"
+  ]
+ },
+ "top-ankles-and-feet": {
+  "alt": "Blatchford Elan, Ottobock Empower and PROTEOR USA RUSH ROGUE 2 feet in a row on a clinic bench",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "elan",
+   "empower",
+   "proteor-rogue-2"
+  ]
+ },
+ "top-bionic-hands": {
+  "alt": "COVVI Hand and Ottobock bebionic hand standing side by side on a clinic bench",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "covvi-hand",
+   "bebionic"
+  ]
+ },
+ "top-elbows-and-arms": {
+  "alt": "Ottobock DynamicArm Plus bent at the elbow and fitted with a hand, on a steel table",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "dynamicarm-plus"
+  ]
+ },
+ "top-electric-hooks": {
+  "alt": "Ottobock System Electric Greifer DMC VariPlus gripping a blue screwdriver at a workbench",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "electric-greifer"
+  ]
+ },
+ "top-hospital-logistics": {
+  "alt": "Pudu Robotics PUDU T300 and ST Engineering Aethon T3 delivery robots in a hospital corridor",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "pudu-t300",
+   "t3"
+  ]
+ },
+ "top-hospital-robot-pilot-plan": {
+  "alt": "ST Engineering Aethon T3 hospital delivery robot waiting beside an elevator",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "t3"
+  ]
+ },
+ "top-liners-and-suspension": {
+  "alt": "Össur Iceross Seal-In X liner in beige beside an Ottobock Skeo liner in gray-green",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "iceross-seal-in-x",
+   "skeo"
+  ]
+ },
+ "top-lower-limb": {
+  "alt": "Complete prosthetic leg with an Össur Rheo Knee XC standing in a clinic room",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "rheo-knee-xc"
+  ]
+ },
+ "top-medical-humanoids": {
+  "alt": "Oversonic Robotics RoBee M humanoid robot walking beside a clinician in a hospital corridor",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "robee-m"
+  ]
+ },
+ "top-microprocessor-knees": {
+  "alt": "Person in shorts walking on an Össur Navii microprocessor knee in a clinic",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "navii"
+  ]
+ },
+ "top-myoelectric-vs-body-powered": {
+  "alt": "Steeper Myo Kinisi hand beside a Naked Prosthetics MCPDriver finger with its black wrist strap",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "myo-kinisi",
+   "mcpdriver"
+  ]
+ },
+ "top-partial-hand-and-fingers": {
+  "alt": "Person drinking from a cup with a Naked Prosthetics MCPDriver on his index finger",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "mcpdriver"
+  ]
+ },
+ "top-patient-transfer": {
+  "alt": "Able Innovations ALTA Platform beside a hospital bed by a window, seen from the foot end",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "alta-platform"
+  ]
+ },
+ "top-products": {
+  "alt": "Össur i-Limb Quantum hand, Blatchford Orion3 knee and Blatchford Echelon foot on a dark blue surface",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "i-limb-quantum",
+   "orion3",
+   "echelon"
+  ]
+ },
+ "top-robotic-hands": {
+  "alt": "BrainCo Revo 3 robot hand in silver holding a small teal cube between two fingertips",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "revo-3"
   ]
  }
 }

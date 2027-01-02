@@ -89,7 +89,8 @@
    ]
   ],
   "picture": {
-   "alt": "BrainCo Intelligent Bionic Hand in matte black, shown from the back with a silver wrist ring"
+   "alt": "BrainCo Intelligent Bionic Hand in matte black, shown from the back with a silver wrist ring",
+   "card": "BrainCo Intelligent Bionic Hand in dark gray, palm side, with the thumb raised over four fingers"
   },
   "features": [
    [
@@ -235,7 +236,8 @@
    ]
   ],
   "picture": {
-   "alt": "COVVI Hand in black, shown from the palm side with ridged grips and a wrist connector"
+   "alt": "COVVI Hand in black, shown from the palm side with ridged grips and a wrist connector",
+   "card": "COVVI Hand in carbon black seen from above, back side with its small display and steel wrist ring"
   },
   "features": [
    [
@@ -669,7 +671,8 @@
    ]
   ],
   "picture": {
-   "alt": "Ottobock bebionic hand in black, shown from the back with its wrist connector and silver knuckle joints"
+   "alt": "Ottobock bebionic hand in black, shown from the back with its wrist connector and silver knuckle joints",
+   "card": "Ottobock bebionic hand in black, palm side, standing upright with the fingers curved forward"
   },
   "features": [
    [
@@ -820,7 +823,8 @@
    ]
   ],
   "picture": {
-   "alt": "Ottobock Michelangelo hand in its light protective cover, with the thumb open"
+   "alt": "Ottobock Michelangelo hand in its light protective cover, with the thumb open",
+   "card": "Ottobock Michelangelo Hand in its white glove, palm up with the fingers spread"
   },
   "features": [
    [
@@ -1039,7 +1043,8 @@
   ],
   "us": "sold",
   "picture": {
-   "alt": "TASKA Prosthetics TASKA CX hand in dark gray, seen from the back with the fingers reaching forward"
+   "alt": "TASKA Prosthetics TASKA CX hand in dark gray, seen from the back with the fingers reaching forward",
+   "card": "TASKA Prosthetics TASKA CX hand in black, palm side with ridged grip pads and bent fingers"
   }
  },
  "taska-handgen2": {
@@ -1152,7 +1157,8 @@
    ]
   ],
   "picture": {
-   "alt": "TASKA HandGen2 from TASKA Prosthetics in black, seen from the side with the fingers curled and the thumb open"
+   "alt": "TASKA HandGen2 from TASKA Prosthetics in black, seen from the side with the fingers curled and the thumb open",
+   "card": "TASKA Prosthetics TASKA HandGen2 in black standing upright, back view with straight fingers"
   },
   "features": [
    [
@@ -1369,7 +1375,8 @@
   ],
   "us": "sold",
   "picture": {
-   "alt": "Steeper Myo Kinisi hand under a clear skin-tone cover that shows the thumb and two working fingers"
+   "alt": "Steeper Myo Kinisi hand under a clear skin-tone cover that shows the thumb and two working fingers",
+   "card": "Steeper Myo Kinisi hand lying down, with the working fingers visible through the clear cover"
   }
  },
  "junior-myo": {
@@ -1519,7 +1526,8 @@
   ],
   "us": "sold",
   "picture": {
-   "alt": "Steeper Junior Myo child-size hand with its working fingers visible through a skin-tone cover"
+   "alt": "Steeper Junior Myo child-size hand with its working fingers visible through a skin-tone cover",
+   "card": "Steeper Junior Myo child-size hand on its side with the thumb raised above the fingers"
   }
  },
  "hero-pro": {
@@ -1899,7 +1907,8 @@
    ]
   ],
   "picture": {
-   "alt": "Open Bionics Hero Arm with a ribbed blue cover and dark gray fingers, seen from the back of the hand"
+   "alt": "Open Bionics Hero Arm with a ribbed blue cover and dark gray fingers, seen from the back of the hand",
+   "card": "Open Bionics Hero Arm with a red cover and black fingers, full length from socket to fingertips"
   },
   "features": [
    [
@@ -2067,7 +2076,8 @@
   "downloads": [],
   "us": "sold",
   "picture": {
-   "alt": "Ottobock AxonHook with two slim black hooks above a silver drive unit and a ribbed wrist sleeve"
+   "alt": "Ottobock AxonHook with two slim black hooks above a silver drive unit and a ribbed wrist sleeve",
+   "card": "Ottobock AxonHook lying on its side with both black hooks open and the ribbed sleeve behind"
   }
  },
  "electric-greifer": {
@@ -2183,7 +2193,8 @@
   "downloads": [],
   "us": "sold",
   "picture": {
-   "alt": "Ottobock System Electric Greifer DMC VariPlus in gray with its two gripping tips open"
+   "alt": "Ottobock System Electric Greifer DMC VariPlus in gray with its two gripping tips open",
+   "card": "Ottobock System Electric Greifer DMC VariPlus lying on its side with its control dial facing out"
   }
  },
  "dynamicarm-plus": {
@@ -2306,7 +2317,8 @@
   ],
   "us": "sold",
   "picture": {
-   "alt": "Ottobock DynamicArm Plus elbow and forearm in skin tone with a metal ring at the upper end"
+   "alt": "Ottobock DynamicArm Plus elbow and forearm in skin tone with a metal ring at the upper end",
+   "card": "Ottobock DynamicArm Plus in skin tone standing upright, seen from the elbow side with its thin cord"
   }
  },
  "espire": {
@@ -2409,7 +2421,8 @@
    ]
   ],
   "picture": {
-   "alt": "Steeper Espire Elbow and forearm in black, lying down with the open wrist end in front"
+   "alt": "Steeper Espire Elbow and forearm in black, lying down with the open wrist end in front",
+   "card": "Steeper Espire elbow and forearm in black, seen from the elbow end with the joint bent"
   },
   "features": [
    [
@@ -2578,7 +2591,8 @@
   ],
   "us": "sold",
   "picture": {
-   "alt": "Naked Prosthetics PIPDriver finger prosthesis in dark gray, side view with its ring and hinge points"
+   "alt": "Naked Prosthetics PIPDriver finger prosthesis in dark gray, side view with its ring and hinge points",
+   "card": "Naked Prosthetics PIPDriver finger prosthesis seen from its open ring end, with the tip pointing away"
   }
  },
  "mcpdriver": {
@@ -2945,7 +2959,8 @@
   ],
   "us": "sold",
   "picture": {
-   "alt": "Naked Prosthetics GripLock Finger with a ridged black fingertip and silver locking base, side view"
+   "alt": "Naked Prosthetics GripLock Finger with a ridged black fingertip and silver locking base, side view",
+   "card": "Naked Prosthetics GripLock Finger bent at the joint, with its silver locking base in front"
   }
  },
  "i-digits-quantum": {
@@ -3071,7 +3086,8 @@
   ],
   "us": "sold",
   "picture": {
-   "alt": "Össur i-Digits Quantum partial hand with five powered digits and a wrist battery band"
+   "alt": "Össur i-Digits Quantum partial hand with five powered digits and a wrist battery band",
+   "card": "Össur i-Digits Quantum partial hand laid flat, back side with the wrist band and straps"
   }
  },
  "revo-1": {
@@ -3306,7 +3322,8 @@
    ]
   ],
   "picture": {
-   "alt": "BrainCo Revo 2 robot hand in dark gray, shown from the back with the thumb out to the side"
+   "alt": "BrainCo Revo 2 robot hand in dark gray, shown from the back with the thumb out to the side",
+   "card": "BrainCo Revo 2 robot hand in dark gray, side view with the fingers bent over the thumb"
   },
   "features": [
    [
@@ -3439,7 +3456,8 @@
    ]
   ],
   "picture": {
-   "alt": "BrainCo Revo 3 robot hand in silver and white, shown from the back with a round blue badge"
+   "alt": "BrainCo Revo 3 robot hand in silver and white, shown from the back with a round blue badge",
+   "card": "BrainCo Revo 3 robot hand in silver, palm side with five jointed fingers reaching forward"
   },
   "features": [
    [
@@ -3581,7 +3599,8 @@
    ]
   ],
   "picture": {
-   "alt": "Ottobock C-Leg 4 microprocessor knee in dark bronze, seen from the side"
+   "alt": "Ottobock C-Leg 4 microprocessor knee in dark bronze, seen from the side",
+   "card": "Ottobock C-Leg 4 microprocessor knee in light beige, standing upright with the piston showing"
   },
   "features": [
    [
@@ -3769,7 +3788,8 @@
    ]
   ],
   "picture": {
-   "alt": "Ottobock Genium X4 microprocessor knee in metallic gray, side view showing the hydraulic rod"
+   "alt": "Ottobock Genium X4 microprocessor knee in metallic gray, side view showing the hydraulic rod",
+   "card": "Ottobock Genium X4 microprocessor knee in metallic gray, rear view with the charging contact"
   },
   "features": [
    [
@@ -4022,7 +4042,8 @@
   ],
   "us": "sold",
   "picture": {
-   "alt": "Össur Rheo Knee XC microprocessor knee in matte black with a textured panel and metal connectors"
+   "alt": "Össur Rheo Knee XC microprocessor knee in matte black with a textured panel and metal connectors",
+   "card": "Össur Rheo Knee XC microprocessor knee lying at an angle, side view with its round button"
   }
  },
  "navii": {
@@ -4199,7 +4220,8 @@
   ],
   "us": "sold",
   "picture": {
-   "alt": "Össur Navii microprocessor knee in smooth matte black with a round joint cover, side view"
+   "alt": "Össur Navii microprocessor knee in smooth matte black with a round joint cover, side view",
+   "card": "Össur Navii microprocessor knee in matte black lying on its side, seen from above"
   }
  },
  "power-knee": {
@@ -4469,7 +4491,8 @@
    ]
   ],
   "picture": {
-   "alt": "Blatchford Orion3 microprocessor knee in black, side view showing the hydraulic cylinder"
+   "alt": "Blatchford Orion3 microprocessor knee in black, side view showing the hydraulic cylinder",
+   "card": "Blatchford Orion3 microprocessor knee in black, rear view with the silver cylinder and buttons"
   },
   "features": [
    [
@@ -4844,7 +4867,8 @@
   ],
   "us": "sold",
   "picture": {
-   "alt": "PROTEOR USA QUATTRO microprocessor knee in black, angled front view with two indicator rings"
+   "alt": "PROTEOR USA QUATTRO microprocessor knee in black, angled front view with two indicator rings",
+   "card": "PROTEOR USA QUATTRO microprocessor knee lying down with its three status symbols facing up"
   }
  },
  "allux-2": {
@@ -4993,7 +5017,8 @@
   ],
   "us": "ask",
   "picture": {
-   "alt": "PROTEOR USA Allux 2 microprocessor knee in glossy black, side view showing its four-bar joint"
+   "alt": "PROTEOR USA Allux 2 microprocessor knee in glossy black, side view showing its four-bar joint",
+   "card": "PROTEOR USA Allux 2 microprocessor knee in black lying down, with its four-bar joint toward the front"
   }
  },
  "plie-3": {
@@ -5159,7 +5184,8 @@
   ],
   "us": "sold",
   "picture": {
-   "alt": "PROTEOR USA Plié 3 microprocessor knee in dark blue-black, side view with the piston showing"
+   "alt": "PROTEOR USA Plié 3 microprocessor knee in dark blue-black, side view with the piston showing",
+   "card": "PROTEOR USA Plié 3 microprocessor knee in dark blue-black lying on its side, with the piston showing"
   }
  },
  "proprio-foot": {
@@ -5282,7 +5308,8 @@
    ]
   ],
   "picture": {
-   "alt": "Össur Proprio Foot powered prosthetic ankle and split-toe carbon foot"
+   "alt": "Össur Proprio Foot powered prosthetic ankle and split-toe carbon foot",
+   "card": "Össur Proprio Foot seen from behind the heel, with the powered ankle above a carbon blade"
   },
   "features": [
    [
@@ -5536,7 +5563,11 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Ottobock Empower powered prosthetic foot with a tall dark housing above layered carbon springs",
+   "card": "Ottobock Empower powered prosthetic foot seen from behind, with its dark housing and heel spring"
+  }
  },
  "taleo": {
   "article": "1C50",
@@ -5696,7 +5727,11 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Ottobock Taleo carbon prosthetic foot with a silver gray connector and layered split toe springs",
+   "card": "Ottobock Taleo carbon prosthetic foot in level side view, with its layered springs and gray heel block"
+  }
  },
  "elan": {
   "article": "ELAN",
@@ -5840,7 +5875,10 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Blatchford Elan prosthetic foot with a tall black ankle unit and a split carbon blade"
+  }
  },
  "echelon": {
   "article": "EC",
@@ -5976,7 +6014,11 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Blatchford Echelon prosthetic foot with a black hydraulic ankle above split carbon toe springs",
+   "card": "Blatchford Echelon prosthetic foot with its two long carbon toe springs pointing toward the front"
+  }
  },
  "avalon-k2": {
   "article": "AV",
@@ -6090,7 +6132,11 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Blatchford AvalonK2 prosthetic foot with a black hydraulic ankle on a gray ribbed foot base",
+   "card": "Blatchford AvalonK2 prosthetic foot seen from behind the heel, with its gray foot base and black ankle"
+  }
  },
  "iceross-seal-in-x": {
   "article": "I-4443XX / I-4446XX",
@@ -6231,7 +6277,8 @@
   ],
   "us": "sold",
   "picture": {
-   "alt": "Össur Iceross Seal-In X silicone liner in beige fabric with fine rings along its length"
+   "alt": "Össur Iceross Seal-In X silicone liner in beige fabric with fine rings along its length",
+   "card": "Össur Iceross Seal-In X silicone liner in beige, lying down with its rounded closed end in front"
   }
  },
  "iceross-synergy": {
@@ -6349,7 +6396,8 @@
   ],
   "us": "sold",
   "picture": {
-   "alt": "Össur Iceross Synergy silicone liner in light beige with ribbed fabric and a small pin attachment"
+   "alt": "Össur Iceross Synergy silicone liner in light beige with ribbed fabric and a small pin attachment",
+   "card": "Össur Iceross Synergy silicone liner lying down with its smooth white open end in front"
   }
  },
  "iceross-upper-x": {
@@ -6448,7 +6496,8 @@
   ],
   "us": "sold",
   "picture": {
-   "alt": "Össur Iceross Upper-X Locking arm liner in gray fabric with a white end cap and pin socket"
+   "alt": "Össur Iceross Upper-X Locking arm liner in gray fabric with a white end cap and pin socket",
+   "card": "Össur Iceross Upper-X Locking arm liner lying flat, side view with the white end cap"
   }
  },
  "skeo": {
@@ -6622,7 +6671,8 @@
   ],
   "us": "sold",
   "picture": {
-   "alt": "Ottobock Skeo and Skeo Unique liners side by side, one gray with a pin, one plain white"
+   "alt": "Ottobock Skeo and Skeo Unique liners side by side, one gray with a pin, one plain white",
+   "card": "Ottobock Skeo and Skeo Unique liners lying side by side with their open ends in front"
   }
  },
  "proteor-rogue-2": {
@@ -6759,7 +6809,10 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "PROTEOR USA RUSH ROGUE 2 prosthetic foot in yellow with a black shock unit below the connector"
+  }
  },
  "proteor-rampage": {
   "article": "RAM",
@@ -6880,7 +6933,11 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "PROTEOR USA RUSH RAMPAGE prosthetic foot in bright yellow fiberglass with a silver ankle bracket",
+   "card": "PROTEOR USA RUSH RAMPAGE prosthetic foot in yellow seen from behind, with its black heel post"
+  }
  },
  "proteor-rampage-lp": {
   "article": "RAMLP",
@@ -6991,7 +7048,11 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "PROTEOR USA RUSH RAMPAGE LP low prosthetic foot in pale yellow with a black heel post",
+   "card": "PROTEOR USA RUSH RAMPAGE LP low prosthetic foot in pale yellow, level side view"
+  }
  },
  "proteor-hipro": {
   "article": "HIP",
@@ -7112,7 +7173,11 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "PROTEOR USA RUSH HiPro prosthetic foot in cream fiberglass with a black heel post",
+   "card": "PROTEOR USA RUSH HiPro prosthetic foot in cream fiberglass, seen from the front of the toes"
+  }
  },
  "proteor-rover": {
   "article": "ROV",
@@ -7233,7 +7298,11 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "PROTEOR USA RUSH ROVER low prosthetic foot in yellow with four heel bolts and a silver connector",
+   "card": "PROTEOR USA RUSH ROVER low prosthetic foot in yellow, seen from above with its black top plate"
+  }
  },
  "proteor-kid": {
   "article": "KID",
@@ -7329,7 +7398,11 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "PROTEOR USA RUSH Kid child-size prosthetic foot in yellow, seen from above with four heel bolts",
+   "card": "PROTEOR USA RUSH Kid child-size prosthetic foot in yellow, low side view with its black toe bumper"
+  }
  },
  "proteor-chopart": {
   "article": "CHO",
@@ -7448,7 +7521,10 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "PROTEOR USA RUSH Chopart low prosthetic foot plate in cream fiberglass, seen from the side"
+  }
  },
  "proteor-shockwave": {
   "article": "F20",
@@ -7579,7 +7655,11 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "PROTEOR USA ShockWave carbon prosthetic foot with a round black shock unit at the ankle",
+   "card": "PROTEOR USA ShockWave carbon prosthetic foot seen from behind, with the shock unit above the heel"
+  }
  },
  "proteor-agilix": {
   "article": "F15",
@@ -7715,7 +7795,11 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "PROTEOR USA PROTEOR Agilix carbon prosthetic foot with a curved heel and a black ball under the ankle",
+   "card": "PROTEOR USA PROTEOR Agilix carbon prosthetic foot seen from behind the curved heel, with the toes raised"
+  }
  },
  "proteor-dynadapt": {
   "article": "F10",
@@ -7850,7 +7934,11 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "PROTEOR USA DynAdapt carbon prosthetic foot with an upright blade and a silver connector",
+   "card": "PROTEOR USA DynAdapt carbon prosthetic foot in level side view, with its long flat toe"
+  }
  },
  "proteor-sierra": {
   "article": "FS1",
@@ -7977,7 +8065,11 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "PROTEOR USA Sierra carbon prosthetic foot with a curved heel, split toe and two side bolts",
+   "card": "PROTEOR USA Sierra carbon prosthetic foot seen from behind its curved heel, with the split toe ahead"
+  }
  },
  "proteor-highlander": {
   "article": "FS3",
@@ -8104,7 +8196,11 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "PROTEOR USA Highlander carbon prosthetic foot with a curved heel and a split toe",
+   "card": "PROTEOR USA Highlander carbon prosthetic foot in level side view, with its curved heel spring"
+  }
  },
  "proteor-highlander-max": {
   "article": "FS3-H5",
@@ -8351,7 +8447,11 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "PROTEOR USA Pacifica carbon prosthetic foot with a silver connector and a black unit at the heel",
+   "card": "PROTEOR USA Pacifica carbon prosthetic foot seen from straight above, with its split toe"
+  }
  },
  "proteor-pacifica-lp": {
   "article": "FS4",
@@ -8477,7 +8577,11 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "PROTEOR USA Pacifica LP low carbon prosthetic foot with a split toe and a silver connector",
+   "card": "PROTEOR USA Pacifica LP low carbon prosthetic foot in level side view, with the heel plate open below"
+  }
  },
  "proteor-ethos-lp": {
   "article": "LP3-00",
@@ -8614,7 +8718,11 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "PROTEOR USA ETHOS LP low prosthetic foot in black carbon with a thin yellow layer",
+   "card": "PROTEOR USA ETHOS LP low prosthetic foot seen from straight above, with its split black toe"
+  }
  },
  "proteor-dynastep": {
   "article": "1A101",
@@ -8721,7 +8829,11 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "PROTEOR USA DynaStep prosthetic foot with its skin-tone foot shell and five shaped toes",
+   "card": "PROTEOR USA DynaStep prosthetic foot seen from behind, with the heel of its skin-tone foot shell in front"
+  }
  },
  "proteor-gery": {
   "article": "1A200",
@@ -8833,7 +8945,11 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "PROTEOR USA Gery prosthetic foot in a brown foot shell with a silver ankle connector",
+   "card": "PROTEOR USA Gery prosthetic foot in brown seen from above, with the round connector in the shell opening"
+  }
  },
  "proteor-easyrun": {
   "article": "1A920",
@@ -9067,7 +9183,11 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "PROTEOR USA Hopper Blade running foot with a curved black blade and a blue sole pad",
+   "card": "PROTEOR USA Hopper Blade running foot seen from behind its curved black blade"
+  }
  },
  "proteor-exoneo-core": {
   "article": null,
@@ -9172,7 +9292,11 @@
    ]
   ],
   "downloads": [],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "PROTEOR USA EXONEO CORE jointed prosthetic foot in black with a yellow band and a flexing forefoot",
+   "card": "PROTEOR USA EXONEO CORE jointed prosthetic foot seen from the heel, standing flat with its yellow band"
+  }
  },
  "proteor-outsider": {
   "article": null,
@@ -9257,7 +9381,11 @@
    ]
   ],
   "downloads": [],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "PROTEOR USA OUTSIDER by HOPPER foot with a gray open frame and a curved black blade",
+   "card": "PROTEOR USA OUTSIDER by HOPPER foot seen from behind the heel, with the blade curving over the frame"
+  }
  },
  "kinetic-edge": {
   "article": "SKF300 / SKF303",
@@ -9368,7 +9496,11 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Trulife Kinetic Edge NSKF300 prosthetic foot with an orange cushion on a black split-toe plate",
+   "card": "Trulife Kinetic Edge NSKF300 prosthetic foot seen from straight above, with its orange cushion and split toe"
+  }
  },
  "kinetic": {
   "article": "SKF200 / SKF203",
@@ -9490,7 +9622,11 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Trulife Kinetic SKF20 prosthetic foot in navy blue with a yellow cushion and a split toe",
+   "card": "Trulife Kinetic SKF20 prosthetic foot in navy and yellow, seen level from the side"
+  }
  },
  "childs-play-energy": {
   "article": "SEF132 / SEF144",
@@ -9730,7 +9866,11 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Trulife Solas SLS49 carbon prosthetic foot with an S-shaped spring and a long split toe",
+   "card": "Trulife Solas SLS49 carbon prosthetic foot seen from behind, with its S-shaped spring and heel bolts"
+  }
  },
  "kinetic-light": {
   "article": "SKF110 / SKF113",
@@ -9868,7 +10008,11 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "Trulife Kinetic Light NSKF100 prosthetic foot with its foot shell cut open to show the brown cushion",
+   "card": "Trulife Kinetic Light NSKF100 prosthetic foot from the heel side, with the cushion showing through its open shell"
+  }
  },
  "xtend-foot-fri": {
   "article": "H100",
@@ -10001,7 +10145,11 @@
    ]
   ],
   "downloads": [],
-  "us": "ask"
+  "us": "ask",
+  "picture": {
+   "alt": "Lindhe Xtend Xtend Foot Fri prosthetic foot with orange toe blades and a steel ankle cylinder",
+   "card": "Lindhe Xtend Xtend Foot Fri foot from the heel side, with black heel spring and orange toe"
+  }
  },
  "xtend-connect": {
   "article": "A100",
@@ -10395,7 +10543,8 @@
   ],
   "us": "sold",
   "picture": {
-   "alt": "ST Engineering Aethon Zena RX delivery robot with a white four-door cabinet and a teal and green design"
+   "alt": "ST Engineering Aethon Zena RX delivery robot with a white four-door cabinet and a teal and green design",
+   "card": "ST Engineering Aethon Zena RX delivery robot seen from its narrow end, with blue light in the base"
   }
  },
  "t3": {
@@ -10569,7 +10718,8 @@
   ],
   "us": "sold",
   "picture": {
-   "alt": "ST Engineering Aethon T3 and T3XL hospital delivery robot in white with a low flat deck behind it"
+   "alt": "ST Engineering Aethon T3 and T3XL hospital delivery robot in white with a low flat deck behind it",
+   "card": "ST Engineering Aethon T3 and T3XL hospital delivery robot seen from behind its low flat deck"
   }
  },
  "holabot": {
@@ -10956,7 +11106,8 @@
   ],
   "us": "sold",
   "picture": {
-   "alt": "Pudu Robotics PUDU T300 delivery robot with a flat load deck, handlebar and smiling screen"
+   "alt": "Pudu Robotics PUDU T300 delivery robot with a flat load deck, handlebar and smiling screen",
+   "card": "Pudu Robotics PUDU T300 delivery robot in profile with its flat load deck empty"
   }
  },
  "lokomat": {
@@ -11294,7 +11445,8 @@
   "downloads": [],
   "us": "ask",
   "picture": {
-   "alt": "Lifeward ReWalk 7 exoskeleton in black with a waist belt, leg straps and foot plates"
+   "alt": "Lifeward ReWalk 7 exoskeleton in black with a waist belt, leg straps and foot plates",
+   "card": "Lifeward ReWalk 7 exoskeleton in black seen from behind, with the control unit at the waist"
   }
  },
  "amadeo": {
@@ -12042,7 +12194,8 @@
   "downloads": [],
   "us": "ask",
   "picture": {
-   "alt": "Kinova Jaco assistive robotic arm mounted on a power wheelchair beside a window"
+   "alt": "Kinova Jaco assistive robotic arm mounted on a power wheelchair beside a window",
+   "card": "Kinova Jaco robotic arm in black on its base, bent at the elbow with three fingers pointing down"
   }
  },
  "iarm": {
@@ -12512,7 +12665,8 @@
   "downloads": [],
   "us": "ask",
   "picture": {
-   "alt": "Foxconn with Kawasaki Nurabot nursing robot in white with two arms and blue eyes on its screen"
+   "alt": "Foxconn with Kawasaki Nurabot nursing robot in white with two arms and blue eyes on its screen",
+   "card": "Foxconn with Kawasaki Nurabot nursing robot in white, seen straight from the front with its arms lowered"
   }
  },
  "proteor-rush-evaq8": {
@@ -12645,7 +12799,10 @@
     "lang": "en"
    }
   ],
-  "us": "sold"
+  "us": "sold",
+  "picture": {
+   "alt": "PROTEOR USA RUSH EVAQ8 feet: yellow vacuum foot with a silver bracket and a black air hose"
+  }
  },
  "proteor-rush-h2o": {
   "article": null,

@@ -258,7 +258,7 @@ function solution(c, { crumbs, section }) {
     body: `
 ${pageHero({ h1: c.h1, lead: c.opening || c.lead, img: c.img, crumbs, actions: `${btn(consult(c.key), CONSULT)}${c.models ? btn('#models', models[c.models].items.length === 1 ? 'See the model' : 'Compare models', 'secondary') : btn(tel, `Call ${site.phoneDisplay}`, 'secondary')}` })}
 ${c.define ? definition(c.define) : ''}
-${c.types?.length === 1 ? typeRow(types[c.types[0]], c.typesTitle) : c.types ? typeTiles(c.types, c.typesTitle, 'Each page lists the models, with the figures their makers publish.') : ''}
+${c.types?.length === 1 ? typeRow(types[c.types[0]], c.typesTitle, undefined, c.typesImg) : c.types ? typeTiles(c.types, c.typesTitle, 'Each page lists the models, with the figures their makers publish.') : ''}
 ${c.types ? fromLine(c.types, `${c.types.length === 1 ? types[c.types[0]].nav : c.nav} in our line`) : ''}
 ${c.models ? modelSections({ key: c.models, category: c.key, name: c.nav }) : ''}
 <section class="section" aria-labelledby="${c.key === 'humanoids' ? 'fit' : 'types'}">
@@ -503,6 +503,7 @@ function productLine() {
   return layout({
     path: '/products/',
     cta: consult(),
+    share: shareOf('top-products'),
     title: 'Prosthetics & Medical Robotics Products | Rovkin Robotics',
     description: `The Rovkin Robotics product line: ${total} prosthetic and medical robotics models with specifications, for clinics and facilities nationwide. Request a quote.`,
     updated: checkedOn,
