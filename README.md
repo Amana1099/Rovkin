@@ -14,15 +14,17 @@ src/content/types.mjs           Product type pages (bionic hands, knees, gait tr
 src/content/models.mjs          The models on those pages, with the makers' published figures
 src/content/manufacturers.mjs   The prosthetic makers, and the band that shows them on the home page
 src/content/moments.mjs         The home page scenes: pictures, captions and links
-src/media.mjs                   Decides which maker photos and logos may be shown
+src/content/products.mjs        One page per model: addresses, official figures (products.json) and spec sheets
+src/media.mjs                   Decides which product pictures and maker logos may be shown
 src/content/services.mjs        Service pages
 src/content/guides.mjs          Buying guides, with sources
+src/content/buyers.mjs          Pages on how to buy: makers, steps, who does what, questions, sources
 src/content/faqs.mjs            Site-wide questions and answers
 src/content/documents.mjs       Text of the printable PDFs
 src/llms.mjs                    llms.txt, a plain-text map of the site for AI assistants
 src/content/credentials.mjs     Published credentials, official lookup links and the claims gate
 src/content/guide.mjs           Device labels, and the list of signed partners
-src/assets/                     CSS, JS, logos, illustrations, the home page scenes, maker photos and PDFs
+src/assets/                     CSS, JS, logos, the home page scenes, product pictures and PDFs
 scripts/build.mjs               Builds dist/ (pages, favicon, sitemap.xml, robots.txt, llms.txt, fonts)
 scripts/documents.mjs           Makes the PDFs (npm run documents, needs Playwright)
 scripts/page-dates.mjs          Records when each page last changed (npm run dates)
@@ -38,13 +40,13 @@ Main sections:
 
 | Section | Pages |
 |---|---|
-| Prosthetics | `/prosthetics/`, `upper-limb/`, `lower-limb/`, `bionic-hands/`, `electric-hooks/`, `elbows-and-arms/`, `partial-hand-and-fingers/`, `microprocessor-knees/`, `ankles-and-feet/`, `liners-and-suspension/` |
+| Prosthetics | `/prosthetics/`, `upper-limb/`, `lower-limb/`, `bionic-hands/`, `electric-hooks/`, `elbows-and-arms/`, `partial-hand-and-fingers/`, `microprocessor-knees/`, `ankles-and-feet/`, `liners-and-suspension/`, `bionic-hand-suppliers-florida/`, `buying-microprocessor-knees/` |
 | Transport | `/transport/`, `/patient-transfer/`, `/hospital-logistics/` |
-| Rehabilitation | `/rehabilitation-robotics/`, `gait-and-exoskeletons/`, `hand-and-arm-therapy/`, `/assistive-robotic-arms/` |
+| Rehabilitation | `/rehabilitation-robotics/`, `gait-and-exoskeletons/`, `hand-and-arm-therapy/`, `buying-rehabilitation-robots/`, `/assistive-robotic-arms/` |
 | Humanoids | `/medical-humanoids/` |
 | Services | `/services/`, `sourcing-and-quotes/`, `demonstrations-training/`, `delivery-installation/`, `maintenance-warranty/` |
 | Resources | `/guides/` and seven guides, `/faq/`, `/downloads/`, `/technology-guide/`, `/compliance/`, `/about/` |
-| Other | `/`, `/medical-robotics/`, `/manufacturers/`, `/contact/`, `/privacy/` |
+| Other | `/`, `/medical-robotics/`, `/medical-robotics/buying-hospital-robots/`, `/manufacturers/`, `/contact/`, `/privacy/` |
 
 The old addresses `/robot-sales/`, `/service-repairs/` and `/maintenance/` redirect (301) to the closest new page.
 
@@ -54,7 +56,9 @@ The old addresses `/robot-sales/`, `/service-repairs/` and `/maintenance/` redir
 
 - **Credentials** appear only when listed in `src/content/credentials.mjs` with an exact name, holder, issuer, scope, official record link, the date it was checked and its expiry. Expired entries stop the build. Logos also need `logoPermissionOnFile: true`.
 - **Partner** labels need an entry in `partners` (`src/content/guide.mjs`) with `agreementOnFile: true` and a date.
-- **Product photos** appear only with `permissionOnFile: true`, a credit line and alt text on the model in `src/content/models.mjs`. With `false`, the maker's name stands in for the photo. Permission to use a photo isn't a partnership. Maker logos follow the same rule with `logoPermissionOnFile` in `src/content/manufacturers.mjs`.
+- **Product pictures** are Rovkin Robotics' own pictures of the exact model. A maker's stock photo is never published or stored in this repository. A model without a picture has no page of its own yet. Maker logos need written permission: `logoPermissionOnFile` in `src/content/manufacturers.mjs`.
+- **Company facts** live in `src/site.mjs`. The Florida registration, official profiles, and the contact's name and title appear only when complete. `LocalBusiness` data waits for `addressConfirmed: true`. `PRIVATE_PREVIEW=1` marks what is still empty; the public site leaves it out.
+- **How-to-buy pages** (`src/content/buyers.mjs`) build their maker tables from the models. The build stops on an answer over 60 words or a `{{NEEDED: …}}` that hasn't been filled in.
 - **Models** need the maker, a link to the maker's page and one value per column. A figure the maker doesn't publish, or publishes inconsistently, is `null` and shows as "—", with a note that it isn't published.
 - **Prosthetic makers** are listed in `src/content/manufacturers.mjs`. The build stops if that list and the models don't match.
 - A clinician's, facility's or manufacturer's credential belongs to them. Never list it as Rovkin's.
@@ -112,27 +116,27 @@ No analytics service, cookies or personal data are used. Every inquiry in Formsp
 
 Edit `src/pages.mjs` or `src/content/` (copy) or `src/site.mjs` (contact details), run `npm run dates` and `npm test`, then open a pull request. The first command gives changed pages today's date in the sitemap.
 
-**Add a model:** copy an entry in `src/content/models.mjs`, then run `npm test`. The page, the comparison table, the maker directory and the structured data update together.
+**Add a model:** copy an entry in `src/content/models.mjs` and add its figures, key features, indications and the maker's own downloads to `src/content/products.json`, each with its source address. Then run `npm run spec-sheets`, `npm run dates` and `npm test`. The comparison table, the product line page, the maker directory and the structured data update together.
 
-**Add a manufacturer's photo:** put the file in `src/assets/img/models/` and add this to the model:
+**Publish a product page:** save the product's own picture in `src/assets/img/models/` as `<id>.webp` (1200 by 900), `<id>-600.webp` and `<id>.jpg`, add `"picture": { "alt": "…" }` with the maker and model names to `src/content/products.json`, and add the id with the date it goes live to `src/content/released.json`. Then run `npm run spec-sheets`. Until then the model stays in the comparison table and the product line with its key figures and a quote link.
 
-```js
-photo: { src: '/assets/img/models/example.jpg', alt: 'What the photo shows', credit: 'Maker name', permissionOnFile: true }
-```
+**Real products only.** Every product picture shows that exact model. Check it against the maker's own photos first. No generic or invented products. Figures are copied from the maker's data sheet or own pages, with the source address beside each one. A figure the maker doesn't publish is left out.
+
+**Spec sheets:** `npm run spec-sheets` makes one Rovkin PDF for each released product in `src/assets/docs/specs/`, on one page and without a picture. The maker's name, the model name and the figures stay exactly as published.
 
 **Change a PDF:** edit `src/content/documents.mjs`, run `npm run documents`, and commit the new files in `src/assets/docs/`.
 
-**One picture, one place:** each picture shows in one spot on the whole site. A card, the page it opens, the menu and a PDF are separate places, and a crop or another size is the same picture. Link cards, menu cards and rows are therefore text only, and a page without a picture of its own has a text top. `npm test` fails if a picture is used twice, so keep a picture's name when you save another size of it (`knee-680`, `knee-1360`). After adding or changing a picture, run `npm run pictures`. It compares the new picture with all the others by what they show and finds copies, crops and mirrored copies under any name. `npm test` fails until that's done. It can miss a crop narrower than about a third of the picture, and two crops that only partly overlap, so look at new pictures side by side too. A page shares the picture at its top; every other page shares the plain brand card, `og-image.jpg`, which has no photo on it.
+**One picture, one place:** each picture shows in one spot on the whole site. A card, the page it opens and a PDF are separate places, the menu is one place, and a crop or another size is the same picture. A card, row or page top without a picture of its own is text only. `npm test` fails if a picture is used twice, so keep a picture's name when you save another size of it (`<name>-680`). After adding or changing a picture, run `npm run pictures`. It compares the new picture with all the others by what they show and finds copies, crops and mirrored copies under any name. `npm test` fails until that's done. It can miss a crop narrower than about a third of the picture, and two crops that only partly overlap, so look at new pictures side by side too. A page shares the picture at its top; every other page shares the plain brand card, `og-image.jpg`, which has no photo on it.
 
-Illustrations in `src/assets/img/` are original 3D renders made for this site and don't show any manufacturer's product, with two exceptions: `revo3-*` and everything in `src/assets/img/models/` are BrainCo's own pictures.
+**Page pictures:** pictures at the top of a page, in rows and in galleries are in `src/assets/img/scenes/`, with their text, size and the products they show in `src/content/scenes.json`. `gallery-<id>-2` is a second view on that product's page. Add a `.jpg` for a picture at the top of a page, which link previews use. Captions and alt text describe the product, never how the picture was made.
 
-The pictures in `src/assets/img/homepage/` are illustrative scenes supplied by the site owner. They don't show Rovkin patients or a named maker's product, and the page says so. Keep that note.
+The pictures in `src/assets/img/homepage/` are scenes supplied by the site owner. They don't show Rovkin patients, and the page says so. Keep that note.
 
-**See a maker's photo before permission arrives:** `PRIVATE_PREVIEW=1 npm run build` shows photos and logos that are still waiting for permission, and the placeholder text for Sam. It works on your own computer only: the build stops if the setting is ever used on Netlify.
+**Private preview:** `PRIVATE_PREVIEW=1 npm run build` fills missing pictures with temporary stand-ins from `placeholders/`, a folder git ignores, and shows the placeholder text for Sam. It works on your own computer only: the build stops if the setting is ever used on Netlify.
 
 **The band of makers on the home page** is set in `showcase` in `src/content/manufacturers.mjs`. Changing `mode` to `privateLabel` shows a private label line in its place.
 
-The home page film is `src/assets/video/life-back-*.mp4`, with a still picture for each. It was supplied by the site owner, who asked for it to run without a caption. The site owner states that BrainCo has given permission to use its pictures and films. Use other manufacturers' photos or logos only with written permission.
+The home page film is `src/assets/video/life-back-*.mp4`, with a still picture for each. It was supplied by the site owner, who asked for it to run without a caption. Never publish a maker's stock product photo. This covers every maker, BrainCo included, and a maker's permission doesn't change it. Use a maker's logo only with written permission.
 
 ## Search engines and AI assistants
 

@@ -10,6 +10,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "build:preview": "node scripts/build.mjs --preview",
+    "spec-sheets": "node scripts/spec-sheets.mjs",
     "documents": "node scripts/documents.mjs",
     "dates": "node scripts/page-dates.mjs",
     "pictures": "node scripts/pictures.mjs",

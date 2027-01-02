@@ -214,7 +214,7 @@
     if (p === 'facility' || p === 'manufacturer' || p === 'general') form.querySelector('input[name="path"][value="' + p + '"]').checked = true;
     var c = q.get('category');
     var model = (q.get('model') || '').replace(/[^\p{L}\p{N} .,+&()/’'-]/gu, '').slice(0, 90);
-    if (model && !form.elements.message.value) form.elements.message.value = 'We’d like to ask about the ' + model + '.\n';
+    if (model && !form.elements.message.value) form.elements.message.value = (q.get('request') === 'quote' ? 'We’d like pricing and availability for the ' : 'We’d like to ask about the ') + model + '.\n';
     if (c && form.elements.category.querySelector('option[value="' + CSS.escape(c) + '"]')) form.elements.category.value = c;
     var ask = form.elements.request.querySelector('option[data-key="' + CSS.escape(q.get('request') || '') + '"]');
     if (ask) ask.selected = true;

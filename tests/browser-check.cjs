@@ -79,7 +79,7 @@ const toolbar = (text) => /\/\/deploy-preview-\d+--/.test(BASE) && /app\.netlify
       if (m.old) fail(`${path} still mentions ${m.old}`);
       if (m.mixed) fail(`${path} loads something without HTTPS: ${m.mixed.slice(0, 120)}`);
       if (!m.pic?.startsWith(origin + '/')) fail(`${path} social image is ${m.pic}`); else pics.add(new URL(m.pic).pathname);
-      if (!m.ld.includes('Organization')) fail(`${path} has no Organization data`);
+      if (!m.ld.flat().includes('Organization')) fail(`${path} has no Organization data`);
     }
     for (const x of pics) { const r = await p.evaluate((u) => fetch(u).then((q) => `${q.status} ${q.headers.get('content-type')}`), x); if (!/^200 image\//.test(r)) fail(`Social image ${x}: ${r}`); }
     for (const path of seen) { const code = await p.evaluate((u) => fetch(u).then((r) => r.status), path); if (code !== 200) fail(`Broken link ${path}: ${code}`); }
@@ -201,10 +201,10 @@ const toolbar = (text) => /\/\/deploy-preview-\d+--/.test(BASE) && /app\.netlify
       const z = await open({ ...size, reducedMotion: 'reduce' });
       for (const path of ['/', '/prosthetics/bionic-hands/', '/prosthetics/', '/guides/', '/medical-robotics/', '/transport/']) {
         await z.goto(BASE + path);
-        const cut = await z.evaluate(() => [...document.querySelectorAll('main .ratio-43 img, main .frame img, main .page-hero-fig img')].filter((i) => {
+        const cut = await z.evaluate(() => [...document.querySelectorAll('main .ratio-43 img, main .pp img')].filter((i) => {
           const r = i.getBoundingClientRect(), have = r.width / r.height, want = i.width && i.getAttribute('width') / i.getAttribute('height');
           if (getComputedStyle(i).objectFit !== 'contain') return Math.abs(have / want - 1) > 0.03;
-          const f = i.closest('.frame')?.getBoundingClientRect(); return f && (r.bottom > f.bottom + 1 || r.right > f.right + 1);
+          const f = i.closest('.pp')?.getBoundingClientRect(); return f && (r.bottom > f.bottom + 1 || r.right > f.right + 1);
         }).map((i) => i.currentSrc || i.src));
         if (cut.length) fail(`Cropped on ${name} ${path}: ${[...new Set(cut)].join(', ')}`);
       }
@@ -344,7 +344,7 @@ const toolbar = (text) => /\/\/deploy-preview-\d+--/.test(BASE) && /app\.netlify
       if (/sent|confirmed/.test(href)) continue;
       const q = new URL(href, BASE).searchParams; await c.goto(BASE + href, { waitUntil: 'domcontentloaded', referer: BASE + from });
       const got = await c.evaluate(() => { const f = document.getElementById('inquiry-form'), e = f.elements; return { path: f.querySelector('[name=path]:checked').value, category: e.category.value, request: e.request.selectedOptions[0].dataset.key || '', message: e.message.value, from: e.from.value }; });
-      if (got.path !== (q.get('path') || 'facility') || got.category !== (q.get('category') || '') || got.request !== (q.get('request') || '') || (q.get('model') && !/ask about the \S+/.test(got.message)) || got.from !== (from.startsWith('/contact/') && from === '/contact/' ? '' : from)) fail(`${href} on ${from} opens the wrong form: ${JSON.stringify(got)}`);
+      if (got.path !== (q.get('path') || 'facility') || got.category !== (q.get('category') || '') || got.request !== (q.get('request') || '') || (q.get('model') && !/(?:ask about|availability for) the \S+/.test(got.message)) || got.from !== (from.startsWith('/contact/') && from === '/contact/' ? '' : from)) fail(`${href} on ${from} opens the wrong form: ${JSON.stringify(got)}`);
     }
     const hub = await visit(sizes.phone, '/prosthetics/'); await hub.click('main a[href^="/contact/"]'); await hub.waitForURL('**/contact/**', { waitUntil: 'load' });
     if ((await hub.inputValue('#f-category')) !== 'prosthetics' || (await hub.inputValue('[name=from]')) !== '/prosthetics/') fail('Prosthetics page preselects the wrong category');

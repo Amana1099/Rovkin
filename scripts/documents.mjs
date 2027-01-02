@@ -46,7 +46,7 @@ await Promise.all(
     await page.evaluate(() => document.fonts.ready);
     const pdf = await page.pdf({
       format: 'Letter', preferCSSPageSize: true, printBackground: true, tagged: true, outline: true, displayHeaderFooter: true, headerTemplate: '<span></span>',
-      footerTemplate: `<div style="width:100%;padding:0 17mm;font:8pt Arial;color:#465663;display:flex;justify-content:space-between"><span>${site.name}, ${site.phoneDisplay}, ${site.email}. Reviewed ${site.updated}.</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>`,
+      footerTemplate: `<div style="width:100%;padding:0 17mm;font:8pt/1.4 Arial;color:#465663;display:flex;justify-content:space-between;align-items:flex-end"><span><b>${site.name}</b>, ${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postal}<br>${site.phoneDisplay}, ${site.email}. Reviewed ${site.updated}.</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>`,
     });
     await writeFile(join(root, 'src', docPath(d.slug)), pdf);
     console.log(`${d.slug}: ${Math.round(pdf.length / 1024)} KB`);

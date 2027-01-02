@@ -5,3 +5,4 @@ dist-preview/
 .env
 .DS_Store
 test-output/
+placeholders/

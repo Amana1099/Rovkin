@@ -152,10 +152,10 @@ export const guides = [
     h1: 'How to evaluate patient transfer equipment',
     answer: 'Start with the surfaces, not the brochure. Measure the beds, stretchers and tables you move people between, then check patient weight limits, staffing, cleaning and what happens if power fails. Run a short trial on your own unit, time it from start to finish, and score every product on the same sheet.',
     sections: [
-      ['Why hospitals look at this', '<p>OSHA names muscle and joint injuries, mostly from handling patients, as a leading cause of lost workdays in healthcare. It has no legal lifting limit, but its guidance says manual lifting should be minimized in all cases and eliminated when feasible. The figure often quoted is 35 pounds. It comes from research on the NIOSH lifting equation, assumes ideal conditions, and is a guideline and not a regulation.</p>'],
+      ['Why hospitals look at this', '<p>Muscle and joint injuries are a leading cause of lost workdays in healthcare, according to OSHA. Lifting, moving and repositioning patients raise the risk. OSHA has no legal lifting limit, but its guidance says manual lifting should be minimized in all cases and eliminated when feasible. The figure often quoted is 35 pounds. It comes from research on the NIOSH lifting equation, assumes ideal conditions, and is a guideline and not a regulation.</p>'],
       ['Step 1: list your transfers', '<p>Write down the from and to surfaces, how many moves a shift, and which patients are hardest to move. Two or three routes usually make up most of the work. Buy for those.</p>'],
       ['Step 2: measure', '<ol><li>Highest and lowest height of each surface</li><li>Gap between surfaces when side by side</li><li>Clearance under beds and tables</li><li>Door, elevator and storage dimensions</li><li>Distance to a charging point</li></ol><p>Anything going near an MRI scanner needs written confirmation that it is rated for that zone.</p>'],
-      ['Step 3: compare the hard limits', '<p>Published patient limits differ. The system on our <a href="/patient-transfer/">patient transfer page</a> is listed at 350 lb. Ask how many trained staff the instructions require, and whether that changes with patient weight.</p>'],
+      ['Step 3: compare the hard limits', '<p>Published patient limits differ. The system on our <a href="/patient-transfer/">patient transfer page</a> is listed at 352 lb (160 kg). Ask how many trained staff the instructions require, and whether that changes with patient weight.</p>'],
       ['Step 4: run a fair trial', '<ol><li>Use your own beds, sheets and staff.</li><li>Time the whole job, including fetching, setup, cleaning and putting away.</li><li>Include a night shift.</li><li>Practice a power failure and the emergency stop.</li><li>Ask staff, separately, whether they would use it when busy.</li></ol>'],
       ['Step 5: agree who owns it', '<p>Equipment that lives in a locked closet doesn’t get used. Name an owner on each unit, plan refresher training, and decide how faults are reported.</p>'],
     ],
@@ -164,6 +164,7 @@ export const guides = [
       ['How long should a trial last?', 'Long enough to cover every shift and your hardest transfers. One to two weeks on one unit is a sensible minimum.'],
     ],
     sources: [
+      ['OSHA: muscle and joint injuries in hospitals', 'https://www.osha.gov/etools/hospitals/hospital-wide-hazards/work-related-musculoskeletal-disorders'],
       ['OSHA: facts about safe patient handling (OSHA 3708)', 'https://www.osha.gov/sites/default/files/publications/OSHA3708.pdf'],
       ['OSHA: safe patient handling in healthcare', 'https://www.osha.gov/healthcare/safe-patient-handling'],
       ['OSHA interpretation letter: no standard on weight limits', 'https://www.osha.gov/laws-regs/standardinterpretations/2013-06-04-0'],
@@ -198,7 +199,7 @@ export const guides = [
     doc: 'robot-pilot-plan',
   },
   {
-    slug: 'sourcing-prosthetics-from-several-makers', feature: true, updated: '2026-12-26', category: 'prosthetics',
+    slug: 'sourcing-prosthetics-from-several-makers', feature: true, rowImg: 'row-03-how-a-clinic-can-source-prosthetics-from-several-makers', updated: '2026-12-26', category: 'prosthetics',
     nav: 'Sourcing from several makers',
     title: 'Sourcing Prosthetics From Several Makers | Rovkin Robotics',
     description: 'How a prosthetic clinic can source bionic hands, robotic arms, knees and feet from several makers: accounts, training, compatibility, warranty and quotes.',
@@ -221,11 +222,11 @@ export const guides = [
       ['Step 4: read the warranty before the price', '<p>Where you buy can matter as much as what you buy. Some manufacturers’ warranties don’t cover products bought from anyone other than the manufacturer or its authorized dealers, or products that have been altered. Check each maker’s terms.</p><p>Ask every seller, including us, whether the maker will honor the warranty on that sale. Then ask how long it lasts, what it excludes and whether a loaner is included.</p>'],
       ['Step 5: check the payer’s timing', '<p>Medicare requires prior authorization before it will pay for six lower-limb codes: L5856, L5857, L5858, L5973, L5980 and L5987. They include microprocessor knees and certain ankles and feet. The request goes in before the device is provided. The list changes, so check the current version. Private payers set their own rules, and your billing team decides which code applies.</p>'],
       ['Step 6: compare every quote on the same lines', '<ol><li>The device, with its exact version</li><li>Wrist, adapter, battery, charger and glove or cover</li><li>Shipping and lead time as of today</li><li>Training and software</li><li>Trial and return terms</li><li>Warranty, service and loaner terms</li></ol><p>A cheap device with three missing lines isn’t cheap.</p>'],
-      ['Where Rovkin fits', '<p>We turn your need into a requirement list, ask each maker the questions above and put the answers on one itemized quote. See <a href="/services/sourcing-and-quotes/">sourcing and quotes</a>. We don’t make devices, assess patients or fit anything. A model shown on this website is there for reference and doesn’t mean we have an agreement with its maker. If a maker sells only direct, we’ll say so and point you to it.</p>'],
+      ['Where Rovkin fits', '<p>We turn your need into a requirement list, ask each maker the questions above and put the answers on one itemized quote. See <a href="/services/sourcing-and-quotes/">sourcing and quotes</a>. We don’t make devices, assess patients or fit anything. If a maker sells a model only direct, we’ll say so and point you to it.</p>'],
     ],
     faq: [
       ['Can one company supply prosthetics from every maker?', 'Not always. Some makers sell only to clinics that hold an account, or only through their own channels. A sourcing company can still compare the options and tell you which ones to order direct.'],
-      ['Can Rovkin help a Florida clinic compare bionic hands and robotic arms?', 'Yes. We are based in West Palm Beach, Florida, and take inquiries from clinics across the United States. Start with our <a href="/prosthetics/bionic-hands/">bionic hand</a> and <a href="/prosthetics/elbows-and-arms/">robotic prosthetic arm</a> comparisons.'],
+      ['Can Rovkin help our clinic compare bionic hands and robotic arms?', 'Yes, in any state. Rovkin Robotics supplies clinics across the United States from its West Palm Beach, Florida office. Start with our <a href="/prosthetics/bionic-hands/">bionic hand</a> and <a href="/prosthetics/elbows-and-arms/">robotic prosthetic arm</a> comparisons.'],
       ['Should we ask for a trial before buying?', 'Ask every maker, because terms differ. Find out how long the trial lasts, who does the setup, what it costs and what happens if the device comes back damaged.'],
     ],
     sources: [

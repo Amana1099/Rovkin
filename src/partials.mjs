@@ -2,10 +2,13 @@ import pageDates from './content/page-dates.json' with { type: 'json' };
 import { site, tel, mailto } from './site.mjs';
 import { categoryOptions, requestOptions } from './content/categories.mjs';
 import { recordTypes, lookups, credentials } from './content/credentials.mjs';
-import { kinds } from './content/guide.mjs';
-import { models, checkedOn } from './content/models.mjs';
+import { kinds, partners } from './content/guide.mjs';
+import { models, checkedOn, checkedBetween } from './content/models.mjs';
+import { products, productById, fullName, hasPage } from './content/products.mjs';
+import { buyers } from './content/buyers.mjs';
+import { sceneOf } from './content/scenes.mjs';
 import { manufacturerOf, makerBase } from './content/manufacturers.mjs';
-import { hasFile, photoOf, logoOf, privatePreview } from './media.mjs';
+import { hasFile, photoOf, logoOf, privatePreview, needed, cardPicOf } from './media.mjs';
 import { nav } from './nav.mjs';
 
 export const esc = (s) =>
@@ -17,13 +20,20 @@ const whole = (html) => html.replace(/\b[A-Z]-[a-z]+/g, '<span class="whole">$&<
 const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
 
 // ---------- Structured data. Everything here must also be visible on the page.
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+const openHours = { '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS, opens: '09:00', closes: '17:00' };
+
+// LocalBusiness is a kind of Organization, so the company stays one entry with one @id.
+// It waits for `addressConfirmed` in site.mjs, on private builds too.
+const isLocal = site.addressConfirmed;
+
 export const orgJsonLd = () => ({
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': isLocal ? ['Organization', 'LocalBusiness'] : 'Organization',
   '@id': `${site.origin}/#organization`,
   name: site.name,
   legalName: site.legalName,
-  description: 'Medical robotics and limb prosthetics sourcing and service coordination for healthcare facilities.',
+  description: site.statement,
   url: `${site.origin}/`,
   logo: `${site.origin}/assets/img/icon-512.png`,
   email: site.email,
@@ -36,6 +46,9 @@ export const orgJsonLd = () => ({
     postalCode: site.address.postal,
     addressCountry: site.address.country,
   },
+  ...(isLocal ? { image: imageUrl(), openingHoursSpecification: openHours } : {}),
+  ...(site.profiles.length ? { sameAs: site.profiles.map(([, url]) => url) } : {}),
+  ...(site.registration.document ? { identifier: { '@type': 'PropertyValue', propertyID: 'Florida Division of Corporations document number', value: site.registration.document, url: site.registration.url } } : {}),
   knowsAbout: ['Limb prosthetics', 'Bionic hands', 'Microprocessor knees', 'Patient transfer equipment', 'Hospital delivery robots', 'Rehabilitation robotics', 'Medical humanoid robots'],
   areaServed: { '@type': 'Country', name: 'United States' },
   contactPoint: {
@@ -43,14 +56,20 @@ export const orgJsonLd = () => ({
     contactType: 'sales',
     telephone: site.phoneE164,
     email: site.email,
-    hoursAvailable: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      opens: '09:00',
-      closes: '17:00',
-    },
+    hoursAvailable: openHours,
   },
 });
+
+/** The named contact, once the full name and title are filled in. Goes on the pages that show them. */
+export const contactJsonLd = () => site.sam.fullName ? [{
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${site.origin}/about/#contact-person`,
+  name: site.sam.fullName,
+  jobTitle: site.sam.title,
+  worksFor: { '@id': `${site.origin}/#organization` },
+  ...(hasFile(site.sam.portrait) ? { image: `${site.origin}${site.sam.portrait}` } : {}),
+}] : [];
 
 /** crumbs: [[href, label], …] from the top level down to the current page */
 export const breadcrumbJsonLd = (crumbs) => ({
@@ -64,15 +83,15 @@ export const breadcrumbJsonLd = (crumbs) => ({
   })),
 });
 
-export const serviceJsonLd = ({ path, h1, description, nav: name }) => ({
+export const serviceJsonLd = ({ path, h1, description, nav: name, service, area }) => ({
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: `${name || h1} sourcing and coordination`,
+  name: service || `${name || h1} sourcing and coordination`,
   serviceType: 'Medical equipment sourcing and coordination',
   description,
   url: `${site.origin}${path}`,
   provider: { '@id': `${site.origin}/#organization` },
-  areaServed: { '@type': 'Country', name: 'United States' },
+  areaServed: area || { '@type': 'Country', name: 'United States' },
   audience: { '@type': 'BusinessAudience', name: 'Healthcare facilities and licensed clinics' },
 });
 
@@ -123,17 +142,25 @@ export const modelsJsonLd = (path, key, name) => ({
   '@type': 'ItemList',
   name,
   numberOfItems: models[key].items.length,
-  itemListElement: models[key].items.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: `${m.maker} ${m.name}`, url: `${site.origin}${path}#${m.id}` })),
+  itemListElement: models[key].items.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: `${m.maker} ${m.name}`, url: `${site.origin}${hasPage(productById[m.id]) ? productById[m.id].path : `${path}#${m.id}`}` })),
 });
 
-const imageUrl = (name) => `${site.origin}/assets/img/${name ? `${name}-${(SHAPES[name] || [1360])[0]}.jpg` : 'og-image.jpg'}`;
-export { imageUrl };
+/** A shared link shows the page's own picture. A page without one shows our share card. */
+export const imageUrl = (src) => `${site.origin}${src || '/assets/img/og-image.jpg'}`;
+/** The share picture of a page that has a picture from scenes.mjs at its top. */
+export const shareOf = (name) => {
+  const s = sceneOf(name);
+  return s ? { src: s.share, alt: s.alt } : null;
+};
 
 // ---------- Header with mega menu
 const chevron = '<svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true" focusable="false"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 /** The one label for every facility or clinic inquiry button. Links keep their own ?category and ?request. */
 export const CONSULT = 'Request a facility consultation';
+/** The label for buttons about one model, on its own page and card. */
+export const QUOTE = 'Request a quote';
+const aboutModel = (href) => /[?&]model=/.test(href);
 
 function header(path, section, cta) {
   const here = (n) => n.href === section || n.covers?.includes(section);
@@ -148,7 +175,7 @@ function header(path, section, cta) {
                 .join('')}</ul></div>`
             )
             .join('\n          ')}
-          <a class="mega-feature" href="${n.feature.href}"><small>${esc(n.feature.kicker)}</small><span>${whole(esc(n.feature.label))}</span><span class="go" aria-hidden="true">→</span></a>
+          <a class="mega-feature${n.feature.img && sceneOf(n.feature.img) ? ' has-pic' : ''}" href="${n.feature.href}">${n.feature.img ? scenePic(n.feature.img, { sizes: '320px', alt: '' }) : ''}<small>${esc(n.feature.kicker)}</small><span>${whole(esc(n.feature.label))}</span><span class="go" aria-hidden="true">→</span></a>
         </div>
       </div>`;
   const logo = '<a class="brand" href="/"><img src="/assets/img/logo-ink.svg" width="470" height="100" alt="Rovkin Robotics home"></a>';
@@ -170,7 +197,7 @@ function header(path, section, cta) {
         .join('')}
       <li class="nav-call"><a href="${tel}">Call ${site.phoneDisplay}</a></li>
       <li class="nav-cta"><a href="/contact/"${current('/contact/')}>Contact</a></li></ul>
-      <div class="drawer-foot">${btn(cta, CONSULT)}${btn(tel, `Call ${site.phoneDisplay}`, 'secondary')}</div>
+      <div class="drawer-foot">${btn(cta, aboutModel(cta) ? QUOTE : CONSULT)}${btn(tel, `Call ${site.phoneDisplay}`, 'secondary')}</div>
     </nav>
   </div></div>
 </header>`;
@@ -178,12 +205,12 @@ function header(path, section, cta) {
 
 /** Slim bar for phones. site.js shows it after the top of the page and hides it again at the closing section. */
 const actionBar = (cta) => `<div class="action-bar" role="region" aria-label="Quick contact" hidden>
-  ${btn(cta, 'Request consultation')}${btn(tel, 'Call', 'secondary')}
+  ${btn(cta, aboutModel(cta) ? QUOTE : 'Request consultation')}${btn(tel, 'Call', 'secondary')}
 </div>`;
 
-export function layout({ path, title, description, body, jsonLd = [], section = path, img = '', updated = site.updated, type = 'website', cta = '/contact/?path=facility#inquiry' }) {
+export function layout({ path, title, description, body, jsonLd = [], section = path, updated = site.updated, type = 'website', cta = '/contact/?path=facility#inquiry', share = null }) {
   const canonical = `${site.origin}${path}`;
-  const image = imageUrl(img);
+  const image = imageUrl(share?.src);
   const ld = [orgJsonLd(), siteJsonLd(), pageJsonLd({ path, title, description, updated: pageDates[path]?.date || updated, image }), ...jsonLd]
     .map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`)
     .join('\n');
@@ -201,7 +228,7 @@ export function layout({ path, title, description, body, jsonLd = [], section = 
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${image}">
-<meta property="og:image:alt" content="${img ? `${PHOTO_BY[img] ? `${PHOTO_BY[img]} photo` : 'Original illustration'} for ${esc(title.split(' | ')[0])}` : 'Rovkin Robotics: medical robotics and advanced limb prosthetics'}">
+<meta property="og:image:alt" content="${esc(share?.alt || 'Rovkin Robotics: medical robotics and advanced limb prosthetics')}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -225,6 +252,9 @@ ${footer()}${path.startsWith('/contact/') ? '' : `\n${actionBar(cta)}`}
 </html>`;
 }
 
+/** The footer says our product pictures are our own. It only says so while that is true of every picture shown. */
+const allOwn = products.every((p) => { const ph = photoOf(p); return !ph || ph.own; });
+
 function footer() {
   const a = site.address;
   const list = (items) => `<ul class="footer-list">${items.map(([h, l]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul>`;
@@ -237,6 +267,7 @@ function footer() {
     <div>
       <h2 class="footer-h">Solutions</h2>
       ${list([
+        ['/products/', 'All products'],
         ['/prosthetics/', 'Limb prosthetics'],
         ['/prosthetics/upper-limb/', 'Arms and hands'],
         ['/prosthetics/lower-limb/', 'Legs and feet'],
@@ -254,6 +285,7 @@ function footer() {
         ['/manufacturers/', 'For manufacturers'],
         ['/compliance/', 'Credentials & compliance'],
         ['/guides/', 'Buying guides'],
+        ...(buyers.length ? [['/guides/#how-to-buy', 'How to buy']] : []),
         ['/faq/', 'Questions and answers'],
         ['/downloads/', 'Downloads'],
         ['/about/', 'About'],
@@ -272,7 +304,7 @@ function footer() {
     </div>
   </div>
   <div class="wrap footer-legal">
-    <p>Rovkin Robotics sources and coordinates equipment. It does not provide medical advice, diagnosis, fitting or treatment. Photos credited to a maker are used with permission. Everyday scenes with people are illustrative and don’t show Rovkin patients. Other product images are original illustrations, not any manufacturer’s device. Company and product names belong to their owners.</p>
+    <p>Rovkin Robotics sources and coordinates equipment. It does not provide medical advice, diagnosis, fitting or treatment. ${allOwn ? 'Product pictures are our own. Finish and markings can differ from the product delivered. ' : ''}Everyday scenes with people don’t show Rovkin patients. Company and product names belong to their owners.</p>
     <p>&copy; <span data-year>2026</span> ${site.legalName}</p>
   </div>
 </footer>`;
@@ -284,23 +316,36 @@ export const more = (href, label, hidden = '') =>
   `<a class="more" href="${href}">${label}${hidden ? `<span class="visually-hidden"> ${esc(hidden)}</span>` : ''} <span aria-hidden="true">→</span></a>`;
 export const inquiryUrl = (params) => `/contact/?${new URLSearchParams(params).toString()}#inquiry`;
 
-/** Pictures that are a maker's own photo, used with their permission. Every other picture is our illustration. */
-const PHOTO_BY = { revo3: 'BrainCo' };
-const SHAPES = { hero: [1920, 1080, 960], leg: [1080, 1350, 540] };
-/** Responsive image from src/assets/img/<name>-<width>.{webp,jpg}. Each picture belongs to one place: `npm test` fails if it is used twice. */
-export function pic(name, alt, { sizes = '100vw', cls = '', eager = false } = {}) {
-  const [w, h, small] = SHAPES[name] || [1360, 1020, 680];
-  const set = (ext) => `/assets/img/${name}-${small}.${ext} ${small}w, /assets/img/${name}-${w}.${ext} ${w}w`;
-  return `<picture${cls ? ` class="${cls}"` : ''}><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}"><img src="/assets/img/${name}-${w}.jpg" width="${w}" height="${h}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></picture>`;
+/**
+ * Our own picture of the model, shown whole, on the model's own page. Every other place that names the model is text only,
+ * unless it has a picture of its own (see cardPic). Never a generic picture.
+ */
+export function productPic(id, { sizes = '100vw', alt, eager = false, cls = '' } = {}) {
+  const p = productById[id];
+  if (!p) throw new Error(`No product called ${id}`);
+  const ph = photoOf(p);
+  if (!ph) return '';
+  return `<picture class="pp${cls ? ` ${cls}` : ''}"><img src="${ph.src}" srcset="${ph.small} 600w, ${ph.src} 1200w" sizes="${sizes}" width="1200" height="900" alt="${esc(alt ?? ph.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></picture>`;
 }
+/** A page or row picture from scenes.mjs. Nothing is shown until its file is there. */
+export function scenePic(name, { sizes = '100vw', alt, eager = false } = {}) {
+  const s = sceneOf(name);
+  return s ? `<picture class="pp"><img src="${s.src}" srcset="${s.small} 680w, ${s.src} ${s.w}w" sizes="${sizes}" width="${s.w}" height="${s.h}" alt="${esc(alt ?? s.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></picture>` : '';
+}
+/** "Shown: Ottobock C-Leg 4 and Össur Power Knee", with links to their pages. */
+export const sceneCaption = (name) => {
+  const list = (sceneOf(name)?.products || []).map((id) => productLink(productById[id], fullName(productById[id])));
+  return list.length ? `<figcaption>Shown: ${list.length > 1 ? `${list.slice(0, -1).join(', ')} and ${list.at(-1)}` : list[0]}</figcaption>` : '';
+};
 
 const crumbNav = (crumbs) =>
   crumbs.length > 1
     ? `<nav class="crumbs" aria-label="Breadcrumb"><ol>${crumbs.map(([h, l], i) => (i < crumbs.length - 1 ? `<li><a href="${h}">${esc(l)}</a></li>` : `<li aria-current="page">${esc(l)}</li>`)).join('')}</ol></nav>`
     : '';
 
-export function pageHero({ h1, lead, actions = '', img = '', alt = '', portrait = false, crumbs = [], byline = '' }) {
-  return `<section class="page-hero${img ? ' has-img' : ''}${portrait ? ' is-portrait' : ''}">
+export function pageHero({ h1, lead, actions = '', img = '', crumbs = [], byline = '' }) {
+  const has = sceneOf(img);
+  return `<section class="page-hero${has ? ' has-product' : ''}">
   <div class="wrap page-hero-row">
     <div class="page-hero-copy">
       ${crumbNav(crumbs)}
@@ -309,7 +354,7 @@ export function pageHero({ h1, lead, actions = '', img = '', alt = '', portrait 
       ${byline ? `<p class="byline">${byline}</p>` : ''}
       ${actions ? `<div class="actions">${actions}</div>` : ''}
     </div>
-    ${img ? `<figure class="page-hero-fig">${pic(img, alt, { sizes: '(max-width: 900px) 100vw, 50vw', eager: true })}<figcaption>${PHOTO_BY[img] ? `Photo: ${PHOTO_BY[img]}, used with permission` : 'Original illustration, not a specific product'}</figcaption></figure>` : ''}
+    ${has ? `<figure class="page-hero-product">${scenePic(img, { sizes: '(max-width: 900px) 100vw, 50vw', eager: true })}${sceneCaption(img)}</figure>` : ''}
   </div>
 </section>`;
 }
@@ -326,19 +371,8 @@ export function table({ caption, cols, rows, cls = '', ids = [] }) {
 }
 
 // ---------- Product models
-const shortMaker = (m) => m.maker.split(/ \(|, | with /)[0];
-export const askUrl = (category, m) => inquiryUrl({ path: 'facility', category, model: m.name.startsWith(shortMaker(m)) ? m.name : `${shortMaker(m)} ${m.name}` });
+export const askUrl = (p) => inquiryUrl({ path: 'facility', category: p.page.category || p.page.key, request: 'quote', model: fullName(p) });
 
-/** 4:3 frame for one model: the maker's photo shown whole, or a plain name card while there is no photo to show. */
-export function modelFrame(m, { lazy = true } = {}) {
-  const p = photoOf(m);
-  if (!p) return `<div class="frame frame-name" aria-hidden="true"><span>${esc(shortMaker(m))}</span></div>`;
-  return `<div class="frame"><img src="${p.src}" width="1000" height="750" alt="${esc(p.alt)}"${lazy ? ' loading="lazy" decoding="async"' : ''}></div>`;
-}
-const credit = (m) => {
-  const p = photoOf(m);
-  return p ? `<figcaption>Photo: ${esc(p.credit)}${p.permissionOnFile ? ', used with permission' : ''}</figcaption>` : '';
-};
 
 const NOT_PUBLISHED = '<span class="na" title="Not published"><span aria-hidden="true">—</span><span class="visually-hidden">Not published</span></span>';
 
@@ -350,64 +384,57 @@ function compareTable(key, name) {
   return `${table({
     caption: `${name}: published figures by model`,
     cols: ['Model', ...shown.map((i) => cols[i])],
-    rows: items.map((m) => [`<a href="#${m.id}">${esc(m.name)}</a><span class="by">${esc(m.maker)}</span>`, ...shown.map((i) => (m.cells[i] ? esc(m.cells[i]) : NOT_PUBLISHED))]),
+    rows: items.map((m) => [`${productLink(productById[m.id])}<span class="by">${esc(m.maker)}</span>`, ...shown.map((i) => (m.cells[i] ? esc(m.cells[i]) : NOT_PUBLISHED))]),
     cls: 'compare',
   })}${gaps ? '\n    <p class="fine gap-note"><span aria-hidden="true">— </span>Not published: the maker gives no figure we could confirm on its own pages. Ask us and we’ll request it.</p>' : ''}`;
 }
 
-const askLinks = (category, m, label = 'Maker’s page') =>
-  `<p class="model-links"><a href="${m.url}" rel="noopener">${label}<span class="visually-hidden"> for ${esc(m.name)}</span></a><a href="${askUrl(category, m)}">Ask about it<span class="visually-hidden">: ${esc(m.name)}</span></a></p>`;
+/** The model's name, linked to its page once that page is live. */
+export const productLink = (p, label = p.name) => (hasPage(p) ? `<a href="${p.path}">${esc(label)}</a>` : esc(label));
 
-/** One entry per model. If any model in the group has a photo, or is waiting for one, they all get a frame so the rows line up. */
-function modelList(key, category) {
-  const { items } = models[key];
-  const framed = items.length > 1 && items.some((m) => m.photo || photoOf(m));
-  return `<ul class="model-list${framed && items.length > 4 ? ' cards' : ''}">${items
-    .map(
-      (m) => `
-      <li id="${m.id}">${framed || photoOf(m) ? `<figure>${modelFrame(m)}${credit(m)}</figure>` : ''}
-        <h3>${esc(m.name)}</h3><p class="by">${esc(m.maker)} <span class="kind">${kinds[m.kind]}</span></p>
-        <p>${m.text}</p>
-        ${askLinks(category, m)}</li>`
-    )
-    .join('')}
-    </ul>`;
+/** The figures buyers compare first, as the category table shows them. */
+export const keyFigures = (p, max = 4) => models[p.group].cols.map((c, i) => [c, p.cells[i]]).filter(([, v]) => v).slice(0, max);
+const figures = (p, max) => {
+  const list = keyFigures(p, max);
+  return list.length ? `<dl class="key-figures">${list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : '';
+};
+
+/**
+ * A model as a card: name, maker, what it is or its key figures, and the two next steps.
+ * The picture from the model's own page never appears here: a card shows a second picture made for it (cardPicOf), or text only.
+ */
+export function modelCard(p, { heading = 'h3', text = true, id = false, sizes = '(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw' } = {}) {
+  const pic = cardPicOf(p);
+  return `<li${id ? ` id="${p.id}"` : ''} class="model-card${pic ? ' has-pic' : ''}">
+        ${pic ? `<span class="model-pic"><img src="${pic.src}" sizes="${sizes}" width="800" height="600" alt="${esc(p.picture?.card || fullName(p))}" loading="lazy" decoding="async"></span>` : ''}
+        <p class="kind">${kinds[p.kind]}</p>
+        <${heading}>${productLink(p)}</${heading}><p class="by">${esc(p.makerLine)}</p>
+        ${text ? `<p class="about">${p.text}</p>` : figures(p, 3)}
+        <p class="model-links">${hasPage(p) ? `<a href="${p.path}">Full specs<span class="visually-hidden"> for the ${esc(fullName(p))}</span></a>` : ''}<a href="${askUrl(p)}">${QUOTE}<span class="visually-hidden">: ${esc(fullName(p))}</span></a></p></li>`;
 }
 
-const rangeList = (key, category) =>
-  models[key].ranges?.length
-    ? `
-    <h3 class="ranges-h">Full ranges to ask about</h3>
-    <ul class="model-list ranges">${models[key].ranges
-      .map((r) => `
-      <li id="${r.id}"><h4>${esc(r.name)}</h4><p class="by">${esc(r.maker)}</p><p>${r.text}</p>${askLinks(category, r)}</li>`)
-      .join('')}
-    </ul>`
-    : '';
+/** One card per model. */
+const modelList = (key) => `<ul class="model-list cards">${models[key].items.map((m) => `
+      ${modelCard(productById[m.id], { id: true })}`).join('')}
+    </ul>`;
 
 /** "last checked December 24, 2026", or "checked December 24 to 28, 2026" when some entries were added later. */
-const checkedText = (key) => {
-  const dates = models[key].items.map((m) => m.checked || checkedOn).sort();
-  const [first, last] = [dates[0], dates.at(-1)];
-  if (first === last) return `last checked ${longDate(first)}`;
-  if (first.slice(0, 7) === last.slice(0, 7)) return `checked ${longDate(first).split(',')[0]} to ${Number(last.slice(8))}, ${last.slice(0, 4)}`;
-  return `checked ${longDate(first)} to ${longDate(last)}`;
-};
-const DISCLAIMER = '<p class="fine">Models are listed for reference. A listing isn’t a partnership, and it doesn’t mean Rovkin can supply every model to every facility. Product names belong to their owners.</p>';
+const checkedText = (key) => checkedBetween(models[key].items.map((m) => m.checked || checkedOn));
+const DISCLAIMER = '<p class="fine">Pricing on request. We confirm availability, lead time and account requirements with the manufacturer as part of your quote, and ship to facilities across the United States. Product names belong to their owners.</p>';
 export { DISCLAIMER };
 
 /** "12 models compared", or "1 model listed" when there is nothing to compare it with. */
 export const countLabel = (n) => (n === 1 ? '1 model listed' : `${n} models compared`);
 
 /** Comparison table plus one short entry per model. */
-export function modelSections({ key, category, name }) {
+export function modelSections({ key, name }) {
   const n = models[key].items.length;
   return `<section class="section models" id="models" aria-labelledby="models-h">
   <div class="wrap">
     <h2 id="models-h">${countLabel(n)}</h2>
-    <p class="section-lead">Figures come from each maker’s own pages, ${checkedText(key)}. Confirm them with the maker before you order.</p>
+    <p class="section-lead">Figures come from each maker’s own pages, ${checkedText(key)}. We confirm them again in your quote.</p>
     ${compareTable(key, name)}
-    ${modelList(key, category)}${rangeList(key, category)}
+    ${modelList(key)}
     ${DISCLAIMER}
   </div>
 </section>`;
@@ -453,7 +480,7 @@ export const samBand = (href) => `<section class="band on-dark sam-band" id="sam
     ${samPortrait()}
     <div class="sam-copy">
       <h2 id="talk">Talk to ${site.contactName}</h2>
-      <p class="sam-role">${esc(site.sam.role)}</p>
+      ${samRole()}
       ${samBio()}
       <p>Tell us about your facility and what you’re trying to solve. We reply within one business day.</p>
       <p class="sam-facts"><a href="${mailto()}">${site.email}</a><br>${site.hours}</p>
@@ -464,7 +491,36 @@ export const samBand = (href) => `<section class="band on-dark sam-band" id="sam
 
 /** Portrait slot: Sam's photo when it exists, otherwise a plain initial. */
 export const samPortrait = () => `<div class="sam-portrait${hasFile(site.sam.portrait) ? '' : ' empty'}">${hasFile(site.sam.portrait) ? `<img src="${site.sam.portrait}" width="800" height="1000" alt="${site.contactName} of ${site.name}" loading="lazy">` : `<span aria-hidden="true">${site.contactName[0]}</span>`}</div>`;
+/** Full name and title once they are filled in. Until then, the plain role. */
+export const samRole = () => site.sam.fullName ? `<p class="sam-role">${esc(site.sam.fullName)}, ${esc(site.sam.title)}</p>` : `<p class="sam-role">${esc(site.sam.role)}</p>${needed('full name and title', 'p')}`;
 export const samBio = () => (site.sam.bio ? `<p>${esc(site.sam.bio)}</p>` : privatePreview ? `<p class="placeholder">${esc(site.sam.placeholder)}</p>` : '');
+
+/** Who we are, near the top of the home page. */
+export const statementBand = () => `<section class="section statement" aria-labelledby="who-we-are">
+  <div class="wrap split">
+    <h2 id="who-we-are">Who we are</h2>
+    <div>
+      <p class="answer-lead">${esc(site.statement)}</p>
+      <p class="next">${more('/about/#company', 'Company details')}</p>
+    </div>
+  </div>
+</section>`;
+
+/** Facts a buyer can check. A row with nothing behind it is left out of the public site. */
+export function companyTable() {
+  const { registration: r, address: a } = site;
+  const rows = [
+    ['Legal name', esc(site.legalName)],
+    ['Florida registration', r.document ? `Document number ${esc(r.document)}, filed <time datetime="${r.filed}">${longDate(r.filed)}</time>. Status: ${esc(r.status)}, as of <time datetime="${r.checked}">${longDate(r.checked)}</time>. <a href="${esc(r.url)}" rel="noopener">See the official record</a>` : needed('document number, filing date and status, copied from the official Florida record')],
+    ['Office', `<address>${esc(a.street)}<br>${a.city}, ${a.region} ${a.postal}</address>Please call or email before visiting.`],
+    ['Contact', `${esc(site.sam.fullName || site.contactName)}, <a href="${tel}">${site.phoneDisplay}</a>, <a href="${mailto()}">${site.email}</a>`],
+    ['Hours', site.hours],
+    ['Area served', 'Healthcare facilities across the United States'],
+    ['Official profiles', site.profiles.map(([label, url]) => `<a href="${esc(url)}" rel="noopener">${esc(label)}</a>`).join(', ') || needed('links to the profiles the company runs')],
+    ['Maker agreements', partners.map((p) => esc(p.maker)).join(', ') || needed('makers the company holds an account or agreement with, once confirmed')],
+  ].filter(([, v]) => v);
+  return table({ caption: `${site.name}: company details`, cols: ['Detail', 'Record'], rows, cls: 'roles' });
+}
 
 /** Direct answer to the question the page is about. */
 export const definition = ([q, a]) => `<section class="section define" aria-labelledby="what-is">

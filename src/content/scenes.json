@@ -1,0 +1,93 @@
+{
+ "top-prosthetics": {
+  "alt": "Össur i-Limb Quantum hand and Ottobock Genium X4 knee lying on a prosthetist's workbench",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "i-limb-quantum",
+   "genium-x4"
+  ]
+ },
+ "top-upper-limb": {
+  "alt": "TASKA HandGen2 prosthetic hand fitted to a carbon forearm socket on a clinic table",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "taska-handgen2"
+  ]
+ },
+ "top-fda-registered-cleared-approved": {
+  "alt": "Hand with a pen reviewing printed device records beside an open laptop on a desk",
+  "w": 1360,
+  "h": 1020,
+  "products": []
+ },
+ "top-sourcing-prosthetics-from-several-makers": {
+  "alt": "Blatchford Echelon foot, Össur Iceross Synergy liner and Ottobock C-Leg 4 knee on a receiving bench",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "echelon",
+   "iceross-synergy",
+   "c-leg-4"
+  ]
+ },
+ "top-patient-transfer-equipment-evaluation": {
+  "alt": "Able Innovations ALTA Platform between a hospital bed and a stretcher while staff measure the gap",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "alta-platform"
+  ]
+ },
+ "top-prosthetic-k-levels": {
+  "alt": "Adult walking down a clinic hallway on an Össur Proprio Foot with a clinician alongside",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "proprio-foot"
+  ]
+ },
+ "row-03-how-a-clinic-can-source-prosthetics-from-several-makers": {
+  "alt": "Buyer with a clipboard and a prosthetist checking an opened delivery box on a workbench",
+  "w": 1360,
+  "h": 1020,
+  "products": []
+ },
+ "row-13-services-worksheets-to-download": {
+  "alt": "Printed scorecard with check boxes on a navy clipboard beside a silver pen",
+  "w": 1360,
+  "h": 1020,
+  "products": []
+ },
+ "row-14-resources-fda-terms-guide": {
+  "alt": "Buyer in glasses reading the label on a white medical device box",
+  "w": 1360,
+  "h": 1020,
+  "products": []
+ },
+ "gallery-brainco-bionic-hand-2": {
+  "alt": "BrainCo Intelligent Bionic Hand seen from the palm side with slightly curled fingers",
+  "w": 1000,
+  "h": 750,
+  "products": [
+   "brainco-bionic-hand"
+  ]
+ },
+ "top-rehabilitation-robotics": {
+  "alt": "Therapist guiding a patient whose arms are supported by the Tyromotion Diego arm robot",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "diego"
+  ]
+ },
+ "gallery-i-limb-quantum-2": {
+  "alt": "Össur i-Limb Quantum prosthetic hand seen from the back on a light background",
+  "w": 1360,
+  "h": 1020,
+  "products": [
+   "i-limb-quantum"
+  ]
+ }
+}

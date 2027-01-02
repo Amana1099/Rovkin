@@ -41,7 +41,6 @@ export const faqs = [
     id: 'manufacturers', title: 'For manufacturers',
     items: [
       ['How can a manufacturer work with Rovkin?', 'As a referral, dealer, territory or pilot arrangement. <a href="/contact/?path=manufacturer#inquiry">Send an inquiry</a> with your product line, who buys it today and what you want from the US market.'],
-      ['Does a listing on this website mean a partnership?', 'No. Products are listed for reference from each maker’s published pages. A company is called a partner only after an agreement is signed.'],
       ['How do we correct or remove a listing?', 'Email or use the <a href="/contact/?path=manufacturer#inquiry">manufacturer form</a>. We’ll check the correction against your published information and update the page.'],
     ],
   },

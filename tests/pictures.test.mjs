@@ -1,5 +1,5 @@
 // One picture, one place. A card, the page it opens, the menu and a PDF are all separate places.
-// Crops and other sizes of a picture count as the same picture, so keep its name when you add one: knee-680, knee-1360.
+// Crops and other sizes of a picture count as the same picture, so keep its name when you add one: knee, knee-680.
 // `npm run pictures` compares new pictures with the rest by what they show. It needs a browser, so this file only checks that it was run.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -28,14 +28,17 @@ export function repeats(places) {
   for (const { place, html } of places) for (const spot of spotsIn(html)) for (const name of spot) used.set(name, [...(used.get(name) || []), place]);
   return [...used].filter(([, where]) => where.length > 1).map(([name, where]) => `${name}: ${where.join(', ')}`);
 }
-const built = pages.map((p) => ({ place: p.path || p.out, html: p.render() }));
+// The menu is the same on every page, so it counts as one place. Each page is then checked without it.
+const HEADER = /<header class="site-header">[\s\S]*?<\/header>/;
+const rendered = pages.map((p) => ({ place: p.path || p.out, html: p.render() }));
+const built = [{ place: 'the menu', html: rendered[0].html.match(HEADER)[0] }, ...rendered.map(({ place, html }) => ({ place, html: html.replace(HEADER, '') }))];
 
 test('no picture is used in two places, in any size or format', () => {
   assert.deepEqual(repeats(built), []);
   assert.ok(built.flatMap(({ html }) => spotsIn(html)).length > 20, 'the check found the pictures');
 });
 test('the picture check notices a repeat on one page, on two pages and in another size', () => {
-  const a = '<img src="/assets/img/knee-680.webp">', b = '<picture><source srcset="/assets/img/knee-680.webp 680w, /assets/img/knee-1360.webp 1360w"><img src="/assets/img/knee-1360.jpg"></picture>';
+  const a = '<img src="/assets/img/scenes/top-prosthetics-680.webp">', b = '<picture><source srcset="/assets/img/scenes/top-prosthetics-680.webp 680w, /assets/img/scenes/top-prosthetics.webp 1360w"><img src="/assets/img/scenes/top-prosthetics.jpg"></picture>';
   assert.deepEqual(repeats([{ place: '/a/', html: b }]), [], 'several sizes in one spot are one use');
   assert.equal(repeats([{ place: '/a/', html: a + b }]).length, 1);
   assert.equal(repeats([{ place: '/a/', html: a }, { place: '/b/', html: b }]).length, 1);
@@ -60,11 +63,11 @@ test('style sheets hold no pictures, and the PDFs hold none that a page already 
   for (const d of documents) assert.ok(!/\/Subtype\s*\/Image/.test(readFileSync(asset(docPath(d.slug)), 'latin1')), d.slug);
 });
 test('a page shares its own picture, or the plain brand card', () => {
-  for (const { place, html } of built) {
+  for (const { place, html } of built.slice(1)) {
     const shared = [html.match(/property="og:image" content="([^"]+)"/)[1], ...[...html.matchAll(/"(?:primaryImageOfPage|image)":"([^"]+)"/g)].map((m) => m[1])].map((u) => u.replace(site.origin, ''));
     const own = spotsIn(html).flat();
     for (const src of shared) assert.ok(src === CARD || own.includes(pictureOf(src)), `${place} shares ${src}, which isn't on the page`);
-    const top = html.match(/<figure class="page-hero-fig">[\s\S]*?<\/figure>/);
+    const top = html.match(/<figure class="(?:page-hero-product|product-pic)">[\s\S]*?<\/figure>/);
     if (top) assert.deepEqual(pictureOf(shared[0]), spotsIn(top[0])[0][0], `${place} has a picture at its top and shares another one`);
     else assert.equal(shared[0], CARD, place);
   }

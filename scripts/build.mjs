@@ -6,12 +6,15 @@ import { mkdir, writeFile, readFile, cp, rm, copyFile, access } from 'node:fs/pr
 import { dirname, join, relative, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pages } from '../src/pages.mjs';
-import { site } from '../src/site.mjs';
+import { site, checkCompany } from '../src/site.mjs';
 import { credentials, checkCredentials } from '../src/content/credentials.mjs';
 import { partners, checkPartners } from '../src/content/guide.mjs';
 import { models, checkModels } from '../src/content/models.mjs';
 import { manufacturers, showcase, checkManufacturers } from '../src/content/manufacturers.mjs';
+import { products, checkProducts } from '../src/content/products.mjs';
+import { hasFile, privatePreview, standInDir } from '../src/media.mjs';
 import { documents, docPath } from '../src/content/documents.mjs';
+import { buyers, checkBuyers } from '../src/content/buyers.mjs';
 import { llmsTxt } from '../src/llms.mjs';
 import { datesFile, fingerprint } from './page-dates.mjs';
 
@@ -21,7 +24,8 @@ const out = join(root, preview ? 'dist-preview' : 'dist');
 const today = new Date().toISOString().slice(0, 10);
 
 // ---- Claims gate: never build a public page with an unverified, incomplete or expired claim.
-const problems = [...checkCredentials(credentials, today), ...checkPartners(partners), ...checkModels(models), ...checkManufacturers(manufacturers, showcase)];
+const problems = [...checkCredentials(credentials, today), ...checkPartners(partners), ...checkModels(models), ...checkProducts(), ...checkManufacturers(manufacturers, showcase),
+  ...checkCompany(site, today), ...checkBuyers(buyers, { preview: privatePreview })];
 for (const d of documents) await access(join(root, 'src', docPath(d.slug))).catch(() => problems.push(`documents: ${d.slug} has no PDF. Run npm run documents`));
 if (problems.length) {
   console.error(`Build stopped by the claims gate:\n- ${problems.join('\n- ')}`);
@@ -31,6 +35,11 @@ if (problems.length) {
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 await cp(join(root, 'src/assets'), join(out, 'assets'), { recursive: true });
+// A private build fills the gaps with temporary stand-ins. They never reach the public site or the repository.
+if (privatePreview) {
+  for (const p of products) if (!hasFile(`/assets/img/models/${p.id}.webp`)) for (const f of [`${p.id}.webp`, `${p.id}-600.webp`]) await cp(new URL(`models/${f}`, standInDir), join(out, 'assets/img/models', f)).catch(() => {});
+  await cp(new URL('specs/', standInDir), join(out, 'assets/docs/specs'), { recursive: true }).catch(() => {});
+}
 
 // ---- Self-hosted fonts (from the @fontsource-variable npm packages)
 const fonts = ['space-grotesk', 'ibm-plex-sans'];

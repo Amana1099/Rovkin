@@ -5,7 +5,9 @@
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { availableParallelism } from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 
 const PICTURE = /\/assets\/(?:img|video)\/[\w./-]+?\.(?:webp|jpe?g|png|avif|gif|svg)\b/g;
 const BRAND = /^\/assets\/img\/(?:logo|icon|favicon)[\w-]*\.\w+$/; // logo and icons
@@ -21,6 +23,12 @@ export const nameOf = (src) => src.replace(/^\/assets\//, '').replace(/\.\w+$/, 
 
 /** Two pictures with this score or more count as the same one. Tested: 57 copies, crops and mirrored copies scored 0.93 to 1, different pictures at most 0.83. */
 export const SAME = 0.9;
+
+/** Looked at side by side: different products of a similar shape on the same plain backdrop. */
+const DIFFERENT = new Set([
+  'img/models/c-leg-4 and img/models/orion3', 'img/models/orion3 and img/models/power-knee', 'img/models/c-leg-4 and img/models/power-knee',
+  'img/models/genium-x4 and img/models/orion3', 'img/models/covvi-hand and img/models/i-limb-quantum',
+]);
 
 /** Gray pixels, row by row → a picture from which any area can be averaged quickly. */
 export function picture(w, h, gray) {
@@ -78,13 +86,24 @@ export function find(whole, part) {
 }
 
 /** Every pair of pictures by score, best first. Each item is { name, w, h, gray }; items with the same name are one picture. Two `done` items are skipped. */
-export function compare(items) {
+export function compare(items, part = 0, parts = 1) {
   const ready = items.map((p) => ({ name: p.name, done: p.done, plain: picture(p.w, p.h, p.gray), flipped: mirrored(p) })), pairs = new Map();
+  let turn = 0;
   for (const a of ready) for (const b of ready) {
-    if (a.name === b.name || (a.done && b.done)) continue;
+    if (a.name === b.name || (a.done && b.done) || turn++ % parts !== part) continue;
     const key = [a.name, b.name].sort().join(' and ');
     pairs.set(key, Math.max(pairs.get(key) ?? -1, find(a.plain, b.plain), find(a.plain, b.flipped)));
   }
+  return [...pairs].sort((a, b) => b[1] - a[1]);
+}
+
+/** The same comparison, shared among the processor's cores. */
+async function compareAll(items) {
+  const parts = Math.min(8, availableParallelism()), pairs = new Map();
+  const found = await Promise.all(Array.from({ length: parts }, (_, part) => new Promise((resolve, reject) => {
+    new Worker(fileURLToPath(import.meta.url), { workerData: { items, part, parts } }).on('message', resolve).on('error', reject);
+  })));
+  for (const [key, score] of found.flat()) pairs.set(key, Math.max(pairs.get(key) ?? -1, score));
   return [...pairs].sort((a, b) => b[1] - a[1]);
 }
 
@@ -121,11 +140,12 @@ async function run() {
     first.done &&= item.done;
     if (find(picture(first.w, first.h, first.gray), picture(item.w, item.h, item.gray)) < SAME) odd.push(`${item.src} has the name of ${first.src} but shows something else`);
   }
-  const pairs = compare([...shapes.values()]), same = pairs.filter(([, score]) => score >= SAME);
+  const pairs = await compareAll([...shapes.values()]), same = pairs.filter(([pair, score]) => score >= SAME && !DIFFERENT.has(pair));
   for (const line of odd) console.error(`✗ ${line}`);
   for (const [pair, score] of same) console.error(`✗ ${pair} show the same picture (${score.toFixed(2)})`);
   if (odd.length || same.length) { console.error('Each picture shows in one place only. Nothing was recorded.'); process.exit(1); }
   writeFileSync(RECORD, `${JSON.stringify(Object.fromEntries(used.map((src) => [src, hashOf(src)])), null, 2)}\n`);
   console.log(`${new Set(items.map((i) => i.name)).size} pictures, ${used.length} files: no two show the same. ${pairs.length ? `Pairs compared now: ${pairs.length}. Closest: ${pairs[0][0]} (${pairs[0][1].toFixed(2)}).` : 'Nothing new to compare.'}`);
 }
-if (process.argv[1] === fileURLToPath(import.meta.url)) await run();
+if (!isMainThread) parentPort.postMessage(compare(workerData.items, workerData.part, workerData.parts));
+else if (process.argv[1] === fileURLToPath(import.meta.url)) await run();

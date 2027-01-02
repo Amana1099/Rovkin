@@ -1,28 +1,36 @@
-// Which picture files are in the repository, and which of them may be shown.
-// A missing file never breaks a page: the page shows a plain name card or one of our illustrations in its place.
-import { existsSync } from 'node:fs';
+// Which picture files may be shown.
+// A missing file never breaks a page: the page shows a plain card with the maker's name in its place. No generic pictures.
+import { existsSync, readFileSync } from 'node:fs';
 
 /** src is the public address, such as /assets/img/models/x.webp */
 export const hasFile = (src) => existsSync(new URL(`.${src}`, import.meta.url));
 
-// Makers' photos and logos without written permission on file stay off the public site.
-// PRIVATE_PREVIEW=1 shows them in a private build, so the owner can see the page before deciding. Netlify refuses it.
+// Makers' stock photos are never published and never stored in this repository. A private build may use them as temporary
+// stand-ins from placeholders/, a folder git ignores. PRIVATE_PREVIEW=1 turns that on. Netlify refuses it.
 export const privatePreview = process.env.PRIVATE_PREVIEW === '1';
 if (privatePreview && process.env.NETLIFY) throw new Error('PRIVATE_PREVIEW is for private builds only. Remove it from the Netlify settings.');
+export const standInDir = new URL('../placeholders/', import.meta.url);
+export const standIn = (file) => privatePreview && existsSync(new URL(file, standInDir));
+const standIns = standIn('photos.json') ? JSON.parse(readFileSync(new URL('photos.json', standInDir), 'utf8')) : {};
 
-const usable = (item) => hasFile(item.src) && (item.permissionOnFile === true || privatePreview);
-
-/** A model's photo: the one named in models.mjs, or /assets/img/models/<id>.webp if that file was added. */
-export function photoOf(m) {
-  const p = m.photo || { src: `/assets/img/models/${m.id}.webp`, alt: `${m.maker} ${m.name}`, credit: m.maker.split(/ \(|, /)[0], permissionOnFile: false };
-  return usable(p) ? p : null;
+/** A product's picture: our own, /assets/img/models/<id>.webp (1200 by 900) with a smaller <id>-600.webp. */
+export function photoOf(p) {
+  const at = { src: `/assets/img/models/${p.id}.webp`, small: `/assets/img/models/${p.id}-600.webp` };
+  if (hasFile(at.src)) return { ...at, alt: p.picture?.alt, own: true };
+  return standIns[p.id] && standIn(`models/${p.id}.webp`) ? { ...at, ...standIns[p.id], own: false } : null;
 }
 
-/** A maker's logo: /assets/img/logos/<slug>.png (or .svg, .webp). */
+/** A second picture of ours made for the model's card on list pages: /assets/img/cards/<id>.webp (800 by 600). Never the picture from its own page. */
+export const cardPicOf = (p) => (hasFile(`/assets/img/cards/${p.id}.webp`) ? { src: `/assets/img/cards/${p.id}.webp` } : null);
+
+/** Marks a fact that isn't filled in yet. It shows on private builds only. The public site leaves the line out. */
+export const needed = (what, tag = 'span') => (privatePreview ? `<${tag} class="placeholder">Placeholder: ${what}</${tag}>` : '');
+
+/** A maker's logo: /assets/img/logos/<slug>.png (or .svg, .webp). Shown only with written permission on file. */
 export function logoOf(m) {
   for (const ext of ['png', 'svg', 'webp']) {
     const src = `/assets/img/logos/${m.slug}.${ext}`;
-    if (usable({ src, permissionOnFile: m.logoPermissionOnFile })) return src;
+    if (hasFile(src) && (m.logoPermissionOnFile === true || privatePreview)) return src;
   }
   return null;
 }
