@@ -21,7 +21,7 @@
  },
  "/prosthetics/electric-hooks/": {
   "date": "2027-01-02",
-  "print": "17e1ba52ddc4"
+  "print": "5258d451c9b2"
  },
  "/prosthetics/elbows-and-arms/": {
   "date": "2027-01-02",
@@ -113,7 +113,7 @@
  },
  "/prosthetics/electric-hooks/ottobock-axonhook/": {
   "date": "2027-01-02",
-  "print": "6a0f3f3c53f6"
+  "print": "b02916e2deb5"
  },
  "/prosthetics/electric-hooks/ottobock-electric-greifer/": {
   "date": "2027-01-02",
@@ -205,7 +205,7 @@
  },
  "/prosthetics/liners-and-suspension/ottobock-skeo/": {
   "date": "2027-01-02",
-  "print": "b68c4a7ef69f"
+  "print": "3a6e3d07d7d8"
  },
  "/prosthetics/liners-and-suspension/lindhe-xtend-connect/": {
   "date": "2027-01-02",
@@ -233,7 +233,7 @@
  },
  "/rehabilitation-robotics/hand-and-arm-therapy/tyromotion-amadeo/": {
   "date": "2027-01-02",
-  "print": "eef1763159b6"
+  "print": "36ca38d601fc"
  },
  "/assistive-robotic-arms/kinova-jaco/": {
   "date": "2027-01-02",

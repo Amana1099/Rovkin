@@ -114,7 +114,7 @@ export const models = {
     items: [
       {
         id: 'axonhook', name: 'AxonHook', maker: 'Ottobock', kind: 'myo',
-        cells: ['110 N', '130 mm', '440 g', 'IP33, water spray'],
+        cells: ['110 N', '130 mm', '440 g', 'Protected against water spray'],
         text: 'Two-finger gripper for the Axon-Bus system. A user can switch between it and the Michelangelo hand in one step.',
         url: 'https://www.ottobock.com/en-ke/product/8E600-60982',
       },
