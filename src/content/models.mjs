@@ -262,7 +262,7 @@ export const models = {
       },
       {
         id: 'empower', name: 'Empower', maker: 'Ottobock', kind: 'powered',
-        cells: ['Motor adds push-off', '287 lb (130 kg)', 'K3', '25 to 30 cm'],
+        cells: ['Motor adds push-off', 'Up to 287 lb (130 kg), by size', 'K3', '25 to 30 cm'],
         text: 'Powered ankle that helps push the user forward at the end of each step.',
         url: 'https://www.ottobock.com/en-us/product/1A1-2-61113',
       },
@@ -304,19 +304,19 @@ export const models = {
       },
       {
         id: 'kinetic', name: 'Kinetic SKF20', maker: 'Trulife', kind: 'mech',
-        cells: ['Multi-axial ankle, composite keel', '350 lb (160 kg)', 'K2', '22 to 30 cm'],
+        cells: ['Multi-axial ankle, composite keel', 'Up to 350 lb (160 kg), by size', 'K2', '22 to 30 cm'],
         text: 'A K2 foot with a built-in multi-direction ankle, supplied already joined to its pylon. The foot shell cannot be removed. The 350 lb limit applies only to sizes 26 to 30 cm, so check smaller sizes on Trulife’s chart.',
         url: 'https://trulife.com/products/kinetic-dark',
       },
       {
         id: 'kinetic-edge', name: 'Kinetic Edge NSKF300', maker: 'Trulife', kind: 'mech',
-        cells: ['Multi-axial ankle, composite keel', '350 lb (160 kg)', 'K2', '22 to 30 cm'],
+        cells: ['Multi-axial ankle, composite keel', 'Up to 350 lb (160 kg), by size', 'K2', '22 to 30 cm'],
         text: 'A K2 foot with a built-in ankle that moves in several directions and a removable sandal-toe shell. It has a livelier keel than the Kinetic Light. The 350 lb limit applies only to sizes 26 to 30 cm, so check smaller sizes on Trulife’s chart.',
         url: 'https://trulife.com/products/kinetic-edge-light',
       },
       {
         id: 'kinetic-light', name: 'Kinetic Light NSKF100', maker: 'Trulife', kind: 'mech',
-        cells: ['Multi-axial ankle, no electronics', '350 lb (160 kg)', 'K2', '22 to 30 cm'],
+        cells: ['Multi-axial ankle, no electronics', 'Up to 350 lb (160 kg), by size', 'K2', '22 to 30 cm'],
         text: 'The version without a pylon. Trulife uses several part numbers for this foot, so confirm the exact one before ordering.',
         url: 'https://trulife.com/products/kinetic-light-no-pylon-light',
       },
@@ -340,8 +340,8 @@ export const models = {
       },
       {
         id: 'proteor-rampage-lp', name: 'RUSH RAMPAGE LP', maker: 'PROTEOR USA', kind: 'mech',
-        cells: ['Fiberglass, low profile', '365 lb (166 kg)', 'K3, K4', '22 to 29 cm'],
-        text: 'The lower version of the RAMPAGE for people with less room under the socket: it needs 114 to 121 mm. It is waterproof fiberglass and also comes in EVAQ8 and H2O versions. The category chart gives the full 365 lb at low impact only, so check the chart for active users near the limit.',
+        cells: ['Fiberglass, low profile', '365 lb (166 kg), 315 lb at high impact', 'K3, K4', '22 to 29 cm'],
+        text: 'The lower version of the RAMPAGE for people with less room under the socket: it needs 114 to 121 mm. It is waterproof fiberglass and also comes in EVAQ8 and H2O versions. The full 365 lb applies at low impact only. The limit is 350 lb at moderate impact and 315 lb at high impact.',
         url: 'https://us.proteor.com/feet-2-2/rampage-lp-2/',
       },
       {
@@ -352,7 +352,7 @@ export const models = {
       },
       {
         id: 'proteor-rush-evaq8', name: 'RUSH EVAQ8 feet', maker: 'PROTEOR USA', kind: 'mech',
-        cells: ['Fiberglass with walking-driven vacuum pump', '365 lb (166 kg)', 'K3, K4', '22 to 29 cm'],
+        cells: ['Fiberglass with walking-driven vacuum pump', '365 lb (166 kg), 350 lb or less at high impact', 'K3, K4', '22 to 29 cm'],
         text: 'A vacuum system in the rubber heel pulls vacuum with every step to help hold the socket on the limb. PROTEOR offers it on four RUSH feet: ROGUE 2, RAMPAGE, HiPro and RAMPAGE LP. A hose links the foot to the socket, and its valves and tubing may need periodic cleaning.',
         url: 'https://us.proteor.com/feet-2-2/evaq8-portfolio/',
       },
@@ -370,8 +370,8 @@ export const models = {
       },
       {
         id: 'proteor-kid', name: 'RUSH Kid', maker: 'PROTEOR USA', kind: 'mech',
-        cells: ['Fiberglass, very low profile', '135 lb (61 kg)', 'K3, K4', '19 to 21 cm'],
-        text: 'A waterproof fiberglass foot for children, with a 51 mm build height. It covers sizes 19 to 21 cm up to 135 lb. It is missing from PROTEOR USA’s November 2025 ordering guide, so confirm availability first.',
+        cells: ['Fiberglass, very low profile', '135 lb (61 kg), 120 lb at high impact', 'K3, K4', '19 to 21 cm'],
+        text: 'A waterproof fiberglass foot for children, with a 51 mm build height. It covers sizes 19 to 21 cm up to 135 lb, or 120 lb at high impact. It is missing from PROTEOR USA’s November 2025 ordering guide, so confirm availability first.',
         url: 'https://us.proteor.com/feet-2-2/kid/',
       },
       {

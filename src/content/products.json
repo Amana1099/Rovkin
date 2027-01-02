@@ -5370,8 +5370,13 @@
   "specs": [
    [
     "User weight limit",
-    "287 lb (130 kg)",
-    "https://shop.ottobock.us/Prosthetics/Lower-Limb-Prosthetics/Feet---Microprocessor/Empower/p/1A1-2"
+    "Up to 287 lb (130 kg) in sizes 27 to 30, lower in smaller sizes",
+    "https://shop.ottobock.us/store/medias/21229-Empower-Spec-Sheet-JULY-2023-D-Hi.pdf?context=bWFzdGVyfHJvb3R8MTMxNjYxMXxhcHBsaWNhdGlvbi9wZGZ8aGU1L2gwZi85Mjg1OTMyMjg1OTgyLnBkZnxhNDdlOGQ3MmU4Zjk3N2M1OWE0NzlhZTM5ODE0NzFlN2RhMThlZDVlOGI0ODA5ZWQ1YTVhYmY0NWI1ZTBlNWYy"
+   ],
+   [
+    "Weight limit by size",
+    "100 kg (220 lb) size 25, 115 kg (254 lb) size 26, 130 kg (287 lb) sizes 27 to 30",
+    "https://shop.ottobock.us/store/medias/21229-Empower-Spec-Sheet-JULY-2023-D-Hi.pdf?context=bWFzdGVyfHJvb3R8MTMxNjYxMXxhcHBsaWNhdGlvbi9wZGZ8aGU1L2gwZi85Mjg1OTMyMjg1OTgyLnBkZnxhNDdlOGQ3MmU4Zjk3N2M1OWE0NzlhZTM5ODE0NzFlN2RhMThlZDVlOGI0ODA5ZWQ1YTVhYmY0NWI1ZTBlNWYy"
    ],
    [
     "Activity level",
@@ -5527,7 +5532,7 @@
     "https://www.ottobock.com/en-us/product/1A1-2-61113"
    ],
    [
-    "Mobility grade 3 as listed, body weight up to 130 kg (287 lb)",
+    "Mobility grade 3 as listed, body weight up to 130 kg (287 lb), by foot size",
     "https://www.ottobock.com/en-us/product/1A1-2-61113"
    ],
    [
@@ -5596,6 +5601,11 @@
     "Weight limit by size",
     "88 kg size 22, 100 kg sizes 23 and 24, 115 kg size 25, 130 kg size 26, 150 kg sizes 27 to 30",
     "https://www.ottobock.com/en-us/product/1C50-61073"
+   ],
+   [
+    "Weight limit at high activity",
+    "77 kg (170 lb) size 22, 88 kg (195 lb) sizes 23 and 24, 100 kg (220 lb) size 25, 115 kg (254 lb) size 26, 130 kg (287 lb) sizes 27 to 30",
+    "https://shop.ottobock.us/store/medias/16302-Taleo-Spec-Sheet-LO.pdf?context=bWFzdGVyfHJvb3R8MjQxODUxfGFwcGxpY2F0aW9uL3BkZnxoMDUvaGFhLzg4OTI2NjM4NTcxODIucGRmfGM5ODhhNmNmYjg5NzI1ODY4MTc3NjE4MDU4YjhkMmJhZDEyNjMxOTc1M2YyMmQ5ZjcxMjZjZmUxNzAyMWJkNDY"
    ],
    [
     "Build height, size 26",
@@ -5711,7 +5721,7 @@
     "https://www.ottobock.com/en-us/product/1C50-61073"
    ],
    [
-    "Mobility grade 3 as listed, body weight up to 150 kg (330 lb)",
+    "Mobility grade 3 as listed, body weight up to 150 kg (330 lb), by foot size and activity",
     "https://www.ottobock.com/en-us/product/1C50-61073"
    ],
    [
@@ -6948,6 +6958,16 @@
     "https://us.proteor.com/wp-content/uploads/sites/19/2023/11/IFU-02-012-Rev.-B-RUSH-HiPro-RAMPAGE-RAMPAGE-LP-IFU.pdf"
    ],
    [
+    "Weight limit at moderate impact",
+    "350 lb (159 kg)",
+    "https://us.proteor.com/wp-content/uploads/sites/19/2021/10/rush-rampage-lp-more-info.pdf"
+   ],
+   [
+    "Weight limit at high impact",
+    "315 lb (143 kg)",
+    "https://us.proteor.com/wp-content/uploads/sites/19/2021/10/rush-rampage-lp-more-info.pdf"
+   ],
+   [
     "Activity level",
     "K3 to K4",
     "https://us.proteor.com/wp-content/uploads/sites/19/2023/11/IFU-02-012-Rev.-B-RUSH-HiPro-RAMPAGE-RAMPAGE-LP-IFU.pdf"
@@ -7313,6 +7333,11 @@
     "https://us.proteor.com/wp-content/uploads/sites/19/2023/10/IFU-02-013-Rev.-A-RUSH-Rover-Kid-IFU.pdf"
    ],
    [
+    "Weight limit at high impact",
+    "120 lb (54 kg)",
+    "https://us.proteor.com/wp-content/uploads/sites/19/2021/10/rush-kid-more-info.pdf"
+   ],
+   [
     "Activity level",
     "K3 to K4",
     "https://us.proteor.com/wp-content/uploads/sites/19/2023/10/IFU-02-013-Rev.-A-RUSH-Rover-Kid-IFU.pdf"
@@ -7382,7 +7407,7 @@
     "https://us.proteor.com/wp-content/uploads/sites/19/2023/10/IFU-02-013-Rev.-A-RUSH-Rover-Kid-IFU.pdf"
    ],
    [
-    "Body weight up to 61 kg (135 lb), carried load included",
+    "Body weight up to 61 kg (135 lb), or 54 kg (120 lb) at high impact, carried load included",
     "https://us.proteor.com/wp-content/uploads/sites/19/2023/10/IFU-02-013-Rev.-A-RUSH-Rover-Kid-IFU.pdf"
    ],
    [
@@ -7532,6 +7557,11 @@
    [
     "User weight limit",
     "325 lb (147 kg), load carried included",
+    "https://us.proteor.com/wp-content/uploads/sites/19/2026/01/IFU-01-097-Rev.-H-F20-ShockWave-IFU.pdf"
+   ],
+   [
+    "Weight limit at moderate impact",
+    "285 lb (130 kg)",
     "https://us.proteor.com/wp-content/uploads/sites/19/2026/01/IFU-01-097-Rev.-H-F20-ShockWave-IFU.pdf"
    ],
    [
@@ -7810,6 +7840,11 @@
     "https://us.proteor.com/wp-content/uploads/sites/19/2026/01/IFU-01-036-Rev.-C-F10-DynAdapt-IFU.pdf"
    ],
    [
+    "Weight limit at moderate impact",
+    "325 lb (147 kg)",
+    "https://us.proteor.com/wp-content/uploads/sites/19/2026/01/IFU-01-036-Rev.-C-F10-DynAdapt-IFU.pdf"
+   ],
+   [
     "Weight limit at high impact",
     "285 lb (130 kg)",
     "https://us.proteor.com/feet-2-2/dynadapt/"
@@ -7949,6 +7984,11 @@
     "https://us.proteor.com/wp-content/uploads/sites/19/2026/01/IFU-01-013-Rev.-C-FS1-Sierra-IFU.pdf"
    ],
    [
+    "Weight limit at moderate impact",
+    "325 lb (147 kg)",
+    "https://us.proteor.com/wp-content/uploads/sites/19/2026/01/IFU-01-013-Rev.-C-FS1-Sierra-IFU.pdf"
+   ],
+   [
     "Weight limit at high impact",
     "285 lb (130 kg)",
     "https://us.proteor.com/feet-2-2/sierra/"
@@ -8077,6 +8117,11 @@
    [
     "User weight limit",
     "365 lb (166 kg), load carried included",
+    "https://us.proteor.com/wp-content/uploads/sites/19/2026/01/IFU-01-015-Rev.-C-FS3-Highlander-IFU.pdf"
+   ],
+   [
+    "Weight limit at moderate impact",
+    "325 lb (147 kg)",
     "https://us.proteor.com/wp-content/uploads/sites/19/2026/01/IFU-01-015-Rev.-C-FS3-Highlander-IFU.pdf"
    ],
    [
@@ -8332,6 +8377,11 @@
     "https://us.proteor.com/wp-content/uploads/sites/19/2026/01/IFU-01-011-Rev.-B-FS2-FS4-Pacifica-IFU.pdf"
    ],
    [
+    "Weight limit at moderate impact",
+    "325 lb (147 kg)",
+    "https://us.proteor.com/wp-content/uploads/sites/19/2026/01/IFU-01-011-Rev.-B-FS2-FS4-Pacifica-IFU.pdf"
+   ],
+   [
     "Weight limit at high impact",
     "285 lb (130 kg)",
     "https://us.proteor.com/feet-2-2/pacifica/"
@@ -8459,6 +8509,11 @@
    [
     "User weight limit",
     "365 lb (166 kg), load carried included",
+    "https://us.proteor.com/wp-content/uploads/sites/19/2026/01/IFU-01-011-Rev.-B-FS2-FS4-Pacifica-IFU.pdf"
+   ],
+   [
+    "Weight limit at moderate impact",
+    "325 lb (147 kg)",
     "https://us.proteor.com/wp-content/uploads/sites/19/2026/01/IFU-01-011-Rev.-B-FS2-FS4-Pacifica-IFU.pdf"
    ],
    [
@@ -9396,6 +9451,11 @@
     "https://trulife.com/cdn/shop/files/17772-004_REV_C_Kinetic_Edge.pdf?v=1654590661"
    ],
    [
+    "Weight limit by size",
+    "22 cm: under 80 kg/176 lb. 23 cm: up to 100 kg/220 lb. 24 and 25 cm: up to 136 kg/300 lb. 26 to 30 cm: up to 160 kg/350 lb",
+    "https://trulife.com/cdn/shop/files/17772-004_REV_C_Kinetic_Edge.pdf?v=1654590661"
+   ],
+   [
     "Sizes at 301 to 350 lb",
     "26 to 30 cm only",
     "https://trulife.com/cdn/shop/files/17772-004_REV_C_Kinetic_Edge.pdf?v=1654590661"
@@ -9484,7 +9544,7 @@
     "https://trulife.com/cdn/shop/files/17772-004_REV_C_Kinetic_Edge.pdf?v=1654590661"
    ],
    [
-    "Body weight up to 160 kg (350 lb), carried load included",
+    "Body weight up to 160 kg (350 lb) by foot size, carried load included",
     "https://trulife.com/cdn/shop/files/17772-004_REV_C_Kinetic_Edge.pdf?v=1654590661"
    ]
   ],
@@ -9508,6 +9568,11 @@
    [
     "User weight limit",
     "350 lb (160 kg), load carried included",
+    "https://trulife.com/cdn/shop/files/17772-001_REV_V_Kinetic_Foot.pdf?v=1683309322"
+   ],
+   [
+    "Weight limit by size",
+    "22 cm: under 80 kg/176 lb. 23 cm: up to 100 kg/220 lb. 24 and 25 cm: up to 136 kg/300 lb. 26 to 30 cm: up to 160 kg/350 lb",
     "https://trulife.com/cdn/shop/files/17772-001_REV_V_Kinetic_Foot.pdf?v=1683309322"
    ],
    [
@@ -9610,7 +9675,7 @@
     "https://trulife.com/cdn/shop/files/17772-001_REV_V_Kinetic_Foot.pdf?v=1683309322"
    ],
    [
-    "Body weight up to 160 kg (350 lb), carried load included",
+    "Body weight up to 160 kg (350 lb) by foot size, carried load included",
     "https://trulife.com/cdn/shop/files/17772-001_REV_V_Kinetic_Foot.pdf?v=1683309322"
    ]
   ],
@@ -10021,6 +10086,11 @@
     "User weight limit",
     "330 lb (150 kg), load carried included",
     "https://www.lindhextend.com/wp-content/uploads/2026/09/IFU-Xtend-Foot-Fri-H100-IFUUS-H200_04-2026-06-29.pdf"
+   ],
+   [
+    "Activity level",
+    "K3 to K4",
+    "https://www.lindhextend.com/wp-content/uploads/2026/02/PR0025_EN_04_2026-02-25_Xtend_Foot_Fri_Product_Flyer_Hires.pdf"
    ],
    [
     "Sizes in the 150 kg category",
@@ -12676,6 +12746,11 @@
     "User weight limit",
     "365 lb (166 kg), load carried included",
     "https://us.proteor.com/wp-content/uploads/sites/19/2023/12/IFU-01-101-Rev.-E-RUSH-ROGUE-2-IFU.pdf"
+   ],
+   [
+    "Weight limit at high impact",
+    "350 lb (159 kg); RAMPAGE LP version 315 lb (143 kg)",
+    "https://us.proteor.com/wp-content/uploads/sites/19/2021/10/rush-rampage-lp-more-info.pdf"
    ],
    [
     "Activity level",

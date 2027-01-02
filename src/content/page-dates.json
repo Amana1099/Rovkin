@@ -13,7 +13,7 @@
  },
  "/prosthetics/lower-limb/": {
   "date": "2027-01-02",
-  "print": "33c0403068a2"
+  "print": "dab33e21f318"
  },
  "/prosthetics/bionic-hands/": {
   "date": "2027-01-02",
@@ -25,7 +25,7 @@
  },
  "/prosthetics/elbows-and-arms/": {
   "date": "2027-01-02",
-  "print": "06d805c354cb"
+  "print": "81aff86a58ca"
  },
  "/prosthetics/partial-hand-and-fingers/": {
   "date": "2027-01-02",
@@ -37,7 +37,7 @@
  },
  "/prosthetics/ankles-and-feet/": {
   "date": "2027-01-02",
-  "print": "ba8fb37cc1c0"
+  "print": "c7147472a7ce"
  },
  "/prosthetics/liners-and-suspension/": {
   "date": "2027-01-02",
@@ -57,7 +57,7 @@
  },
  "/products/": {
   "date": "2027-01-02",
-  "print": "f1bdf2cabc9d"
+  "print": "a869acedcf6b"
  },
  "/prosthetics/bionic-hands/brainco-bionic-hand/": {
   "date": "2027-01-02",
@@ -137,7 +137,7 @@
  },
  "/prosthetics/partial-hand-and-fingers/naked-prosthetics-thumbdriver/": {
   "date": "2027-01-02",
-  "print": "1f8909e73596"
+  "print": "e4f8162afa3b"
  },
  "/prosthetics/partial-hand-and-fingers/naked-prosthetics-griplock/": {
   "date": "2027-01-02",
@@ -189,15 +189,15 @@
  },
  "/prosthetics/ankles-and-feet/ossur-proprio-foot/": {
   "date": "2027-01-02",
-  "print": "f1d4a30ef817"
+  "print": "b226e478727c"
  },
  "/prosthetics/ankles-and-feet/ottobock-empower/": {
   "date": "2027-01-02",
-  "print": "609453159755"
+  "print": "c6b9029b063c"
  },
  "/prosthetics/ankles-and-feet/ottobock-taleo/": {
   "date": "2027-01-02",
-  "print": "5e7787967e46"
+  "print": "4d3df7a9c742"
  },
  "/prosthetics/ankles-and-feet/blatchford-elan/": {
   "date": "2027-01-02",
@@ -209,55 +209,55 @@
  },
  "/prosthetics/ankles-and-feet/blatchford-avalon-k2/": {
   "date": "2027-01-02",
-  "print": "0cbd1b801df5"
+  "print": "b89765702521"
  },
  "/prosthetics/ankles-and-feet/lindhe-xtend-foot-fri/": {
   "date": "2027-01-02",
-  "print": "d71adc41ef5f"
+  "print": "b4757e8b0ed0"
  },
  "/prosthetics/ankles-and-feet/trulife-solas-sls49/": {
   "date": "2027-01-02",
-  "print": "552a43e8012e"
+  "print": "2cf2aa984698"
  },
  "/prosthetics/ankles-and-feet/trulife-kinetic/": {
   "date": "2027-01-02",
-  "print": "bac7e54b60a9"
+  "print": "912d1a63b8ac"
  },
  "/prosthetics/ankles-and-feet/trulife-kinetic-edge/": {
   "date": "2027-01-02",
-  "print": "9455522a5f93"
+  "print": "108375efb689"
  },
  "/prosthetics/ankles-and-feet/trulife-kinetic-light/": {
   "date": "2027-01-02",
-  "print": "8242bb0b8b98"
+  "print": "b8f4f88166e9"
  },
  "/prosthetics/ankles-and-feet/proteor-rogue-2/": {
   "date": "2027-01-02",
-  "print": "e56319814747"
+  "print": "4728c403d2dc"
  },
  "/prosthetics/ankles-and-feet/proteor-rampage/": {
   "date": "2027-01-02",
-  "print": "ad3a30971bcd"
+  "print": "ed83add30049"
  },
  "/prosthetics/ankles-and-feet/proteor-rampage-lp/": {
   "date": "2027-01-02",
-  "print": "951f735fb832"
+  "print": "e0a35ff899d7"
  },
  "/prosthetics/ankles-and-feet/proteor-hipro/": {
   "date": "2027-01-02",
-  "print": "a9d701ae378c"
+  "print": "64e278684aef"
  },
  "/prosthetics/ankles-and-feet/proteor-rush-evaq8/": {
   "date": "2027-01-02",
-  "print": "45e8921a9871"
+  "print": "459c4eac6a6d"
  },
  "/prosthetics/ankles-and-feet/proteor-rover/": {
   "date": "2027-01-02",
-  "print": "dd081ee4e06d"
+  "print": "2cee7564955e"
  },
  "/prosthetics/ankles-and-feet/proteor-kid/": {
   "date": "2027-01-02",
-  "print": "0d45bc7cbb12"
+  "print": "4ad9e607f58d"
  },
  "/prosthetics/ankles-and-feet/proteor-chopart/": {
   "date": "2027-01-02",
@@ -265,7 +265,7 @@
  },
  "/prosthetics/ankles-and-feet/proteor-shockwave/": {
   "date": "2027-01-02",
-  "print": "3f24d7213ed7"
+  "print": "950651ee35fe"
  },
  "/prosthetics/ankles-and-feet/proteor-agilix/": {
   "date": "2027-01-02",
@@ -273,23 +273,23 @@
  },
  "/prosthetics/ankles-and-feet/proteor-dynadapt/": {
   "date": "2027-01-02",
-  "print": "046fafc96be5"
+  "print": "e0758d4b35fc"
  },
  "/prosthetics/ankles-and-feet/proteor-sierra/": {
   "date": "2027-01-02",
-  "print": "c3018d64815b"
+  "print": "9edcd17aa327"
  },
  "/prosthetics/ankles-and-feet/proteor-highlander/": {
   "date": "2027-01-02",
-  "print": "0eb8ae5e8d8a"
+  "print": "c7dbc63cc34c"
  },
  "/prosthetics/ankles-and-feet/proteor-pacifica/": {
   "date": "2027-01-02",
-  "print": "fa86907797de"
+  "print": "2b6838976179"
  },
  "/prosthetics/ankles-and-feet/proteor-pacifica-lp/": {
   "date": "2027-01-02",
-  "print": "40ed2eed4709"
+  "print": "53f95d526ea3"
  },
  "/prosthetics/ankles-and-feet/proteor-ethos-lp/": {
   "date": "2027-01-02",
@@ -309,11 +309,11 @@
  },
  "/prosthetics/ankles-and-feet/proteor-exoneo-core/": {
   "date": "2027-01-02",
-  "print": "3addf6e9c887"
+  "print": "c4c3a07c47b3"
  },
  "/prosthetics/ankles-and-feet/proteor-outsider/": {
   "date": "2027-01-02",
-  "print": "67035eb3e98c"
+  "print": "b6e426f0a80e"
  },
  "/prosthetics/liners-and-suspension/ossur-iceross-seal-in-x/": {
   "date": "2027-01-02",
